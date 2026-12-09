@@ -56,7 +56,7 @@ Five projects running in production. Click a card to open it.
 - **Problem:** maps tell you the fastest route but not about the pothole, flood or accident on it.
 - **What it does:** drivers report hazards by photo or voice and nearby users see them within seconds. A Guardian agent compares safer alternatives and re-routes only when one is clearly better. Spoken traffic summary for every trip, "nearest petrol pump" style search, and hands-free voice control.
 - **Data:** about 4.9 million India places and named buildings from Overture Maps, cached on the device; live traffic from TomTom; routing from OSRM. Hazards come only from real user reports.
-- **Tech:** React, TypeScript, Vite, MapLibre, FastAPI, Render, GitHub Pages. 12 backend tests.
+- **Tech:** React, TypeScript, Vite, MapLibre, FastAPI, Render, GitHub Pages. 26 backend tests.
 - Built for the Meta Global AI Developer Hackathon, 2026.
 - [Live app](https://vedhrishi.github.io/meta-maps/) · [Code](https://github.com/Vedhrishi/meta-maps)
 </details>
@@ -94,7 +94,7 @@ Five projects running in production. Click a card to open it.
 <summary><b>BioLock SSD</b>: face-authenticated drive lock</summary>
 
 - **Problem:** a lost USB drive means lost data.
-- **What it does:** unlocks only after presence, blink and head-turn checks plus a face match, and refuses to run from an internal drive. The vault key is derived with PBKDF2 and Fernet. Includes 25 automated tests in CI.
+- **What it does:** unlocks only after presence, blink and head-turn checks plus a face match, and refuses to run from an internal drive. The vault key is derived with PBKDF2 and Fernet. Includes 203 automated tests in CI.
 - **Tech:** Python, OpenCV, Tkinter, Windows desktop.
 - [Code](https://github.com/Vedhrishi/BIO-LOCK)
 </details>
