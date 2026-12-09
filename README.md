@@ -94,7 +94,8 @@ Five projects running in production. Click a card to open it.
 <summary><b>BioLock SSD</b>: face-authenticated drive lock</summary>
 
 - **Problem:** a lost USB drive means lost data.
-- **What it does:** unlocks only after presence, blink and head-turn checks plus a face match, and refuses to run from an internal drive. The vault key is derived with PBKDF2 and Fernet. Includes 203 automated tests in CI.
+- **What it does:** unlocks only after presence, blink and head-turn checks plus a face match, then opens an encrypted vault (X25519, ChaCha20-Poly1305). Refuses to run from an internal drive. Includes 203 automated tests in CI.
+- **Team:** B.Tech project with Ejjigani Sai Karthik and Gatta Tejasree.
 - **Tech:** Python, OpenCV, Tkinter, Windows desktop.
 - [Code](https://github.com/Vedhrishi/BIO-LOCK)
 </details>
