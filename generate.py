@@ -66,12 +66,12 @@ def top_langs(langs, n=3):
 
 # ---------------------------------------------------------------- animated banner (static file, no data)
 def banner():
-    roles = ["Final-year B.Tech CSE", "Data &amp; analytics internship seeker", "Pipelines · ML scoring · computer vision", "6 projects, all documented"]
+    roles = ["Final-year B.Tech CSE", "Finance &amp; data internship seeker", "Builds products with AI coding tools", "6 projects, all documented"]
     spans = "".join(
         f'<text x="500" y="168" text-anchor="middle" fill="{INK}" font-size="26" {FONT} opacity="0">{r}'
         f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.22;0.28;1" dur="16s" begin="{i*4}s" repeatCount="indefinite"/></text>'
         for i, r in enumerate(roles))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" role="img" aria-label="Pasupuleti Vedh Rishi, final-year B.Tech CSE, data and analytics internship seeker">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" role="img" aria-label="Pasupuleti Vedh Rishi, final-year B.Tech CSE, finance and data internship seeker">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#14305a"/></linearGradient>
 <linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#4cc2ff" stop-opacity=".0"/><stop offset=".5" stop-color="#4cc2ff" stop-opacity=".35"/><stop offset="1" stop-color="#7c5cff" stop-opacity=".0"/></linearGradient>
 <clipPath id="r"><rect width="1000" height="260" rx="22"/></clipPath></defs>
@@ -231,7 +231,7 @@ def live_card(i, kind, title, blurb, chips, url, short):
 
 # ---------------------------------------------------------------- skills chips (only tools used in the repos)
 def skills():
-    groups = [("Languages", ["Python", "TypeScript", "JavaScript"]),
+    groups = [("Languages in the repos", ["Python", "TypeScript", "JavaScript"]),
               ("Web", ["React", "Vite", "Tailwind CSS", "FastAPI", "Supabase", "Vercel", "Render", "GitHub Pages"]),
               ("Maps and voice", ["MapLibre GL", "OSRM routing", "Overture Maps", "DuckDB", "TomTom Traffic", "Web Speech API"]),
               ("Data & ML", ["PostgreSQL", "SQLite", "scikit-learn", "YOLOv8", "ResNet-18", "OpenCV", "Gemini Vision"]),
@@ -247,7 +247,7 @@ def skills():
                     f'<rect width="{w}" height="34" rx="17" fill="#162241" stroke="#2a3b66"/><text x="{w/2}" y="22" text-anchor="middle" font-size="15" fill="{INK}" {FONT}>{it}</text></g>')
             x += w + 10; n += 1
         y += 62
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {y}" role="img" aria-label="Tools used"><rect width="1000" height="{y}" rx="22" fill="{NAVY}"/>{out}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {y}" role="img" aria-label="Technologies in my repositories"><rect width="1000" height="{y}" rx="22" fill="{NAVY}"/>{out}</svg>'
 
 
 if __name__ == "__main__":

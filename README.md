@@ -10,9 +10,9 @@
 ## About me
 
 **Final-year B.Tech student, Computer Science and Engineering, CMR Technical Campus, Hyderabad.**
-Looking for a remote **investment banking, financial analyst or quant internship** — also open to data and analytics roles.
+Looking for an internship from **January 2027** in **financial analysis, business analysis or data analytics**. My long-term goal is investment banking.
 
-I turn problems into working, deployed data and finance projects: I define the requirements, review and test the results, and ship with live demos and documentation. Day to day that means global markets knowledge, deal research, pitch deck preparation and outreach, backed by a fast-learning, high-ownership build habit. I want an internship where I can work on real deals or business data and learn from an analyst team.
+I build my projects by directing AI coding tools, mainly Claude: I find the problem, decide what to build, then test it and launch it with a live demo and documentation. I want an internship where I can work on real business or financial data and learn from an analyst team.
 
 ## At a glance
 
@@ -27,7 +27,7 @@ I turn problems into working, deployed data and finance projects: I define the r
 
 ## Live projects
 
-Five projects running in production. Click a card to open it.
+Five projects running in production, each built by directing AI coding tools. Click a card to open it.
 
 <p align="center"><a href="https://vedhrishi.github.io/meta-maps/"><img src="assets/featured-meta-maps.svg" alt="Meta Maps, live: a hazard appears on the route and the Guardian switches to a safer road" width="100%"></a><br><a href="https://vedhrishi.github.io/meta-maps/">Open the app</a> · <a href="https://github.com/Vedhrishi/meta-maps">Code</a></p>
 
@@ -109,13 +109,17 @@ Five projects running in production. Click a card to open it.
 - [Live site](https://vedhrishi.github.io/bschool-atlas/) · [Code](https://github.com/Vedhrishi/bschool-atlas)
 </details>
 
-## Finance skills
+## Skills
 
-Global markets knowledge · Deal research · Pitch deck preparation · Outreach · Financial modeling (NPV, IRR, payback) · Equity and crypto markets, followed daily
+**AI and product:** prompt engineering (IBM certificate) · building with AI coding tools (Claude) · problem finding and scoping · testing and launch
 
-## Tools used
+**Finance:** financial modelling (NPV, IRR, payback, sensitivity analysis) · MS Excel · financial markets (Yale certificate) · equity markets, followed daily
 
-<p align="center"><img src="assets/skills.svg" alt="Tools used: Python, TypeScript, JavaScript, React, Vite, Tailwind CSS, FastAPI, Supabase, Vercel, Render, MapLibre GL, OSRM, Overture Maps, DuckDB, TomTom Traffic, Web Speech API, PostgreSQL, SQLite, scikit-learn, YOLOv8, ResNet-18, OpenCV, Gemini Vision, Git, GitHub Actions, Playwright, FFmpeg" width="100%"></p>
+## What the projects are built with
+
+The technologies in my repositories. AI coding tools wrote the code under my direction, so I do not list these as personal skills.
+
+<p align="center"><img src="assets/skills.svg" alt="Technologies in my repositories: Python, TypeScript, JavaScript, React, Vite, Tailwind CSS, FastAPI, Supabase, Vercel, Render, MapLibre GL, OSRM, Overture Maps, DuckDB, TomTom Traffic, Web Speech API, PostgreSQL, SQLite, scikit-learn, YOLOv8, ResNet-18, OpenCV, Gemini Vision, Git, GitHub Actions, Playwright, FFmpeg" width="100%"></p>
 
 ## Certifications
 
@@ -129,6 +133,6 @@ Global markets knowledge · Deal research · Pitch deck preparation · Outreach 
 
 ## Contact
 
-Open to remote finance internships (investment banking, financial analyst, quant) and data/analytics roles. Email [vedhrishi54@gmail.com](mailto:vedhrishi54@gmail.com) or message me on [LinkedIn](https://www.linkedin.com/in/vedhrishi-pasupuleti/).
+Open to internships from January 2027 in financial analysis, business analysis and data analytics. Email [vedhrishi54@gmail.com](mailto:vedhrishi54@gmail.com) or message me on [LinkedIn](https://www.linkedin.com/in/vedhrishi-pasupuleti/).
 
 <sub>Stats and cards above refresh automatically every day from my GitHub data.</sub>
