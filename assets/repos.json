@@ -40,9 +40,9 @@
    "PowerShell": 947,
    "Batchfile": 558
   },
-  "commits": 91,
-  "pushed": "2026-12-17",
-  "size": 77410,
+  "commits": 93,
+  "pushed": "2026-12-19",
+  "size": 77411,
   "topics": [
    "animation",
    "claude-code",
@@ -112,11 +112,11 @@
   "blurb": "Face-recognition lock for external drives with multi-step liveness checks, built with OpenCV and Python.",
   "live": null,
   "langs": {
-   "Python": 632875
+   "Python": 667114
   },
-  "commits": 14,
-  "pushed": "2026-12-09",
-  "size": 76284,
+  "commits": 16,
+  "pushed": "2026-12-19",
+  "size": 76326,
   "topics": [
    "cybersecurity",
    "encryption",
