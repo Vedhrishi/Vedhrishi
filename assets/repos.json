@@ -33,16 +33,16 @@
   "live": "https://rishi-indian-stocks-explained.vercel.app",
   "langs": {
    "Python": 82139,
-   "JavaScript": 43579,
+   "JavaScript": 43986,
    "HTML": 39482,
    "CSS": 35578,
    "PLpgSQL": 1713,
    "PowerShell": 947,
    "Batchfile": 558
   },
-  "commits": 93,
-  "pushed": "2026-12-19",
-  "size": 77411,
+  "commits": 97,
+  "pushed": "2026-12-20",
+  "size": 77804,
   "topics": [
    "animation",
    "claude-code",
