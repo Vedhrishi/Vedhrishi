@@ -24,13 +24,13 @@ Five projects running in production, each built by directing AI coding tools. Cl
 
 <p align="center"><a href="https://vedhrishi-meta-maps.vercel.app/meta-maps/"><img src="assets/featured-meta-maps.svg" alt="Meta Maps, live: a hazard appears on the route and the Guardian switches to a safer road" width="100%"></a><br><a href="https://vedhrishi-meta-maps.vercel.app/meta-maps/">Open the app</a> · Code is private; walkthrough on request.</p>
 
-<p align="center"><a href="https://rishi-indian-stocks-explained.vercel.app"><img src="assets/live-stocks.svg" alt="RISHI | Indian Stocks Explained, live project" width="100%"></a><br><a href="https://rishi-indian-stocks-explained.vercel.app">Open the site</a></p>
+<p align="center"><a href="https://rishi-indian-stocks-explained.vercel.app"><img src="assets/live-stocks.svg" alt="RISHI | Indian Stocks Explained, live project" width="100%"></a><br><a href="https://rishi-indian-stocks-explained.vercel.app">Open the site</a> · <a href="https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED">View code</a></p>
 
 <p align="center"><a href="https://intellitrap-batch-3.vercel.app"><img src="assets/live-intellitrap.svg" alt="IntelliTrap, live project" width="100%"></a><br><a href="https://intellitrap-batch-3.vercel.app">Open the site</a></p>
 
-<p align="center"><a href="https://plastic-decoder-project.vercel.app"><img src="assets/live-plastic.svg" alt="Plastic Decoder, live project" width="100%"></a><br><a href="https://plastic-decoder-project.vercel.app">Open the site</a></p>
+<p align="center"><a href="https://plastic-decoder-project.vercel.app"><img src="assets/live-plastic.svg" alt="Plastic Decoder, live project" width="100%"></a><br><a href="https://plastic-decoder-project.vercel.app">Open the site</a> · <a href="https://github.com/Vedhrishi/AI-PLASTIC-SORTING-WEBSITE">View code</a></p>
 
-<p align="center"><a href="https://vedhrishi-bschool-atlas.vercel.app/"><img src="assets/live-atlas.svg" alt="B-School Atlas, live project" width="100%"></a><br><a href="https://vedhrishi-bschool-atlas.vercel.app/">Open the site</a> · Code is private; walkthrough on request.</p>
+<p align="center"><a href="https://vedhrishi-bschool-atlas.vercel.app/"><img src="assets/live-atlas.svg" alt="B-School Atlas, live project" width="100%"></a><br><a href="https://vedhrishi-bschool-atlas.vercel.app/">Open the site</a> · <a href="https://github.com/Vedhrishi/bschool-atlas">View code</a></p>
 
 ## More projects
 
@@ -61,7 +61,7 @@ Five projects running in production, each built by directing AI coding tools. Cl
 - **What it is:** a series of 80-second animated episodes (100 episodes, 200 short videos, released twice a day) on Instagram, YouTube and Facebook, plus a website that gathers them.
 - **Data and tech:** episode metadata and schedules in Supabase (Postgres); static front end on Vercel; strict content-security policy and database row-level security.
 - **Rules I set:** education only, no stock tips, no return promises, clear disclaimers.
-- [Live site](https://rishi-indian-stocks-explained.vercel.app)
+- [Live site](https://rishi-indian-stocks-explained.vercel.app) · [Code](https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED)
 </details>
 
 <details>
@@ -80,7 +80,7 @@ Five projects running in production, each built by directing AI coding tools. Cl
 - **What it does:** identifies PET, HDPE, PP and PS from a photo and gives disposal guidance. YOLOv8 and ResNet-18 run on-device, so photos never leave the phone.
 - **Measured:** mobile Lighthouse 100 SEO and 100 best practices (checked 25 Oct 2026).
 - **Tech:** React, Vite, ONNX models, JavaScript.
-- [Live demo](https://plastic-decoder-project.vercel.app)
+- [Live demo](https://plastic-decoder-project.vercel.app) · [Code](https://github.com/Vedhrishi/AI-PLASTIC-SORTING-WEBSITE)
 </details>
 
 <details>
@@ -99,7 +99,7 @@ Five projects running in production, each built by directing AI coding tools. Cl
 - **Problem:** MBA applicants juggle scattered data on fees, cut-offs and salaries across countries and exams.
 - **What it does:** compares destinations by cost, salary and payback; filters Indian colleges by exam and percentile; sidebar navigation with site-wide search over colleges, countries, exams and glossary terms.
 - **Tech:** vanilla JavaScript, HTML and CSS, unit tests with `node --test`, tests in GitHub Actions, hosted on Vercel.
-- [Live site](https://vedhrishi-bschool-atlas.vercel.app/) · Code is private; walkthrough on request.
+- [Live site](https://vedhrishi-bschool-atlas.vercel.app/) · [Code](https://github.com/Vedhrishi/bschool-atlas)
 </details>
 
 ## Skills
