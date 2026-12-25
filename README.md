@@ -31,11 +31,11 @@ Five projects running in production, each built by directing AI coding tools. Cl
 
 <p align="center"><a href="https://vedhrishi.github.io/meta-maps/"><img src="assets/featured-meta-maps.svg" alt="Meta Maps, live: a hazard appears on the route and the Guardian switches to a safer road" width="100%"></a><br><a href="https://vedhrishi.github.io/meta-maps/">Open the app</a> · <a href="https://github.com/Vedhrishi/meta-maps">Code</a></p>
 
-<p align="center"><a href="https://rishi-indian-stocks-explained.vercel.app"><img src="assets/live-stocks.svg" alt="RISHI | Indian Stocks Explained, live project" width="100%"></a><br><a href="https://rishi-indian-stocks-explained.vercel.app">Open the site</a> · <a href="https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED">Code</a></p>
+<p align="center"><a href="https://rishi-indian-stocks-explained.vercel.app"><img src="assets/live-stocks.svg" alt="RISHI | Indian Stocks Explained, live project" width="100%"></a><br><a href="https://rishi-indian-stocks-explained.vercel.app">Open the site</a></p>
 
-<p align="center"><a href="https://intellitrap-batch-3.vercel.app"><img src="assets/live-intellitrap.svg" alt="IntelliTrap, live project" width="100%"></a><br><a href="https://intellitrap-batch-3.vercel.app">Open the site</a> · <a href="https://github.com/Vedhrishi/INTELLITRAP">Code</a></p>
+<p align="center"><a href="https://intellitrap-batch-3.vercel.app"><img src="assets/live-intellitrap.svg" alt="IntelliTrap, live project" width="100%"></a><br><a href="https://intellitrap-batch-3.vercel.app">Open the site</a></p>
 
-<p align="center"><a href="https://plastic-decoder-project.vercel.app"><img src="assets/live-plastic.svg" alt="Plastic Decoder, live project" width="100%"></a><br><a href="https://plastic-decoder-project.vercel.app">Open the site</a> · <a href="https://github.com/Vedhrishi/AI-PLASTIC-SORTING-WEBSITE">Code</a></p>
+<p align="center"><a href="https://plastic-decoder-project.vercel.app"><img src="assets/live-plastic.svg" alt="Plastic Decoder, live project" width="100%"></a><br><a href="https://plastic-decoder-project.vercel.app">Open the site</a></p>
 
 <p align="center"><a href="https://vedhrishi.github.io/bschool-atlas/"><img src="assets/live-atlas.svg" alt="B-School Atlas, live project" width="100%"></a><br><a href="https://vedhrishi.github.io/bschool-atlas/">Open the site</a> · <a href="https://github.com/Vedhrishi/bschool-atlas">Code</a></p>
 
@@ -43,7 +43,7 @@ Five projects running in production, each built by directing AI coding tools. Cl
 
 <table width="100%">
 <tr>
-<td width="50%" valign="top"><img src="assets/card-5.svg" alt="BioLock SSD" width="100%"><br>🔗 <a href="https://github.com/Vedhrishi/BIO-LOCK">Code</a></td>
+<td width="50%" valign="top"><img src="assets/card-5.svg" alt="BioLock SSD" width="100%"><br>Code is private; walkthrough on request.</td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -68,7 +68,7 @@ Five projects running in production, each built by directing AI coding tools. Cl
 - **What it is:** a series of 80-second animated episodes (100 episodes, 200 short videos, released twice a day) on Instagram, YouTube and Facebook, plus a website that gathers them.
 - **Data and tech:** episode metadata and schedules in Supabase (Postgres); static front end on Vercel; strict content-security policy and database row-level security.
 - **Rules I set:** education only, no stock tips, no return promises, clear disclaimers.
-- [Live site](https://rishi-indian-stocks-explained.vercel.app) · [Code](https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED)
+- [Live site](https://rishi-indian-stocks-explained.vercel.app)
 </details>
 
 <details>
@@ -77,7 +77,7 @@ Five projects running in production, each built by directing AI coding tools. Cl
 - **Problem:** stolen credentials let attackers browse a user's files unnoticed.
 - **What it does:** a RandomForest model scores each session; suspicious sessions are diverted to decoy data while an admin console shows the threat. The model is trained on a synthetic dataset, and the app works at the application layer only.
 - **Tech:** TypeScript, Vite, Supabase (Postgres, row-level security), scikit-learn.
-- [Live demo](https://intellitrap-batch-3.vercel.app) · [Code](https://github.com/Vedhrishi/INTELLITRAP)
+- [Live demo](https://intellitrap-batch-3.vercel.app)
 </details>
 
 <details>
@@ -87,7 +87,7 @@ Five projects running in production, each built by directing AI coding tools. Cl
 - **What it does:** identifies PET, HDPE, PP and PS from a photo and gives disposal guidance. YOLOv8 and ResNet-18 run on-device, so photos never leave the phone.
 - **Measured:** mobile Lighthouse 100 SEO and 100 best practices (checked 25 Oct 2026).
 - **Tech:** React, Vite, ONNX models, JavaScript.
-- [Live demo](https://plastic-decoder-project.vercel.app) · [Code](https://github.com/Vedhrishi/AI-PLASTIC-SORTING-WEBSITE)
+- [Live demo](https://plastic-decoder-project.vercel.app)
 </details>
 
 <details>
@@ -97,7 +97,7 @@ Five projects running in production, each built by directing AI coding tools. Cl
 - **What it does:** unlocks only after presence, blink and head-turn checks plus a face match, then opens an encrypted vault (X25519, ChaCha20-Poly1305). Refuses to run from an internal drive. Includes 203 automated tests in CI.
 - **Team:** B.Tech project with Ejjigani Sai Karthik and Gatta Tejasree.
 - **Tech:** Python, OpenCV, Tkinter, Windows desktop.
-- [Code](https://github.com/Vedhrishi/BIO-LOCK)
+- Code is private; walkthrough on request.
 </details>
 
 <details>
