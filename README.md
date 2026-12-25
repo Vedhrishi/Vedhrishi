@@ -22,7 +22,7 @@ I build my projects by directing AI coding tools, mainly Claude: I find the prob
 
 Five projects running in production, each built by directing AI coding tools. Click a card to open it.
 
-<p align="center"><a href="https://vedhrishi-meta-maps.vercel.app/meta-maps/"><img src="assets/featured-meta-maps.svg" alt="Meta Maps, live: a hazard appears on the route and the Guardian switches to a safer road" width="100%"></a><br><a href="https://vedhrishi-meta-maps.vercel.app/meta-maps/">Open the app</a> · Code is private; walkthrough on request.</p>
+<p align="center"><a href="https://vedhrishi-meta-maps.vercel.app/meta-maps/"><img src="assets/featured-meta-maps.svg" alt="Meta Maps, live: a hazard appears on the route and the Guardian switches to a safer road" width="100%"></a><br><a href="https://vedhrishi-meta-maps.vercel.app/meta-maps/">Open the app</a> · <a href="https://github.com/Vedhrishi/meta-maps">View code</a></p>
 
 <p align="center"><a href="https://rishi-indian-stocks-explained.vercel.app"><img src="assets/live-stocks.svg" alt="RISHI | Indian Stocks Explained, live project" width="100%"></a><br><a href="https://rishi-indian-stocks-explained.vercel.app">Open the site</a> · <a href="https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED">View code</a></p>
 
@@ -51,7 +51,7 @@ Five projects running in production, each built by directing AI coding tools. Cl
 - **Data:** about 4.9 million India places and named buildings from Overture Maps, cached on the device; live traffic from TomTom; routing from OSRM. Hazards come only from real user reports.
 - **Tech:** React, TypeScript, Vite, MapLibre, FastAPI, Render, Vercel. 26 backend tests.
 - Built for the Meta Global AI Developer Hackathon, 2026.
-- [Live app](https://vedhrishi-meta-maps.vercel.app/meta-maps/) · Code is private; walkthrough on request.
+- [Live app](https://vedhrishi-meta-maps.vercel.app/meta-maps/) · [Code](https://github.com/Vedhrishi/meta-maps)
 </details>
 
 <details>
