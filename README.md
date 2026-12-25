@@ -9,110 +9,31 @@
 
 ## About me
 
-**Final-year B.Tech student, Computer Science and Engineering, CMR Technical Campus, Hyderabad.**
-Looking for an internship from **January 2027** in **financial analysis, business analysis or data analytics**. My long-term goal is investment banking.
+Final-year B.Tech CSE student at CMR Technical Campus, Hyderabad, focused on **financial analysis and data analytics**. Treasurer of The Lexis Club (350+ members). Looking for an internship from **January 2027**.
 
-I build my projects by directing AI coding tools, mainly Claude: I find the problem, decide what to build, then test it and launch it with a live demo and documentation. I want an internship where I can work on real business or financial data and learn from an analyst team.
+I build by directing AI coding tools, mainly Claude: I find the problem, scope it, test it and launch it.
 
-## At a glance
+## Featured projects
 
-<p align="center"><img src="assets/stats.svg" alt="Projects, live demos and languages across all repositories" width="100%"></p>
+| Project | What it does | Links |
+|---|---|---|
+| **Meta Maps** | One photo reports a road hazard; an AI model checks it and nearby drivers see it in seconds. Built solo for the Meta Global AI Developer Hackathon. | [Live](https://vedhrishi-meta-maps.vercel.app/meta-maps/) · [Code](https://github.com/Vedhrishi/meta-maps) |
+| **B-School Atlas** | MBA payback model: NPV, IRR, loan schedule and sensitivity table across 51 Indian business schools. | [Live](https://vedhrishi-bschool-atlas.vercel.app/) · [Code](https://github.com/Vedhrishi/bschool-atlas) |
+| **Plastic Decoder** | Identifies PET, HDPE, PP and PS from a photo, entirely in the browser. | [Live](https://plastic-decoder-project.vercel.app) · [Code](https://github.com/Vedhrishi/AI-PLASTIC-SORTING-WEBSITE) |
+| **RISHI: Indian Stocks Explained** | 100-episode animated financial-literacy series. Education only, no stock tips. | [Live](https://rishi-indian-stocks-explained.vercel.app) · [Code](https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED) |
 
-## Live projects
+## Other work
 
-Five projects running in production, each built by directing AI coding tools. Click a card to open it.
-
-<p align="center"><a href="https://vedhrishi-meta-maps.vercel.app/meta-maps/"><img src="assets/featured-meta-maps.svg" alt="Meta Maps, live: a hazard appears on the route and the Guardian switches to a safer road" width="100%"></a><br><a href="https://vedhrishi-meta-maps.vercel.app/meta-maps/">Open the app</a> · <a href="https://github.com/Vedhrishi/meta-maps">View code</a></p>
-
-<p align="center"><a href="https://rishi-indian-stocks-explained.vercel.app"><img src="assets/live-stocks.svg" alt="RISHI | Indian Stocks Explained, live project" width="100%"></a><br><a href="https://rishi-indian-stocks-explained.vercel.app">Open the site</a> · <a href="https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED">View code</a></p>
-
-<p align="center"><a href="https://intellitrap-batch-3.vercel.app"><img src="assets/live-intellitrap.svg" alt="IntelliTrap, live project" width="100%"></a><br><a href="https://intellitrap-batch-3.vercel.app">Open the site</a></p>
-
-<p align="center"><a href="https://plastic-decoder-project.vercel.app"><img src="assets/live-plastic.svg" alt="Plastic Decoder, live project" width="100%"></a><br><a href="https://plastic-decoder-project.vercel.app">Open the site</a> · <a href="https://github.com/Vedhrishi/AI-PLASTIC-SORTING-WEBSITE">View code</a></p>
-
-<p align="center"><a href="https://vedhrishi-bschool-atlas.vercel.app/"><img src="assets/live-atlas.svg" alt="B-School Atlas, live project" width="100%"></a><br><a href="https://vedhrishi-bschool-atlas.vercel.app/">Open the site</a> · <a href="https://github.com/Vedhrishi/bschool-atlas">View code</a></p>
-
-## More projects
-
-<table width="100%">
-<tr>
-<td width="50%" valign="top"><img src="assets/card-5.svg" alt="BioLock SSD" width="100%"><br>Code is private; walkthrough on request.</td>
-<td width="50%"></td>
-</tr>
-</table>
-
-### Project details
-
-<details open>
-<summary><b>Meta Maps</b>: navigation that warns you about the road</summary>
-
-- **Problem:** maps tell you the fastest route but not about the pothole, flood or accident on it.
-- **What it does:** drivers report hazards by photo or voice and nearby users see them within seconds. A Guardian agent compares safer alternatives and re-routes only when one is clearly better. Spoken traffic summary for every trip, "nearest petrol pump" style search, and hands-free voice control.
-- **Data:** about 4.9 million India places and named buildings from Overture Maps, cached on the device; live traffic from TomTom; routing from OSRM. Hazards come only from real user reports.
-- **Tech:** React, TypeScript, Vite, MapLibre, FastAPI, Render, Vercel. 26 backend tests.
-- Built for the Meta Global AI Developer Hackathon, 2026.
-- [Live app](https://vedhrishi-meta-maps.vercel.app/meta-maps/) · [Code](https://github.com/Vedhrishi/meta-maps)
-</details>
-
-<details>
-<summary><b>RISHI | Indian Stocks Explained</b>: financial literacy for first-time Indian investors</summary>
-
-- **Problem:** stock-market education for beginners is jargon-heavy and mostly English-only.
-- **What it is:** a series of 80-second animated episodes (100 episodes, 200 short videos, released twice a day) on Instagram, YouTube and Facebook, plus a website that gathers them.
-- **Data and tech:** episode metadata and schedules in Supabase (Postgres); static front end on Vercel; strict content-security policy and database row-level security.
-- **Rules I set:** education only, no stock tips, no return promises, clear disclaimers.
-- [Live site](https://rishi-indian-stocks-explained.vercel.app) · [Code](https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED)
-</details>
-
-<details>
-<summary><b>IntelliTrap</b>: secure cloud storage with risk scoring</summary>
-
-- **Problem:** stolen credentials let attackers browse a user's files unnoticed.
-- **What it does:** a RandomForest model scores each session; suspicious sessions are diverted to decoy data while an admin console shows the threat. The model is trained on a synthetic dataset, and the app works at the application layer only.
-- **Tech:** TypeScript, Vite, Supabase (Postgres, row-level security), scikit-learn.
-- [Live demo](https://intellitrap-batch-3.vercel.app)
-</details>
-
-<details>
-<summary><b>Plastic Decoder</b>: plastic resin identification in the browser</summary>
-
-- **Problem:** people cannot tell plastic types apart, so recyclable material gets contaminated.
-- **What it does:** identifies PET, HDPE, PP and PS from a photo and gives disposal guidance. YOLOv8 and ResNet-18 run on-device, so photos never leave the phone.
-- **Measured:** mobile Lighthouse 100 SEO and 100 best practices (checked 25 Oct 2026).
-- **Tech:** React, Vite, ONNX models, JavaScript.
-- [Live demo](https://plastic-decoder-project.vercel.app) · [Code](https://github.com/Vedhrishi/AI-PLASTIC-SORTING-WEBSITE)
-</details>
-
-<details>
-<summary><b>BioLock SSD</b>: face-authenticated drive lock</summary>
-
-- **Problem:** a lost USB drive means lost data.
-- **What it does:** unlocks only after presence, blink and head-turn checks plus a face match, then opens an encrypted vault (X25519, ChaCha20-Poly1305). Refuses to run from an internal drive. Includes 214 automated tests in CI.
-- **Team:** B.Tech project with Ejjigani Sai Karthik and Gatta Tejasree.
-- **Tech:** Python, OpenCV, Tkinter, Windows desktop.
-- Code is private; walkthrough on request.
-</details>
-
-<details>
-<summary><b>B-School Atlas</b>: compare MBA destinations and Indian B-school cut-offs</summary>
-
-- **Problem:** MBA applicants juggle scattered data on fees, cut-offs and salaries across countries and exams.
-- **What it does:** compares destinations by cost, salary and payback; filters Indian colleges by exam and percentile; sidebar navigation with site-wide search over colleges, countries, exams and glossary terms.
-- **Tech:** vanilla JavaScript, HTML and CSS, unit tests with `node --test`, tests in GitHub Actions, hosted on Vercel.
-- [Live site](https://vedhrishi-bschool-atlas.vercel.app/) · [Code](https://github.com/Vedhrishi/bschool-atlas)
-</details>
+| Project | What it is | Access |
+|---|---|---|
+| **IntelliTrap** | Cloud storage that scores session risk and diverts suspicious users to decoy files. The model is trained on synthetic data. | [Live](https://intellitrap-batch-3.vercel.app) |
+| **BioLock SSD** | Face and liveness checks to open an encrypted USB vault. Team of three, work in progress. | Code private |
 
 ## Skills
 
-**AI and product:** prompt engineering (IBM certificate) · building with AI coding tools (Claude) · problem finding and scoping · testing and launch
-
-**Finance:** financial modelling (NPV, IRR, payback, sensitivity analysis) · MS Excel · financial markets (Yale certificate) · equity markets, followed daily
-
-## What the projects are built with
-
-The technologies in my repositories. AI coding tools wrote the code under my direction, so I do not list these as personal skills.
-
-<p align="center"><img src="assets/skills.svg" alt="Technologies in my repositories: Python, TypeScript, JavaScript, React, Vite, Tailwind CSS, FastAPI, Supabase, Vercel, Render, MapLibre GL, OSRM, Overture Maps, DuckDB, TomTom Traffic, Web Speech API, PostgreSQL, SQLite, scikit-learn, YOLOv8, ResNet-18, OpenCV, Gemini Vision, Git, GitHub Actions, Playwright, FFmpeg" width="100%"></p>
+**Finance:** financial modelling (NPV, IRR, payback, sensitivity) · MS Excel · financial markets  
+**Product:** prompt engineering · problem scoping · testing and launch  
+**Used in my projects (code written with AI tools):** Python · TypeScript · React · FastAPI · Supabase · Vercel
 
 ## Certifications
 
@@ -127,4 +48,4 @@ The technologies in my repositories. AI coding tools wrote the code under my dir
 
 ## Contact
 
-Open to internships from January 2027 in financial analysis, business analysis and data analytics. Email [vedhrishi54@gmail.com](mailto:vedhrishi54@gmail.com) or message me on [LinkedIn](https://www.linkedin.com/in/vedhrishi-pasupuleti/).
+[vedhrishi54@gmail.com](mailto:vedhrishi54@gmail.com) · [LinkedIn](https://www.linkedin.com/in/vedhrishi-pasupuleti/)
