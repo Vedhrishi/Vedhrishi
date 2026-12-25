@@ -16,14 +16,7 @@ I build my projects by directing AI coding tools, mainly Claude: I find the prob
 
 ## At a glance
 
-<p align="center"><img src="assets/stats.svg" alt="Projects, commits, live demos and languages across all repositories" width="100%"></p>
-
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Vedhrishi/Vedhrishi/output/github-snake-dark.svg">
-<img src="https://raw.githubusercontent.com/Vedhrishi/Vedhrishi/output/github-snake.svg" alt="My GitHub contribution graph, animated as a snake" width="100%">
-</picture>
-</p>
+<p align="center"><img src="assets/stats.svg" alt="Projects, live demos and languages across all repositories" width="100%"></p>
 
 ## Live projects
 
@@ -94,7 +87,7 @@ Five projects running in production, each built by directing AI coding tools. Cl
 <summary><b>BioLock SSD</b>: face-authenticated drive lock</summary>
 
 - **Problem:** a lost USB drive means lost data.
-- **What it does:** unlocks only after presence, blink and head-turn checks plus a face match, then opens an encrypted vault (X25519, ChaCha20-Poly1305). Refuses to run from an internal drive. Includes 203 automated tests in CI.
+- **What it does:** unlocks only after presence, blink and head-turn checks plus a face match, then opens an encrypted vault (X25519, ChaCha20-Poly1305). Refuses to run from an internal drive. Includes 214 automated tests in CI.
 - **Team:** B.Tech project with Ejjigani Sai Karthik and Gatta Tejasree.
 - **Tech:** Python, OpenCV, Tkinter, Windows desktop.
 - Code is private; walkthrough on request.
@@ -129,10 +122,9 @@ The technologies in my repositories. AI coding tools wrote the code under my dir
 | Financial Markets | Yale University via Coursera | May 2026 | [Verify](https://coursera.org/verify/BKT2CQFSGG1D) |
 | Foundations of Project Management | Google via Coursera | Jul 2026 | [Verify](https://coursera.org/verify/FU65M9YKDMUZ) |
 | Generative AI: Prompt Engineering Basics | IBM via Coursera | Jun 2026 | [Course](https://www.coursera.org/learn/generative-ai-prompt-engineering-for-everyone) |
+| Data Science Foundations | IBM via Coursera | Dec 2026 | [Verify](https://coursera.org/verify/GUF5H7BABBXX) |
 | Drupal Training | EduPyramids, SINE, IIT Bombay | Mar 2026 | Certificate ID 3920325YWC |
 
 ## Contact
 
 Open to internships from January 2027 in financial analysis, business analysis and data analytics. Email [vedhrishi54@gmail.com](mailto:vedhrishi54@gmail.com) or message me on [LinkedIn](https://www.linkedin.com/in/vedhrishi-pasupuleti/).
-
-<sub>Stats and cards above refresh automatically every day from my GitHub data.</sub>

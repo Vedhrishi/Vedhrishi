@@ -95,22 +95,21 @@ def banner():
 
 # ---------------------------------------------------------------- stats dashboard
 def stats(rows):
-    total_commits = sum(r["commits"] for r in rows)
     agg = {}
     for r in rows:
         for k, v in r["langs"].items():
             agg[k] = agg.get(k, 0) + v
     tot = sum(agg.values()) or 1
     langs = sorted(agg.items(), key=lambda kv: -kv[1])[:6]
-    tiles = [(len(rows), "projects"), (total_commits, "commits"), (sum(1 for r in rows if r["live"]), "live demos"), (len(agg), "languages")]
+    tiles = [(len(rows), "projects"), (sum(1 for r in rows if r["live"]), "live demos"), (len(agg), "languages")]
     t = ""
     for i, (n, label) in enumerate(tiles):
-        x = 30 + i * 235
+        x = 30 + i * 320
         t += (f'<g transform="translate({x},28)" opacity="0"><animate attributeName="opacity" values="0;1" dur=".6s" begin="{i*.15}s" fill="freeze"/>'
               f'<animateTransform attributeName="transform" type="translate" values="{x},44;{x},28" dur=".6s" begin="{i*.15}s" fill="freeze"/>'
-              f'<rect width="215" height="92" rx="16" fill="{CARD}" stroke="#22304d"/>'
-              f'<text x="107" y="50" text-anchor="middle" font-size="40" font-weight="700" fill="{ACCENT}" {FONT}>{n}</text>'
-              f'<text x="107" y="76" text-anchor="middle" font-size="16" fill="{MUTED}" {FONT}>{label}</text></g>')
+              f'<rect width="300" height="92" rx="16" fill="{CARD}" stroke="#22304d"/>'
+              f'<text x="150" y="50" text-anchor="middle" font-size="40" font-weight="700" fill="{ACCENT}" {FONT}>{n}</text>'
+              f'<text x="150" y="76" text-anchor="middle" font-size="16" fill="{MUTED}" {FONT}>{label}</text></g>')
     bars = ""
     for i, (k, v) in enumerate(langs):
         y = 175 + i * 34
@@ -122,7 +121,7 @@ def stats(rows):
                  f'<text x="{150+w+10}" y="{y+14}" font-size="14" fill="{MUTED}" {FONT}>{v/tot*100:.0f}%</text>')
     h = 175 + len(langs) * 34 + 20
     today = datetime.date.today().strftime("%d %b %Y")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {h}" role="img" aria-label="GitHub activity: {len(rows)} projects, {total_commits} commits">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {h}" role="img" aria-label="GitHub activity: {len(rows)} projects">
 <rect width="1000" height="{h}" rx="22" fill="{NAVY}"/>{t}
 <text x="30" y="152" font-size="20" font-weight="600" fill="{INK}" {FONT}>Languages across all projects</text>{bars}
 <text x="970" y="{h-12}" text-anchor="end" font-size="12" fill="{MUTED}" {FONT}>auto-updated {today}</text></svg>'''
@@ -144,7 +143,7 @@ def card(i, r):
 <rect x="28" y="56" width="120" height="3" rx="1.5" fill="url(#s{i})"><animate attributeName="x" values="28;332;28" dur="5s" repeatCount="indefinite"/></rect>
 <text x="28" y="42" font-size="22" font-weight="700" fill="{INK}" {FONT}>{esc(r['title'])}<animate attributeName="opacity" values="0;1" dur=".7s" fill="freeze"/></text>{live}
 {desc}{chips}
-<text x="28" y="228" font-size="13" fill="{MUTED}" {FONT}>{r['commits']} commit{'s' if r['commits'] != 1 else ''} · updated {r['pushed']}</text></svg>'''
+<text x="28" y="228" font-size="13" fill="{MUTED}" {FONT}>updated {r['pushed']}</text></svg>'''
 
 
 
