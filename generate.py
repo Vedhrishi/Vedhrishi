@@ -46,12 +46,21 @@ def commits(repo):
 
 
 def collect():
+    cache = OUT / "repos.json"
+    old = {r["repo"]: r for r in json.loads(cache.read_text())} if cache.exists() else {}
     rows = []
     for repo, title, blurb, live in REPOS:
-        meta = json.loads(gh("api", f"repos/{OWNER}/{repo}"))
-        langs = json.loads(gh("api", f"repos/{OWNER}/{repo}/languages"))
-        rows.append(dict(repo=repo, title=title, blurb=blurb, live=live, langs=langs, commits=commits(repo),
-                         pushed=meta["pushed_at"][:10], size=meta["size"], topics=meta.get("topics", [])))
+        try:
+            meta = json.loads(gh("api", f"repos/{OWNER}/{repo}"))
+            langs = json.loads(gh("api", f"repos/{OWNER}/{repo}/languages"))
+            row = dict(repo=repo, title=title, blurb=blurb, live=live, langs=langs, commits=commits(repo),
+                       pushed=meta["pushed_at"][:10], size=meta["size"], topics=meta.get("topics", []))
+        except subprocess.CalledProcessError:
+            if repo not in old:
+                raise
+            # Private repo: the Actions token cannot read it, so keep the last saved numbers.
+            row = {**old[repo], "title": title, "blurb": blurb, "live": live}
+        rows.append(row)
     return rows
 
 
