@@ -3,7 +3,7 @@
   "repo": "meta-maps",
   "title": "Meta Maps",
   "blurb": "Crowdsourced road-hazard navigation with a Guardian rerouting agent, live traffic and hands-free voice control.",
-  "live": "https://vedhrishi.github.io/meta-maps/",
+  "live": "https://vedhrishi-meta-maps.vercel.app/meta-maps/",
   "langs": {
    "TypeScript": 451654,
    "Python": 94306,
@@ -12,7 +12,7 @@
    "CSS": 7270,
    "JavaScript": 2040
   },
-  "commits": 50,
+  "commits": 53,
   "pushed": "2026-12-25",
   "size": 360128,
   "topics": [
@@ -131,13 +131,13 @@
   "repo": "bschool-atlas",
   "title": "B-School Atlas",
   "blurb": "Compare MBA destinations, Indian B-school cut-offs by exam and payback, with sidebar navigation and site-wide search.",
-  "live": "https://vedhrishi.github.io/bschool-atlas/",
+  "live": "https://vedhrishi-bschool-atlas.vercel.app/",
   "langs": {
    "JavaScript": 131101,
    "CSS": 36966,
    "HTML": 20225
   },
-  "commits": 6,
+  "commits": 9,
   "pushed": "2026-12-25",
   "size": 5980,
   "topics": [

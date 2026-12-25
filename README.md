@@ -29,7 +29,7 @@ I build my projects by directing AI coding tools, mainly Claude: I find the prob
 
 Five projects running in production, each built by directing AI coding tools. Click a card to open it.
 
-<p align="center"><a href="https://vedhrishi.github.io/meta-maps/"><img src="assets/featured-meta-maps.svg" alt="Meta Maps, live: a hazard appears on the route and the Guardian switches to a safer road" width="100%"></a><br><a href="https://vedhrishi.github.io/meta-maps/">Open the app</a> · <a href="https://github.com/Vedhrishi/meta-maps">Code</a></p>
+<p align="center"><a href="https://vedhrishi-meta-maps.vercel.app/meta-maps/"><img src="assets/featured-meta-maps.svg" alt="Meta Maps, live: a hazard appears on the route and the Guardian switches to a safer road" width="100%"></a><br><a href="https://vedhrishi-meta-maps.vercel.app/meta-maps/">Open the app</a> · Code is private; walkthrough on request.</p>
 
 <p align="center"><a href="https://rishi-indian-stocks-explained.vercel.app"><img src="assets/live-stocks.svg" alt="RISHI | Indian Stocks Explained, live project" width="100%"></a><br><a href="https://rishi-indian-stocks-explained.vercel.app">Open the site</a></p>
 
@@ -37,7 +37,7 @@ Five projects running in production, each built by directing AI coding tools. Cl
 
 <p align="center"><a href="https://plastic-decoder-project.vercel.app"><img src="assets/live-plastic.svg" alt="Plastic Decoder, live project" width="100%"></a><br><a href="https://plastic-decoder-project.vercel.app">Open the site</a></p>
 
-<p align="center"><a href="https://vedhrishi.github.io/bschool-atlas/"><img src="assets/live-atlas.svg" alt="B-School Atlas, live project" width="100%"></a><br><a href="https://vedhrishi.github.io/bschool-atlas/">Open the site</a> · <a href="https://github.com/Vedhrishi/bschool-atlas">Code</a></p>
+<p align="center"><a href="https://vedhrishi-bschool-atlas.vercel.app/"><img src="assets/live-atlas.svg" alt="B-School Atlas, live project" width="100%"></a><br><a href="https://vedhrishi-bschool-atlas.vercel.app/">Open the site</a> · Code is private; walkthrough on request.</p>
 
 ## More projects
 
@@ -56,9 +56,9 @@ Five projects running in production, each built by directing AI coding tools. Cl
 - **Problem:** maps tell you the fastest route but not about the pothole, flood or accident on it.
 - **What it does:** drivers report hazards by photo or voice and nearby users see them within seconds. A Guardian agent compares safer alternatives and re-routes only when one is clearly better. Spoken traffic summary for every trip, "nearest petrol pump" style search, and hands-free voice control.
 - **Data:** about 4.9 million India places and named buildings from Overture Maps, cached on the device; live traffic from TomTom; routing from OSRM. Hazards come only from real user reports.
-- **Tech:** React, TypeScript, Vite, MapLibre, FastAPI, Render, GitHub Pages. 26 backend tests.
+- **Tech:** React, TypeScript, Vite, MapLibre, FastAPI, Render, Vercel. 26 backend tests.
 - Built for the Meta Global AI Developer Hackathon, 2026.
-- [Live app](https://vedhrishi.github.io/meta-maps/) · [Code](https://github.com/Vedhrishi/meta-maps)
+- [Live app](https://vedhrishi-meta-maps.vercel.app/meta-maps/) · Code is private; walkthrough on request.
 </details>
 
 <details>
@@ -105,8 +105,8 @@ Five projects running in production, each built by directing AI coding tools. Cl
 
 - **Problem:** MBA applicants juggle scattered data on fees, cut-offs and salaries across countries and exams.
 - **What it does:** compares destinations by cost, salary and payback; filters Indian colleges by exam and percentile; sidebar navigation with site-wide search over colleges, countries, exams and glossary terms.
-- **Tech:** vanilla JavaScript, HTML and CSS, unit tests with `node --test`, GitHub Actions deploy to GitHub Pages.
-- [Live site](https://vedhrishi.github.io/bschool-atlas/) · [Code](https://github.com/Vedhrishi/bschool-atlas)
+- **Tech:** vanilla JavaScript, HTML and CSS, unit tests with `node --test`, tests in GitHub Actions, hosted on Vercel.
+- [Live site](https://vedhrishi-bschool-atlas.vercel.app/) · Code is private; walkthrough on request.
 </details>
 
 ## Skills

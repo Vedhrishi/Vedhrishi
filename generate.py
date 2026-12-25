@@ -12,7 +12,7 @@ OUT.mkdir(exist_ok=True)
 REPOS = [
     ("meta-maps", "Meta Maps",
      "Crowdsourced road-hazard navigation with a Guardian rerouting agent, live traffic and hands-free voice control.",
-     "https://vedhrishi.github.io/meta-maps/"),
+     "https://vedhrishi-meta-maps.vercel.app/meta-maps/"),
     ("RISHI-INDIAN-STOCKS-EXPLAINED", "RISHI | Indian Stocks Explained",
      "Financial-literacy video series for first-time Indian investors, with a live website that gathers every episode.",
      "https://rishi-indian-stocks-explained.vercel.app"),
@@ -27,7 +27,7 @@ REPOS = [
      None),
     ("bschool-atlas", "B-School Atlas",
      "Compare MBA destinations, Indian B-school cut-offs by exam and payback, with sidebar navigation and site-wide search.",
-     "https://vedhrishi.github.io/bschool-atlas/"),
+     "https://vedhrishi-bschool-atlas.vercel.app/"),
 ]
 LANG_COLOR = {"Python": "#3776ab", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "HTML": "#e34c26", "CSS": "#8a63d2",
               "PLpgSQL": "#336791", "PowerShell": "#5391fe", "Batchfile": "#c1f12e"}
@@ -190,7 +190,7 @@ LIVE = [
     ("plastic", "Plastic Decoder", "Identifies plastic types from a photo, on the device, so photos never leave the phone.",
      ["YOLOv8 + ResNet-18", "Lighthouse 100 SEO", "Works on-device"], "https://plastic-decoder-project.vercel.app", "plastic-decoder-project.vercel.app"),
     ("atlas", "B-School Atlas", "Compare MBA destinations and Indian B-school cut-offs by exam, percentile and payback.",
-     ["Site-wide search", "30 automated tests", "Auto-deployed from GitHub"], "https://vedhrishi.github.io/bschool-atlas/", "vedhrishi.github.io/bschool-atlas"),
+     ["Site-wide search", "30 automated tests", "Auto-deployed from GitHub"], "https://vedhrishi-bschool-atlas.vercel.app/", "vedhrishi-bschool-atlas.vercel.app"),
 ]
 
 
@@ -241,7 +241,7 @@ def live_card(i, kind, title, blurb, chips, url, short):
 # ---------------------------------------------------------------- skills chips (only tools used in the repos)
 def skills():
     groups = [("Languages in the repos", ["Python", "TypeScript", "JavaScript"]),
-              ("Web", ["React", "Vite", "Tailwind CSS", "FastAPI", "Supabase", "Vercel", "Render", "GitHub Pages"]),
+              ("Web", ["React", "Vite", "Tailwind CSS", "FastAPI", "Supabase", "Vercel", "Render"]),
               ("Maps and voice", ["MapLibre GL", "OSRM routing", "Overture Maps", "DuckDB", "TomTom Traffic", "Web Speech API"]),
               ("Data & ML", ["PostgreSQL", "SQLite", "scikit-learn", "YOLOv8", "ResNet-18", "OpenCV", "Gemini Vision"]),
               ("Delivery", ["Git", "GitHub Actions", "Playwright", "FFmpeg"])]
