@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XAT 2027 mock test</title>
+<meta name="claude:search" content="A timed full-length mock test for the XAT management entrance exam with 95 questions in four sections: quantitative ability and data interpretation, decision making, verbal and logical ability, and general knowledge. You answer one question at a time against a countdown clock, use a question palette and review marks, then paste an answer key to score yourself. Also known as an online exam simulator or practice paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a computer-based-test shell. Sticky clock bar on top, question left, palette right, action bar pinned at the bottom. */
+:root{
+  --bg:#f3f2ed; --surface:#ffffff; --ink:#18212b; --muted:#5a6675; --line:#d9d6cc;
+  --accent:#0c5d73; --accent-ink:#ffffff; --accent-soft:#dcebf0;
+  --ok:#2c7a4b; --ok-soft:#dcefe2; --bad:#b03a2a; --bad-soft:#f6dedb; --mark:#6a4ab0; --mark-soft:#e6dff5; --warn:#a85f00; --warn-soft:#f8e8cf;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#11171d; --surface:#1a222b; --ink:#e7ebf0; --muted:#98a4b3; --line:#2f3a46;
+    --accent:#5bb8d1; --accent-ink:#06222b; --accent-soft:#183643;
+    --ok:#62c186; --ok-soft:#173627; --bad:#ef8b7c; --bad-soft:#3d2320; --mark:#b49cf0; --mark-soft:#2c2543; --warn:#e6a24c; --warn-soft:#3b2e17;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11171d; --surface:#1a222b; --ink:#e7ebf0; --muted:#98a4b3; --line:#2f3a46;
+  --accent:#5bb8d1; --accent-ink:#06222b; --accent-soft:#183643;
+  --ok:#62c186; --ok-soft:#173627; --bad:#ef8b7c; --bad-soft:#3d2320; --mark:#b49cf0; --mark-soft:#2c2543; --warn:#e6a24c; --warn-soft:#3b2e17;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:1.6rem} h2{font-size:1.15rem} h3{font-size:1rem}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* buttons */
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:.6rem .95rem;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.mk{border-color:var(--mark);color:var(--mark)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.small{min-height:38px;padding:.4rem .8rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* intro */
+.intro{padding-block:28px 56px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{color:var(--muted);max-width:62ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tw{overflow-x:auto;margin:.5rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.45rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+table.plain th{background:transparent}
+.cols{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+ul.tight{margin:.3rem 0 0;padding-left:1.15rem} ul.tight li{margin:.25rem 0}
+.note{color:var(--muted);font-size:.9rem}
+.pill{display:inline-block;border-radius:99px;padding:.05rem .6rem;font-size:.8rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+
+/* test shell */
+.stick{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top{padding:calc(8px + env(safe-area-inset-top)) 16px 6px}
+.top .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand b{font-size:1rem;white-space:nowrap} .brand span{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.top .btn{white-space:nowrap}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.5rem;letter-spacing:.02em;padding:.1rem .7rem;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.clock.low{background:var(--bad-soft);color:var(--bad)}
+.tabs{background:var(--surface)}
+.tabs .in{max-width:1120px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:6px 16px}
+.tab{border:1px solid var(--line);background:transparent;border-radius:99px;padding:.35rem .85rem;white-space:nowrap;font-weight:600;font-size:.9rem}
+.tab i{font-style:normal;color:var(--muted);font-weight:500;margin-left:.35rem;font-variant-numeric:tabular-nums}
+.tab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)} .tab.on i{color:inherit;opacity:.85}
+.body{max-width:1120px;margin:0 auto;padding:16px 16px 140px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:920px){.body{grid-template-columns:minmax(0,1fr) 300px;padding-bottom:110px}}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.qn{font-weight:700;font-size:1.05rem}
+.chip{font-size:.78rem;font-weight:600;border-radius:99px;padding:.1rem .6rem;background:var(--accent-soft);color:var(--accent)}
+.chip.mk{background:var(--mark-soft);color:var(--mark)}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+.grp summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.grp summary::after{content:"Hide";font-size:.8rem;color:var(--muted);font-weight:500}
+.grp:not([open]) summary::after{content:"Show"}
+.gbody{padding:0 1rem .4rem;font-family:var(--serif);font-size:1.02rem;line-height:1.65;max-width:75ch}
+.gbody .poem{font-style:italic;padding-bottom:.6rem}
+.gbody table{font-family:var(--sans);font-size:.92rem}
+.qtext{font-size:1.06rem;margin:6px 0 14px;max-width:75ch}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:.75rem .9rem;min-height:48px}
+.opt b{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.85rem}
+.opt:hover{border-color:var(--accent)}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt.on b{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* palette */
+.pal{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;align-self:start}
+@media(min-width:920px){.pal{position:sticky;top:120px;max-height:calc(100vh - 240px);overflow:auto}}
+@media(max-width:919px){
+  .pal{position:fixed;left:0;right:0;bottom:0;z-index:40;border-radius:16px 16px 0 0;max-height:72vh;overflow:auto;transform:translateY(105%);transition:transform .2s;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .pal.open{transform:none;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:39}
+}
+.pal h3{margin:12px 0 6px;font-size:.9rem;display:flex;justify-content:space-between}
+.pal h3:first-of-type{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.q{height:38px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:.85rem;font-variant-numeric:tabular-nums;padding:0}
+.q.seen{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.q.ans{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.q.mk{background:var(--mark-soft);border-color:var(--mark);color:var(--mark)}
+.q.mk.ans{box-shadow:inset 0 0 0 2px var(--ok)}
+.q.cur{outline:3px solid var(--accent);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;color:var(--muted);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px;border:1.5px solid var(--line);background:var(--bg)}
+.legend .l-ans::before{background:var(--ok-soft);border-color:var(--ok)}
+.legend .l-seen::before{background:var(--bad-soft);border-color:var(--bad)}
+.legend .l-mk::before{background:var(--mark-soft);border-color:var(--mark)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.bar .in{max-width:1120px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.bar .grp2{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.bar .in{display:grid;grid-template-columns:repeat(4,1fr);gap:6px} .bar .grp2{display:contents} .bar .btn{width:100%;min-height:40px;padding:.4rem .2rem;font-size:.86rem} .bar .btn.primary{grid-column:1/-1}}
+@media(min-width:920px){.bar .pbtn{display:none}}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}
+.modal .box{background:var(--surface);border-radius:14px;max-width:460px;width:100%;padding:20px;border:1px solid var(--line)}
+.modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5rem .9rem;border-radius:8px;z-index:70;font-size:.9rem}
+
+/* results */
+.res{padding-block:24px 60px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile .big{font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile .sub{color:var(--muted);font-size:.85rem}
+.resp{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.resp div{border:1px solid var(--line);border-radius:8px;padding:.25rem .3rem;text-align:center;font-size:.82rem;background:var(--surface);font-variant-numeric:tabular-nums}
+.resp div b{display:block;font-size:1rem}
+.resp .skip b{color:var(--muted)}
+.resp .right{background:var(--ok-soft);border-color:var(--ok)} .resp .wrong{background:var(--bad-soft);border-color:var(--bad)}
+.keyin{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:.6rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;letter-spacing:.04em}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.6rem;font-size:.9rem;letter-spacing:.08em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.good{color:var(--ok)} .badc{color:var(--bad)}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.XAT_DATA = __DATA__;</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = window.XAT_DATA, Q = DATA.qs, G = DATA.groups, SEC = DATA.sections;
+  var P1 = 170 * 60 * 1000, P2 = 10 * 60 * 1000, LS = "xat27-mock-v1", L = "ABCD";
+  var app = document.getElementById("app");
+  var S, last = 0;
+  var hot = window.claude && window.claude.hot;
+
+  function fresh() { return { phase: "intro", p1End: 0, p2End: 0, ans: {}, mark: {}, seen: {}, spent: {}, cur: 1, thr: 12, key: "", drawer: false }; }
+  function load(d) {
+    var s = null;
+    if (d && d.phase) s = d;
+    else { try { s = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) {} }
+    var f = fresh(); if (s) for (var k in s) f[k] = s[k];
+    return f;
+  }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+
+  var secOf = function (id) { for (var i = 0; i < SEC.length; i++) if (id >= SEC[i].a && id <= SEC[i].b) return SEC[i]; };
+  var answered = function (id) { return S.ans[id] !== undefined; };
+  function phaseSecs() { return S.phase === "p2" ? SEC.filter(function (s) { return s.k === "GK"; }) : SEC.filter(function (s) { return s.k !== "GK"; }); }
+  function range() { return S.phase === "p2" ? [76, 95] : [1, 75]; }
+  function cnt(s) { var a = 0, m = 0; for (var i = s.a; i <= s.b; i++) { if (answered(i)) a++; if (S.mark[i]) m++; } return { a: a, m: m, n: s.b - s.a + 1 }; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function fmt(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0");
+  }
+  function mins(sec) { var m = Math.round((sec || 0) / 60); return m + " min"; }
+  function remaining() { return Math.max(0, (S.phase === "p1" ? S.p1End : S.p2End) - Date.now()); }
+  function charge() {
+    var now = Date.now();
+    if ((S.phase === "p1" || S.phase === "p2") && last) S.spent[S.cur] = (S.spent[S.cur] || 0) + (now - last) / 1000;
+    last = now;
+  }
+
+  /* ---------- phases ---------- */
+  function startP1() {
+    S = fresh(); S.phase = "p1"; S.p1End = Date.now() + P1; S.seen[1] = 1; last = Date.now(); save(); render();
+  }
+  function endP1() { charge(); S.phase = "gkintro"; S.drawer = false; save(); render(); }
+  function startGK() { S.phase = "p2"; S.p2End = Date.now() + P2; S.cur = 76; S.seen[76] = 1; last = Date.now(); save(); render(); }
+  function finish() { charge(); S.phase = "result"; S.drawer = false; save(); render(); }
+  function reset() { S = fresh(); save(); render(); }
+
+  function tick() {
+    if (S.phase !== "p1" && S.phase !== "p2") return;
+    var r = remaining(), c = document.getElementById("clock");
+    if (c) { c.textContent = fmt(r); c.classList.toggle("low", S.phase === "p1" ? r < 10 * 60000 : r < 2 * 60000); }
+    if (r <= 0) { closeModal(); if (S.phase === "p1") endP1(); else finish(); }
+  }
+
+  /* ---------- navigation ---------- */
+  function go(id) {
+    var r = range(); id = Math.min(r[1], Math.max(r[0], id));
+    charge(); S.cur = id; S.seen[id] = 1; S.drawer = false; save(); showQ(); updateAll(); window.scrollTo(0, 0);
+  }
+  function next() { var r = range(); if (S.cur < r[1]) go(S.cur + 1); else toast("This is the last question of this part."); }
+  function prev() { var r = range(); if (S.cur > r[0]) go(S.cur - 1); }
+
+  /* ---------- views ---------- */
+  function render() {
+    closeModal();
+    if (S.phase === "intro") return renderIntro();
+    if (S.phase === "p1" || S.phase === "p2") return renderTest();
+    if (S.phase === "gkintro") return renderGkIntro();
+    return renderResult();
+  }
+
+  function renderIntro() {
+    app.innerHTML =
+      '<div class="wrap intro">' +
+      '<div><div class="eyebrow">Mock 1 · Sunday 3 January 2027 pattern</div><h1>XAT 2027 full-length mock</h1>' +
+      '<p class="lede">95 questions, built to the pattern XLRI has used in recent papers. Part 1 runs 170 minutes with free movement between sections, then Part 2 (General Knowledge) runs 10 minutes. The answers are in the separate PDF, so nothing in this page gives them away.</p></div>' +
+      '<div class="card"><h2>The paper</h2>' +
+      '<div class="tw"><table><thead><tr><th>Section</th><th>Questions</th><th>Time</th></tr></thead><tbody>' +
+      '<tr><td>QA-DI (19 QA, 9 DI)</td><td>28</td><td rowspan="3">Part 1: 170 min, any order</td></tr>' +
+      '<tr><td>Decision Making (7 caselets of 3)</td><td>21</td></tr>' +
+      '<tr><td>Verbal and Logical Ability</td><td>26</td></tr>' +
+      '<tr><td>General Knowledge</td><td>20</td><td>Part 2: 10 min</td></tr>' +
+      '</tbody></table></div>' +
+      '<ul class="tight"><li>Part 1: +1 correct, −0.25 wrong, −0.10 for each unanswered question beyond the free skips.</li>' +
+      '<li>Part 2: +1 correct, no negative marking, not part of the percentile.</li></ul>' +
+      '<p class="note">Free skips: most 2027 sources report that the first 12 unanswered questions in Part 1 carry no penalty (it was 8 earlier). A few sites still print 8, so check the official XAT brochure. You can switch between 12 and 8 when you score.</p></div>' +
+      '<div class="cols"><div class="card"><h3>How the mix was chosen</h3><ul class="tight">' +
+      '<li><b>Quant (19 questions):</b> number theory 7, geometry 5, modern maths 3, arithmetic 3, algebra 1, following a breakdown of last year\'s paper.</li>' +
+      '<li><b>DI:</b> three sets of three: a lending caselet, a table, and a nested-share (sunburst-style) set.</li>' +
+      '<li><b>Decision Making:</b> seven caselets covering people management, personal choices, ethics, business and public policy, with best-action, least-important and combination-of-statements questions.</li>' +
+      '<li><b>VALR:</b> five passages and a poem (15 questions), critical reasoning, para jumbles, vocabulary and grammar.</li></ul></div>' +
+      '<div class="card"><h3>How to use it</h3><ul class="tight">' +
+      '<li>Questions 1 to 75 are Part 1 and can be taken in any order. The sections run in the 2026 order: QA-DI, DM, VALR.</li>' +
+      '<li>Suggested budget: QA-DI 65 min, DM 45 min, VALR 55 min, 5 min to review.</li>' +
+      '<li>Ending Part 1 moves you to General Knowledge and you cannot return.</li>' +
+      '<li>Your progress is saved on this device, so a refresh will not lose the clock.</li>' +
+      '<li>When you finish, paste the answer key from the PDF to see your score by section.</li></ul></div></div>' +
+      '<div class="row"><button class="btn primary" data-act="start">Start Part 1 (170 min)</button><span class="note">The clock starts when you press the button.</span></div>' +
+      '</div>';
+  }
+
+  function renderTest() {
+    var p2 = S.phase === "p2";
+    app.innerHTML =
+      '<div class="stick"><header class="top"><div class="in"><div class="brand"><b>XAT 2027 mock</b><span>' + (p2 ? "Part 2 of 2 · GK" : "Part 1 of 2") + '</span></div>' +
+      '<div class="clock" id="clock" role="timer">' + fmt(remaining()) + '</div>' +
+      '<button class="btn small primary" data-act="submit">' + (p2 ? "Submit" : "End Part 1") + '</button></div></header>' +
+      '<nav class="tabs" id="tabs" aria-label="Sections"><div class="in" id="tabrow"></div></nav></div>' +
+      '<div class="body"><main id="qpane"></main><aside class="pal" id="pal" aria-label="Question palette"></aside></div>' +
+      '<footer class="bar"><div class="in"><div class="grp2"><button class="btn" data-act="prev">Previous</button><button class="btn mk" data-act="marknext">Mark &amp; next</button><button class="btn" data-act="clear">Clear</button></div>' +
+      '<div class="grp2"><button class="btn pbtn" data-act="pal">Palette</button><button class="btn primary" data-act="next">Save and next</button></div></div></footer>' +
+      '<div id="scrimHost"></div>';
+    showQ(); updateAll(); tick();
+  }
+
+  function showQ() {
+    var q = Q[S.cur - 1], g = q.group ? G[q.group] : null, sec = secOf(q.id), pane = document.getElementById("qpane");
+    if (!pane) return;
+    var opts = q.opts.map(function (o, i) {
+      var on = S.ans[q.id] === i;
+      return '<button type="button" class="opt' + (on ? " on" : "") + '" data-act="opt" data-i="' + i + '" role="radio" aria-checked="' + on + '"><b>' + L[i] + '</b><span>' + o + '</span></button>';
+    }).join("");
+    pane.innerHTML =
+      '<div class="qmeta"><span class="qn">Question ' + q.id + '</span><span class="chip">' + sec.name + '</span>' + (S.mark[q.id] ? '<span class="chip mk">Marked for review</span>' : "") + '</div>' +
+      (g ? '<details class="grp" open><summary>' + g.title + '</summary><div class="gbody">' + g.html + '</div></details>' : "") +
+      '<div class="qtext">' + q.text + '</div><div class="opts" role="radiogroup" aria-label="Options">' + opts + '</div>';
+  }
+
+  function updateAll() {
+    var cur = secOf(S.cur), row = document.getElementById("tabrow"), pal = document.getElementById("pal");
+    if (!row || !pal) return;
+    row.innerHTML = phaseSecs().map(function (s) {
+      var c = cnt(s);
+      return '<button class="tab' + (s.k === cur.k ? " on" : "") + '" data-act="sec" data-v="' + s.a + '">' + (s.k === "DM" ? "DM" : s.name) + '<i>' + c.a + "/" + c.n + '</i></button>';
+    }).join("");
+    var html = "";
+    phaseSecs().forEach(function (s) {
+      var c = cnt(s);
+      html += '<h3><span>' + s.name + '</span><span class="note">' + c.a + " answered</span></h3><div class=\"grid\">";
+      for (var i = s.a; i <= s.b; i++) {
+        var cl = "q";
+        if (answered(i)) cl += " ans"; else if (S.seen[i]) cl += " seen";
+        if (S.mark[i]) cl += " mk";
+        if (i === S.cur) cl += " cur";
+        html += '<button class="' + cl + '" data-act="go" data-v="' + i + '" aria-label="Question ' + i + '">' + i + "</button>";
+      }
+      html += "</div>";
+    });
+    html += '<div class="legend"><span class="l-ans">Answered</span><span class="l-seen">Seen, no answer</span><span class="l-mk">Marked</span><span>Not seen</span></div>';
+    pal.innerHTML = html;
+    pal.classList.toggle("open", !!S.drawer);
+    document.getElementById("scrimHost").innerHTML = S.drawer ? '<div class="scrim" data-act="pal"></div>' : "";
+  }
+
+  function p1Stats() {
+    var a = 0; for (var i = 1; i <= 75; i++) if (answered(i)) a++;
+    var un = 75 - a, pen = Math.max(0, un - S.thr) * 0.1;
+    return { a: a, un: un, pen: pen };
+  }
+
+  function askSubmit() {
+    if (S.phase === "p1") {
+      var st = p1Stats();
+      modal("End Part 1?",
+        "<p>You have answered <b>" + st.a + "</b> of 75 questions and left <b>" + st.un + "</b> unanswered.</p>" +
+        "<p class=\"note\">The first " + S.thr + " unanswered questions cost nothing; each one beyond that costs 0.10 marks" + (st.un > S.thr ? " (about " + st.pen.toFixed(1) + " marks right now)" : "") + ".</p>" +
+        "<p>Part 2 (General Knowledge, 10 minutes) starts next. You cannot come back to Part 1.</p>",
+        [["Keep working", ""], ["End Part 1", "primary", endP1]]);
+    } else {
+      var a = 0; for (var i = 76; i <= 95; i++) if (answered(i)) a++;
+      modal("Submit the test?", "<p>You have answered <b>" + a + "</b> of 20 General Knowledge questions. There is no negative marking here.</p>", [["Keep working", ""], ["Submit", "primary", finish]]);
+    }
+  }
+
+  function renderGkIntro() {
+    var st = p1Stats();
+    app.innerHTML = '<div class="wrap intro"><div><div class="eyebrow">Part 1 complete</div><h1>Part 2: General Knowledge</h1>' +
+      '<p class="lede">You answered ' + st.a + ' of 75 questions in Part 1. General Knowledge has 20 questions in 10 minutes, with no negative marking and no effect on the percentile.</p></div>' +
+      '<div class="row"><button class="btn primary" data-act="startgk">Start Part 2 (10 min)</button></div></div>';
+  }
+
+  /* ---------- results ---------- */
+  function respString() { var s = ""; for (var i = 1; i <= 95; i++) s += answered(i) ? L[S.ans[i]] : "-"; return s; }
+
+  function compute() {
+    var key = (S.key || "").toUpperCase().replace(/[^A-D]/g, "");
+    if (!key) return null;
+    if (key.length !== 95) return { err: "That key has " + key.length + " letters. It should have 95, one for each question." };
+    var per = {}, rows = [];
+    SEC.forEach(function (s) { per[s.k] = { c: 0, w: 0, u: 0, n: s.b - s.a + 1, name: s.name }; });
+    for (var i = 1; i <= 95; i++) {
+      var s = secOf(i), a = S.ans[i], st;
+      if (a === undefined) { per[s.k].u++; st = "skip"; }
+      else if (L[a] === key[i - 1]) { per[s.k].c++; st = "right"; }
+      else { per[s.k].w++; st = "wrong"; }
+      rows.push({ i: i, a: a === undefined ? "–" : L[a], k: key[i - 1], st: st });
+    }
+    var c = 0, w = 0, u = 0;
+    ["QA", "DM", "VA"].forEach(function (k) { c += per[k].c; w += per[k].w; u += per[k].u; });
+    var pen = Math.max(0, u - S.thr) * 0.1;
+    return { per: per, rows: rows, p1: c - w * 0.25 - pen, c: c, w: w, u: u, pen: pen, gk: per.GK.c };
+  }
+  function n2(x) { return (Math.round(x * 100) / 100).toFixed(2).replace(/\.?0+$/, ""); }
+
+  function scoreHTML() {
+    var r = compute();
+    if (!r) return "";
+    if (r.err) return '<p class="badc">' + r.err + "</p>";
+    var secTiles = ["QA", "DM", "VA"].map(function (k) {
+      var p = r.per[k], sc = p.c - p.w * 0.25, att = p.c + p.w;
+      return '<div class="tile"><div class="sub">' + p.name + "</div><div class=\"big\">" + n2(sc) + ' <span class="sub">/ ' + p.n + '</span></div><div class="sub">' + att + " attempted · " + p.c + " right · " + p.w + " wrong · accuracy " + (att ? Math.round(p.c / att * 100) : 0) + "%</div></div>";
+    }).join("");
+    var rows = r.rows.map(function (x) {
+      return '<div class="' + x.st + '"><b>' + x.i + "</b>" + (x.st === "skip" ? "skipped<br>key " + x.k : x.a + (x.st === "right" ? " ✓" : " → " + x.k)) + "</div>";
+    }).join("");
+    var band = r.p1 >= 40 ? "Above 40 out of 75 has pointed to 99+ percentile in recent coaching estimates." : r.p1 >= 35 ? "Around 35 to 40 out of 75 has pointed to 95+ percentile in recent coaching estimates." : r.p1 >= 28 ? "Roughly 28 to 35 is a competitive-but-not-top-band range in recent estimates." : "Below about 28 out of 75 is the range to work on.";
+    return '<div class="tiles"><div class="tile"><div class="sub">Part 1 score</div><div class="big">' + n2(r.p1) + ' <span class="sub">/ 75</span></div><div class="sub">' + r.c + " right, " + r.w + " wrong (−" + n2(r.w * 0.25) + "), " + r.u + " unanswered" + (r.pen ? ", skip penalty −" + n2(r.pen) : ", no skip penalty") + '</div></div>' +
+      '<div class="tile"><div class="sub">General Knowledge</div><div class="big">' + r.gk + ' <span class="sub">/ 20</span></div><div class="sub">Not counted in the percentile</div></div></div>' +
+      '<div class="tiles">' + secTiles + "</div>" +
+      '<p class="note">' + band + " These bands come from third-party estimates for the 2026 paper. This mock is not scaled the way XLRI scales results, so treat it as a rough guide.</p>" +
+      '<details class="grp" open><summary>Question-by-question</summary><div class="gbody" style="font-family:var(--sans)"><div class="resp">' + rows + "</div></div></details>";
+  }
+
+  function renderResult() {
+    var tiles = SEC.map(function (s) {
+      var c = cnt(s), sp = 0; for (var i = s.a; i <= s.b; i++) sp += S.spent[i] || 0;
+      return '<div class="tile"><div class="sub">' + s.name + '</div><div class="big">' + c.a + ' <span class="sub">/ ' + c.n + '</span></div><div class="sub">answered · ' + mins(sp) + " spent</div></div>";
+    }).join("");
+    var rs = respString();
+    var grid = ""; for (var i = 1; i <= 95; i++) grid += "<div class=\"" + (answered(i) ? "" : "skip") + "\"><b>" + (answered(i) ? L[S.ans[i]] : "–") + "</b>" + i + "</div>";
+    app.innerHTML =
+      '<div class="wrap res"><div><div class="eyebrow">Test submitted</div><h1>Your responses</h1><p class="lede">Open the answer-key PDF, copy its 95-letter key line and paste it below to score yourself.</p></div>' +
+      '<div class="tiles">' + tiles + "</div>" +
+      '<div class="card"><h2>Score your paper</h2><p class="note">The key is not stored in this page. Paste the line from the PDF (spaces are fine).</p>' +
+      '<label for="keyIn" class="sr">Answer key</label><textarea id="keyIn" class="keyin" rows="3" placeholder="95 letters, A to D">' + esc(S.key) + "</textarea>" +
+      '<div class="row" style="margin-top:10px"><label for="thr">Free skips in Part 1</label><select id="thr" class="btn small"><option value="12"' + (S.thr === 12 ? " selected" : "") + '>12 (reported for 2027)</option><option value="8"' + (S.thr === 8 ? " selected" : "") + '>8 (older rule)</option></select>' +
+      '<button class="btn primary small" data-act="score">Score my paper</button></div><div id="scoreOut" style="margin-top:14px">' + scoreHTML() + "</div></div>" +
+      '<div class="card"><h2>Response sheet</h2><div class="resp" style="margin:10px 0">' + grid + '</div><div class="mono" id="respStr">' + rs + '</div><div class="row" style="margin-top:10px"><button class="btn small" data-act="copy">Copy my responses</button></div></div>' +
+      '<div class="row"><button class="btn danger" data-act="again">Start a new attempt</button></div></div>';
+  }
+
+  /* ---------- helpers ---------- */
+  var modalCb = [];
+  function modal(title, body, btns) {
+    closeModal();
+    var d = document.createElement("div"); d.className = "modal"; d.id = "modal"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+    modalCb = btns.map(function (b) { return b[2]; });
+    d.innerHTML = '<div class="box"><h2>' + title + "</h2><div style=\"margin-top:10px\">" + body + '</div><div class="row">' +
+      btns.map(function (b, i) { return '<button class="btn ' + (b[1] || "") + '" data-act="mbtn" data-i="' + i + '">' + b[0] + "</button>"; }).join("") + "</div></div>";
+    document.body.appendChild(d);
+    var f = d.querySelector(".btn.primary") || d.querySelector(".btn"); if (f) f.focus();
+  }
+  function closeModal() { var m = document.getElementById("modal"); if (m) m.remove(); }
+  var toastT;
+  function toast(t) {
+    var o = document.querySelector(".toast"); if (o) o.remove();
+    var d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d);
+    clearTimeout(toastT); toastT = setTimeout(function () { d.remove(); }, 2200);
+  }
+  function copyText(t) {
+    try { navigator.clipboard.writeText(t).then(function () { toast("Copied"); }, function () { toast("Select the text and copy it by hand"); }); }
+    catch (e) { toast("Select the text and copy it by hand"); }
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-act]"); if (!t) return;
+    var a = t.getAttribute("data-act"), v = t.getAttribute("data-v"), q;
+    if (a === "start") startP1();
+    else if (a === "startgk") startGK();
+    else if (a === "opt") { q = Q[S.cur - 1]; S.ans[q.id] = +t.getAttribute("data-i"); save(); showQ(); updateAll(); }
+    else if (a === "clear") { delete S.ans[S.cur]; save(); showQ(); updateAll(); }
+    else if (a === "next") next();
+    else if (a === "prev") prev();
+    else if (a === "marknext") { S.mark[S.cur] = S.mark[S.cur] ? 0 : 1; if (S.mark[S.cur]) { save(); next(); updateAll(); } else { save(); showQ(); updateAll(); } }
+    else if (a === "go" || a === "sec") go(+v);
+    else if (a === "pal") { S.drawer = !S.drawer; updateAll(); }
+    else if (a === "submit") askSubmit();
+    else if (a === "mbtn") { var cb = modalCb[+t.getAttribute("data-i")]; closeModal(); if (cb) cb(); }
+    else if (a === "score") { var ki = document.getElementById("keyIn"); S.key = ki ? ki.value : S.key; var th = document.getElementById("thr"); if (th) S.thr = +th.value; save(); document.getElementById("scoreOut").innerHTML = scoreHTML() || '<p class="note">Paste the key first.</p>'; }
+    else if (a === "copy") copyText(respString());
+    else if (a === "again") modal("Start a new attempt?", "<p>This clears your current responses and timers.</p>", [["Cancel", ""], ["Start over", "danger", reset]]);
+  });
+  document.addEventListener("input", function (e) { if (e.target.id === "keyIn") { S.key = e.target.value; save(); } });
+
+  /* ---------- boot ---------- */
+  function start(d) {
+    S = load(d);
+    if (S.phase === "p1" && remaining() <= 0) S.phase = "gkintro";
+    if (S.phase === "p2" && remaining() <= 0) S.phase = "result";
+    last = Date.now();
+    if (hot && hot.snapshot) hot.snapshot(function () { return S; });
+    render();
+    setInterval(tick, 500);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { last = Date.now(); tick(); } });
+  }
+  if (hot && hot.ready) hot.ready(function (d) { start(d && d.phase ? d : {}); }); else start({});
+})();
+</script>
+</body>
+</html>
