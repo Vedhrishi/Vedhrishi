@@ -5,16 +5,15 @@
   "blurb": "Crowdsourced road-hazard navigation with a Guardian rerouting agent, live traffic and hands-free voice control.",
   "live": "https://vedhrishi-meta-maps.vercel.app/meta-maps/",
   "langs": {
-   "TypeScript": 451654,
-   "Python": 94306,
-   "Java": 20406,
-   "HTML": 8072,
+   "TypeScript": 451027,
+   "Python": 92517,
+   "HTML": 8116,
    "CSS": 7270,
    "JavaScript": 2040
   },
-  "commits": 55,
+  "commits": 56,
   "pushed": "2026-12-25",
-  "size": 360128,
+  "size": 361581,
   "topics": [
    "fastapi",
    "hackathon",
@@ -33,16 +32,16 @@
   "live": "https://rishi-indian-stocks-explained.vercel.app",
   "langs": {
    "Python": 82139,
-   "JavaScript": 47414,
+   "JavaScript": 47438,
    "HTML": 44833,
    "CSS": 35578,
    "PLpgSQL": 1713,
    "PowerShell": 947,
    "Batchfile": 558
   },
-  "commits": 111,
+  "commits": 114,
   "pushed": "2026-12-25",
-  "size": 77866,
+  "size": 77870,
   "topics": [
    "animation",
    "claude-code",
@@ -92,9 +91,9 @@
    "CSS": 3069,
    "HTML": 1003
   },
-  "commits": 29,
-  "pushed": "2026-12-12",
-  "size": 67161,
+  "commits": 30,
+  "pushed": "2026-12-25",
+  "size": 67162,
   "topics": [
    "computer-vision",
    "privacy-first",
@@ -135,11 +134,12 @@
   "langs": {
    "JavaScript": 131101,
    "CSS": 36966,
-   "HTML": 20225
+   "HTML": 20225,
+   "Shell": 364
   },
-  "commits": 9,
+  "commits": 10,
   "pushed": "2026-12-25",
-  "size": 5980,
+  "size": 5992,
   "topics": [
    "calculator",
    "cat-exam",
