@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>XAT 2027 mock test</title>
+<title>__TITLE__</title>
 <meta name="claude:search" content="A timed full-length mock test for the XAT management entrance exam with 95 questions in four sections: quantitative ability and data interpretation, decision making, verbal and logical ability, and general knowledge. You answer one question at a time against a countdown clock, use a question palette and review marks, then paste an answer key to score yourself. Also known as an online exam simulator or practice paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,8 +162,8 @@ ul.tight{margin:.3rem 0 0;padding-left:1.15rem} ul.tight li{margin:.25rem 0}
 <script>
 (function () {
   "use strict";
-  var DATA = window.XAT_DATA, Q = DATA.qs, G = DATA.groups, SEC = DATA.sections;
-  var P1 = 170 * 60 * 1000, P2 = 10 * 60 * 1000, LS = "xat27-mock-v1", L = "ABCD";
+  var DATA = window.XAT_DATA, Q = DATA.qs, G = DATA.groups, SEC = DATA.sections, META = DATA.meta;
+  var P1 = 170 * 60 * 1000, P2 = 10 * 60 * 1000, LS = META.ls, L = "ABCD";
   var app = document.getElementById("app");
   var S, last = 0;
   var hot = window.claude && window.claude.hot;
@@ -233,8 +233,8 @@ ul.tight{margin:.3rem 0 0;padding-left:1.15rem} ul.tight li{margin:.25rem 0}
   function renderIntro() {
     app.innerHTML =
       '<div class="wrap intro">' +
-      '<div><div class="eyebrow">Mock 1 · Sunday 3 January 2027 pattern</div><h1>XAT 2027 full-length mock</h1>' +
-      '<p class="lede">95 questions, built to the pattern XLRI has used in recent papers. Part 1 runs 170 minutes with free movement between sections, then Part 2 (General Knowledge) runs 10 minutes. The answers are in the separate PDF, so nothing in this page gives them away.</p></div>' +
+      '<div><div class="eyebrow">' + META.eyebrow + '</div><h1>' + META.h1 + '</h1>' +
+      '<p class="lede">' + META.lede + '</p></div>' +
       '<div class="card"><h2>The paper</h2>' +
       '<div class="tw"><table><thead><tr><th>Section</th><th>Questions</th><th>Time</th></tr></thead><tbody>' +
       '<tr><td>QA-DI (19 QA, 9 DI)</td><td>28</td><td rowspan="3">Part 1: 170 min, any order</td></tr>' +
@@ -245,14 +245,10 @@ ul.tight{margin:.3rem 0 0;padding-left:1.15rem} ul.tight li{margin:.25rem 0}
       '<ul class="tight"><li>Part 1: +1 correct, −0.25 wrong, −0.10 for each unanswered question beyond the free skips.</li>' +
       '<li>Part 2: +1 correct, no negative marking, not part of the percentile.</li></ul>' +
       '<p class="note">Free skips: most 2027 sources report that the first 12 unanswered questions in Part 1 carry no penalty (it was 8 earlier). A few sites still print 8, so check the official XAT brochure. You can switch between 12 and 8 when you score.</p></div>' +
-      '<div class="cols"><div class="card"><h3>How the mix was chosen</h3><ul class="tight">' +
-      '<li><b>Quant (19 questions):</b> number theory 7, geometry 5, modern maths 3, arithmetic 3, algebra 1, following a breakdown of last year\'s paper.</li>' +
-      '<li><b>DI:</b> three sets of three: a lending caselet, a table, and a nested-share (sunburst-style) set.</li>' +
-      '<li><b>Decision Making:</b> seven caselets covering people management, personal choices, ethics, business and public policy, with best-action, least-important and combination-of-statements questions.</li>' +
-      '<li><b>VALR:</b> five passages and a poem (15 questions), critical reasoning, para jumbles, vocabulary and grammar.</li></ul></div>' +
+      '<div class="cols"><div class="card"><h3>' + META.mixTitle + '</h3><ul class="tight">' + META.mix.map(function (m) { return "<li>" + m + "</li>"; }).join("") + '</ul></div>' +
       '<div class="card"><h3>How to use it</h3><ul class="tight">' +
       '<li>Questions 1 to 75 are Part 1 and can be taken in any order. The sections run in the 2026 order: QA-DI, DM, VALR.</li>' +
-      '<li>Suggested budget: QA-DI 65 min, DM 45 min, VALR 55 min, 5 min to review.</li>' +
+      '<li>' + META.budget + '</li>' +
       '<li>Ending Part 1 moves you to General Knowledge and you cannot return.</li>' +
       '<li>Your progress is saved on this device, so a refresh will not lose the clock.</li>' +
       '<li>When you finish, paste the answer key from the PDF to see your score by section.</li></ul></div></div>' +
@@ -263,7 +259,7 @@ ul.tight{margin:.3rem 0 0;padding-left:1.15rem} ul.tight li{margin:.25rem 0}
   function renderTest() {
     var p2 = S.phase === "p2";
     app.innerHTML =
-      '<div class="stick"><header class="top"><div class="in"><div class="brand"><b>XAT 2027 mock</b><span>' + (p2 ? "Part 2 of 2 · GK" : "Part 1 of 2") + '</span></div>' +
+      '<div class="stick"><header class="top"><div class="in"><div class="brand"><b>' + META.brand + '</b><span>' + (p2 ? "Part 2 of 2 · GK" : "Part 1 of 2") + '</span></div>' +
       '<div class="clock" id="clock" role="timer">' + fmt(remaining()) + '</div>' +
       '<button class="btn small primary" data-act="submit">' + (p2 ? "Submit" : "End Part 1") + '</button></div></header>' +
       '<nav class="tabs" id="tabs" aria-label="Sections"><div class="in" id="tabrow"></div></nav></div>' +
@@ -374,7 +370,7 @@ ul.tight{margin:.3rem 0 0;padding-left:1.15rem} ul.tight li{margin:.25rem 0}
     var rows = r.rows.map(function (x) {
       return '<div class="' + x.st + '"><b>' + x.i + "</b>" + (x.st === "skip" ? "skipped<br>key " + x.k : x.a + (x.st === "right" ? " ✓" : " → " + x.k)) + "</div>";
     }).join("");
-    var band = r.p1 >= 40 ? "Above 40 out of 75 has pointed to 99+ percentile in recent coaching estimates." : r.p1 >= 35 ? "Around 35 to 40 out of 75 has pointed to 95+ percentile in recent coaching estimates." : r.p1 >= 28 ? "Roughly 28 to 35 is a competitive-but-not-top-band range in recent estimates." : "Below about 28 out of 75 is the range to work on.";
+    var band = (META.bands.filter(function (x) { return r.p1 >= x[0]; })[0] || META.bands[META.bands.length - 1])[1];
     return '<div class="tiles"><div class="tile"><div class="sub">Part 1 score</div><div class="big">' + n2(r.p1) + ' <span class="sub">/ 75</span></div><div class="sub">' + r.c + " right, " + r.w + " wrong (−" + n2(r.w * 0.25) + "), " + r.u + " unanswered" + (r.pen ? ", skip penalty −" + n2(r.pen) : ", no skip penalty") + '</div></div>' +
       '<div class="tile"><div class="sub">General Knowledge</div><div class="big">' + r.gk + ' <span class="sub">/ 20</span></div><div class="sub">Not counted in the percentile</div></div></div>' +
       '<div class="tiles">' + secTiles + "</div>" +

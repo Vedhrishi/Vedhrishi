@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XAT 2027 mock 2 (hard)</title>
+<meta name="claude:search" content="A timed full-length mock test for the XAT management entrance exam with 95 questions in four sections: quantitative ability and data interpretation, decision making, verbal and logical ability, and general knowledge. You answer one question at a time against a countdown clock, use a question palette and review marks, then paste an answer key to score yourself. Also known as an online exam simulator or practice paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a computer-based-test shell. Sticky clock bar on top, question left, palette right, action bar pinned at the bottom. */
+:root{
+  --bg:#f3f2ed; --surface:#ffffff; --ink:#18212b; --muted:#5a6675; --line:#d9d6cc;
+  --accent:#0c5d73; --accent-ink:#ffffff; --accent-soft:#dcebf0;
+  --ok:#2c7a4b; --ok-soft:#dcefe2; --bad:#b03a2a; --bad-soft:#f6dedb; --mark:#6a4ab0; --mark-soft:#e6dff5; --warn:#a85f00; --warn-soft:#f8e8cf;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#11171d; --surface:#1a222b; --ink:#e7ebf0; --muted:#98a4b3; --line:#2f3a46;
+    --accent:#5bb8d1; --accent-ink:#06222b; --accent-soft:#183643;
+    --ok:#62c186; --ok-soft:#173627; --bad:#ef8b7c; --bad-soft:#3d2320; --mark:#b49cf0; --mark-soft:#2c2543; --warn:#e6a24c; --warn-soft:#3b2e17;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11171d; --surface:#1a222b; --ink:#e7ebf0; --muted:#98a4b3; --line:#2f3a46;
+  --accent:#5bb8d1; --accent-ink:#06222b; --accent-soft:#183643;
+  --ok:#62c186; --ok-soft:#173627; --bad:#ef8b7c; --bad-soft:#3d2320; --mark:#b49cf0; --mark-soft:#2c2543; --warn:#e6a24c; --warn-soft:#3b2e17;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:1.6rem} h2{font-size:1.15rem} h3{font-size:1rem}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* buttons */
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:.6rem .95rem;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.mk{border-color:var(--mark);color:var(--mark)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.small{min-height:38px;padding:.4rem .8rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* intro */
+.intro{padding-block:28px 56px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{color:var(--muted);max-width:62ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tw{overflow-x:auto;margin:.5rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.45rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+table.plain th{background:transparent}
+.cols{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+ul.tight{margin:.3rem 0 0;padding-left:1.15rem} ul.tight li{margin:.25rem 0}
+.note{color:var(--muted);font-size:.9rem}
+.pill{display:inline-block;border-radius:99px;padding:.05rem .6rem;font-size:.8rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+
+/* test shell */
+.stick{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top{padding:calc(8px + env(safe-area-inset-top)) 16px 6px}
+.top .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand b{font-size:1rem;white-space:nowrap} .brand span{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.top .btn{white-space:nowrap}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.5rem;letter-spacing:.02em;padding:.1rem .7rem;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.clock.low{background:var(--bad-soft);color:var(--bad)}
+.tabs{background:var(--surface)}
+.tabs .in{max-width:1120px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:6px 16px}
+.tab{border:1px solid var(--line);background:transparent;border-radius:99px;padding:.35rem .85rem;white-space:nowrap;font-weight:600;font-size:.9rem}
+.tab i{font-style:normal;color:var(--muted);font-weight:500;margin-left:.35rem;font-variant-numeric:tabular-nums}
+.tab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)} .tab.on i{color:inherit;opacity:.85}
+.body{max-width:1120px;margin:0 auto;padding:16px 16px 140px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:920px){.body{grid-template-columns:minmax(0,1fr) 300px;padding-bottom:110px}}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.qn{font-weight:700;font-size:1.05rem}
+.chip{font-size:.78rem;font-weight:600;border-radius:99px;padding:.1rem .6rem;background:var(--accent-soft);color:var(--accent)}
+.chip.mk{background:var(--mark-soft);color:var(--mark)}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+.grp summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.grp summary::after{content:"Hide";font-size:.8rem;color:var(--muted);font-weight:500}
+.grp:not([open]) summary::after{content:"Show"}
+.gbody{padding:0 1rem .4rem;font-family:var(--serif);font-size:1.02rem;line-height:1.65;max-width:75ch}
+.gbody .poem{font-style:italic;padding-bottom:.6rem}
+.gbody table{font-family:var(--sans);font-size:.92rem}
+.qtext{font-size:1.06rem;margin:6px 0 14px;max-width:75ch}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:.75rem .9rem;min-height:48px}
+.opt b{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.85rem}
+.opt:hover{border-color:var(--accent)}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt.on b{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* palette */
+.pal{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;align-self:start}
+@media(min-width:920px){.pal{position:sticky;top:120px;max-height:calc(100vh - 240px);overflow:auto}}
+@media(max-width:919px){
+  .pal{position:fixed;left:0;right:0;bottom:0;z-index:40;border-radius:16px 16px 0 0;max-height:72vh;overflow:auto;transform:translateY(105%);transition:transform .2s;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .pal.open{transform:none;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:39}
+}
+.pal h3{margin:12px 0 6px;font-size:.9rem;display:flex;justify-content:space-between}
+.pal h3:first-of-type{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.q{height:38px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:.85rem;font-variant-numeric:tabular-nums;padding:0}
+.q.seen{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.q.ans{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.q.mk{background:var(--mark-soft);border-color:var(--mark);color:var(--mark)}
+.q.mk.ans{box-shadow:inset 0 0 0 2px var(--ok)}
+.q.cur{outline:3px solid var(--accent);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;color:var(--muted);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px;border:1.5px solid var(--line);background:var(--bg)}
+.legend .l-ans::before{background:var(--ok-soft);border-color:var(--ok)}
+.legend .l-seen::before{background:var(--bad-soft);border-color:var(--bad)}
+.legend .l-mk::before{background:var(--mark-soft);border-color:var(--mark)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.bar .in{max-width:1120px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.bar .grp2{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.bar .in{display:grid;grid-template-columns:repeat(4,1fr);gap:6px} .bar .grp2{display:contents} .bar .btn{width:100%;min-height:40px;padding:.4rem .2rem;font-size:.86rem} .bar .btn.primary{grid-column:1/-1}}
+@media(min-width:920px){.bar .pbtn{display:none}}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}
+.modal .box{background:var(--surface);border-radius:14px;max-width:460px;width:100%;padding:20px;border:1px solid var(--line)}
+.modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5rem .9rem;border-radius:8px;z-index:70;font-size:.9rem}
+
+/* results */
+.res{padding-block:24px 60px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile .big{font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile .sub{color:var(--muted);font-size:.85rem}
+.resp{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.resp div{border:1px solid var(--line);border-radius:8px;padding:.25rem .3rem;text-align:center;font-size:.82rem;background:var(--surface);font-variant-numeric:tabular-nums}
+.resp div b{display:block;font-size:1rem}
+.resp .skip b{color:var(--muted)}
+.resp .right{background:var(--ok-soft);border-color:var(--ok)} .resp .wrong{background:var(--bad-soft);border-color:var(--bad)}
+.keyin{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:.6rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;letter-spacing:.04em}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.6rem;font-size:.9rem;letter-spacing:.08em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.good{color:var(--ok)} .badc{color:var(--bad)}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.XAT_DATA = {
+ "sections": [
+  {
+   "k": "QA",
+   "name": "QA-DI",
+   "a": 1,
+   "b": 28
+  },
+  {
+   "k": "DM",
+   "name": "Decision Making",
+   "a": 29,
+   "b": 49
+  },
+  {
+   "k": "VA",
+   "name": "VALR",
+   "a": 50,
+   "b": 75
+  },
+  {
+   "k": "GK",
+   "name": "General Knowledge",
+   "a": 76,
+   "b": 95
+  }
+ ],
+ "groups": {
+  "rc1": {
+   "title": "Passage 1 (Questions 52 to 54)",
+   "html": "<p>Suppose you are asked to continue the sequence 2, 4, 6, 8 and you write 10, 12, 14. What fact about your past use of \"add two\" made that the correct continuation, rather than, say, a jump to 1000 after 8? Saul Kripke's famous reading of Wittgenstein presses this question until it becomes uncomfortable. Every finite stretch of your past behaviour is compatible with indefinitely many rules; mental images do not settle the matter either, since an image of a rule is itself open to interpretation. If nothing in the speaker's history fixes what she means, the very idea that a word has a determinate meaning seems to dissolve.<\/p><p>Kripke's sceptic is not, importantly, asking for evidence that you will continue as you did. The challenge is constitutive: it asks whether there was ever a fact of the matter that your past use established. Straight solutions fail in familiar ways. Dispositionalists say that meaning is fixed by what you are disposed to say, yet dispositions are finite and error-prone, and cannot distinguish what you ought to say from what you would say. Platonists posit meanings as abstract objects, but then we must explain how a finite mind grasps them, which restates the problem rather than solving it.<\/p><p>Kripke's own \"sceptical solution\" concedes that no individual fact fixes meaning and relocates the matter to community practice: we may assert that someone means addition when her responses agree with ours across a wide range of cases. Critics reply that this makes meaning hostage to the agreement of a group, which is itself only a collection of individuals, each lacking a determinate fact. Whether the circle is vicious or merely modest is the point on which the interpretation of Wittgenstein continues to divide.<\/p>"
+  },
+  "rc4": {
+   "title": "Passage 4 (Questions 61 to 63)",
+   "html": "<p>A crucial experiment, so the textbook story goes, decides between two rival theories: if the predicted result does not occur, one theory is refuted. Pierre Duhem observed that this story misdescribes physics. A theory never confronts an experiment alone; to derive a prediction we need auxiliary assumptions about the instruments, the background conditions and the behaviour of the materials involved. When a prediction fails, logic tells us only that the conjunction of the theory and these auxiliaries is false, not which conjunct is to blame. The physicist may revise the auxiliaries and keep the theory, or the reverse, and nothing in the failed prediction dictates the choice.<\/p><p>Quine drew a more radical conclusion: since any belief can be preserved by adjusting others, the unit of empirical significance is not the single hypothesis but the whole web of belief. Critics reply that this overstates the point. In practice, scientists do not treat all adjustments as equally acceptable; some revisions disturb a vast number of well-supported results, others are local and cheap, and scientists prefer the cheap ones. This is not logic but judgement, and Duhem called it \"good sense\". The result is a modest holism: logic underdetermines theory choice, but a shared sense of which revisions are costly narrows the field in ways that can be defended and, occasionally, studied.<\/p><p>The history of science offers cases on both sides. The anomaly in Uranus's orbit was resolved by positing an unseen planet, Neptune, which was then found; the anomaly in Mercury's perihelion was met by positing another unseen planet, Vulcan, which never was. The same strategy, saving the theory by adding an auxiliary, worked once and failed once, and nothing in the logic of the two situations distinguishes them in advance.<\/p>"
+  },
+  "poem": {
+   "title": "Poem (Questions 50 and 51)",
+   "html": "<div class=\"poem\"><b>Winter Triangulation<\/b><br><br>I measured the field with a borrowed chain,<br>its links a little long, as links will grow<br>from being asked to say what ground is worth.<br>My father paced the same field to the inch<br>and called the error mine, then called it weather.<br><br>Between us, boundary stones that neither set<br>but both consult, like old men's reasoned silence.<br>When snow comes down it settles every line<br>to one white argument. No title stands.<br>Spring brings the argument back, by degrees, as mud.<br><br>I keep the chain. Its length is what I owe<br>to someone's honest guess, and to the ground<br>that never once agreed to be a number.<\/div>"
+  },
+  "di3": {
+   "title": "DI set 3 (Questions 26 to 28)",
+   "html": "<p>Three towns P, Q and R are joined by straight roads. PQ = 60 km and QR = 80 km, and the angle at Q is 90°. PR is a 100 km expressway. A new link road QS is built from Q to the point S on PR such that QS is perpendicular to PR. Speed limits: PQ 50 km/h, QR 35 km/h, PR (including the parts PS and SR) 80 km/h, QS 36 km/h. Travel time is length divided by the speed limit; assume no waiting at junctions and that vehicles may change roads only at P, Q, R and S.<\/p>"
+  },
+  "c7": {
+   "title": "Caselet 7: Line 3",
+   "html": "<p>Imran, a night-shift supervisor at a chemical plant, notices that the pressure-relief valve on reactor line 3 has been sticking on and off for six weeks. Maintenance logged it twice as minor and fixed it by cleaning. A safety audit last month rated valve wear as medium risk on all three lines. Replacing the valves needs a 10-day shutdown and ₹40 lakh. The plant has a ₹9 crore order due in 12 days, with a penalty of ₹1 crore for delay. The production manager says, \"It has been like this for years and nothing has happened.\" Company policy says any repeated malfunction of a pressure-safety device requires a formal risk assessment before continued operation. The next shift starts in two hours.<\/p>"
+  },
+  "di2": {
+   "title": "DI set 2 (Questions 23 to 25)",
+   "html": "<p>A start-up's monthly revenue (₹ lakh) over eight consecutive months is such that: the revenues of months 1 to 4 are in arithmetic progression; the revenues of months 4 to 8 are in geometric progression with a positive common ratio. The average revenue over the first four months was ₹13 lakh, the revenue in month 3 was ₹14 lakh and the revenue in month 8 was ₹81 lakh.<\/p><p>A lender is to be repaid 10% of each month's revenue, starting with the first month in which revenue exceeds ₹30 lakh, until a total of ₹10 lakh has been repaid.<\/p>"
+  },
+  "rc3": {
+   "title": "Passage 3 (Questions 58 to 60)",
+   "html": "<p>Readers of fiction are taught to distinguish a reliable narrator from an unreliable one, as though trustworthiness were a property that a narrator either has or lacks. But the distinction is cruder than the best novels it is applied to. In the first-person narration of a self-deceiving character, the reader is rarely invited to discount everything said; what the text invites instead is a double reading, in which the narrator's account is retained as testimony about what she wants to be true while the surrounding details are allowed to testify against it. The gap between these two readings is where the effect lives.<\/p><p>Wayne Booth's influential account located unreliability in the distance between the narrator's values and those of the \"implied author\", the figure the reader infers as the novel's source of norms. The notion is useful but depends on a stable inference about the implied author, which many modern novels refuse to supply. When a narrator's judgement is mistaken in one respect and acute in another, or when the text withholds the norm against which the mistake might be measured, the reader cannot settle on a consistent discount. Some critics treat this as a failure of clarity. It is better seen as a change in what the reader is asked to do: not to correct the narrator, but to hold her self-understanding and the evidence against it in view at once, and to feel the cost of each. A novel that allows its narrator's self-deception to be recoverable by the reader gives the pleasure of detection; one that leaves it undecidable gives something closer to moral vertigo.<\/p>"
+  },
+  "c1": {
+   "title": "Caselet 1: The syrup batch",
+   "html": "<p>Priya heads quality at a mid-sized pharmaceutical company that sells a paediatric antibiotic syrup with a 24-month shelf life. An ongoing stability study on one of three production batches suggests that potency may fall below the permitted limit at about month 20. The other two batches are still under test and will give results in 10 days. No adverse event has been reported. About 60% of the affected batch has already been sold. A recall would cost ₹6 crore and the company is already in financial difficulty.<\/p><p>The CEO says, \"It is one batch and the data is preliminary. Let us monitor quietly.\" Regulations require the company to report confirmed non-compliance within 15 days of confirmation.<\/p>"
+  },
+  "di1": {
+   "title": "DI set 1 (Questions 20 to 22)",
+   "html": "<p>Four reviewers, R1 to R4, each scored five applicants, A to E. Every reviewer gave each of the scores 6, 7, 8, 9 and 10 to exactly one applicant (so each reviewer's five scores are a rearrangement of 6, 7, 8, 9, 10). The table shows each applicant's total over the four reviewers and some of the individual scores; a dash means the score is not shown.<\/p><div class=\"tw\"><table><thead><tr><th>Applicant<\/th><th>R1<\/th><th>R2<\/th><th>R3<\/th><th>R4<\/th><th>Total<\/th><\/tr><\/thead><tbody><tr><td>A<\/td><td>10<\/td><td>–<\/td><td>8<\/td><td>–<\/td><td>36<\/td><\/tr><tr><td>B<\/td><td>–<\/td><td>–<\/td><td>–<\/td><td>–<\/td><td>26<\/td><\/tr><tr><td>C<\/td><td>–<\/td><td>10<\/td><td>–<\/td><td>–<\/td><td>33<\/td><\/tr><tr><td>D<\/td><td>–<\/td><td>–<\/td><td>–<\/td><td>6<\/td><td>34<\/td><\/tr><tr><td>E<\/td><td>–<\/td><td>–<\/td><td>–<\/td><td>7<\/td><td>31<\/td><\/tr><\/tbody><\/table><\/div>"
+  },
+  "c6": {
+   "title": "Caselet 6: The heritage zone",
+   "html": "<p>The administration of a historic city plans to ban petrol two-wheelers from a 3 km² heritage zone from next month, citing air quality (PM2.5 averaging 2.4 times the national limit) and damage to monuments. About 9,000 delivery riders and 30,000 residents use two-wheelers in the zone every day. Public transport covers only 40% of the zone. Shopkeepers fear loss of footfall. A pilot on a single lane showed a 12% fall in local PM2.5.<\/p>"
+  },
+  "rc2": {
+   "title": "Passage 2 (Questions 55 to 57)",
+   "html": "<p>Public services have long been steered by indicators, on the plausible theory that what is measured can be improved. Hospitals report waiting times, schools report examination results, police forces report detection rates. The difficulty, noted in various forms by Donald Campbell and Charles Goodhart, is that an indicator is informative only so long as it is not itself pursued. Once a number carries consequences for the people being measured, they have reason to improve the number by whatever route is cheapest, and the cheapest route is rarely the one that improves the underlying service. Emergency departments that are penalised for patients waiting beyond four hours may discover that a patient can be \"admitted\" to a corridor trolley at minute 235; schools judged on the share of pupils reaching a threshold grade may concentrate effort on pupils just below the line and neglect those far above or below it.<\/p><p>It would be easy to conclude that measurement should be abandoned, but the lesson is subtler. The distortion depends on how well the indicator tracks the goal, how easily it can be gamed, and how costly gaming is relative to genuine improvement. An indicator that is hard to manipulate and tied to an outcome that is itself difficult to fake, such as survival after a given procedure, degrades more slowly than one tied to a process that can be redefined. Moreover, the people measured are not merely adversaries: professional norms often restrain gaming, and heavy reliance on external targets can erode precisely those norms by suggesting that the number, not the craft, is what is valued. The managerial question is therefore not whether to measure but how to combine measures that are difficult to game with enough trust in practitioners that they do not need to be.<\/p>"
+  },
+  "c4": {
+   "title": "Caselet 4: The viral video",
+   "html": "<p>TastyTrails is a restaurant chain with 120 outlets: 40 company-owned and 80 franchised. A video showing a rat in a restaurant kitchen goes viral. It names TastyTrails and one city in the caption, shows an apron that resembles the chain's, and has no other branding. The franchisee in that city says the video is from a different restaurant. Sales across the chain have fallen 18% in three days. The board wants a public statement within hours. Legal advises admitting nothing. The head of operations suggests closing the named outlet for inspection.<\/p>"
+  },
+  "c3": {
+   "title": "Caselet 3: Outstanding or consistent",
+   "html": "<p>Rajesh manages ten sales executives. HR's forced rating allows at most one \"Outstanding\" (which carries a double bonus and promotion eligibility). Two executives are candidates. Meena met 105% of her target in each of four quarters and mentored two juniors. Arjun missed his targets in the first two quarters, then closed a ₹3 crore account in the fourth quarter that took his year to 118% of target; that account was won with discounts approved by Rajesh himself, which cut the margin by ₹40 lakh. Ratings are due tomorrow.<\/p>"
+  },
+  "c2": {
+   "title": "Caselet 2: The coupons",
+   "html": "<p>Ravi manages a lifestyle store. For a festive month it offers three coupons, of which a customer may use <b>only one on any single bill<\/b>:<\/p><p><b>Coupon A:<\/b> 10% off a bill of ₹2,000 or more.<br><b>Coupon B:<\/b> flat ₹300 off a bill of ₹3,000 or more.<br><b>Coupon C:<\/b> ₹120 off for every full ₹1,000 in the bill (bills of ₹1,000 or more).<\/p><p>Items may be billed together or separately at the customer's choice. The store's gross margin on all items is 25%. Ravi notices that many customers ask for their purchases to be split across several bills.<\/p>"
+  },
+  "c5": {
+   "title": "Caselet 5: The investor's condition",
+   "html": "<p>Kabir (technology) and Zoya (sales) co-founded an ed-tech start-up in Indore with 14 employees. An investor offers ₹5 crore for 30% equity, on the condition that the technology team moves to Bengaluru within three months, with Kabir leading from there. Kabir's father is undergoing treatment in Indore and Kabir says he cannot move for at least a year. Zoya wants to accept: such an offer may not return, and the company has five months of cash left. Three of the five engineers say they would move.<\/p>"
+  },
+  "rc5": {
+   "title": "Passage 5 (Questions 64 to 66)",
+   "html": "<p>Garrett Hardin's 1968 essay \"The Tragedy of the Commons\" gave a generation of policymakers a short argument: where a resource is open to all, each user gains the full benefit of taking more while the cost is shared, so rational users will overuse it and ruin it; the remedies are privatisation or state control. Elinor Ostrom spent her career showing that the premise is narrower than the conclusion suggests. Hardin's herders cannot communicate, cannot monitor one another and cannot sanction free-riders. Real commons, from Swiss alpine meadows to Japanese forests and Spanish irrigation districts, often do all three, and some have survived for centuries without either private titles or a central authority.<\/p><p>Ostrom did not claim that commons always succeed. She distilled a set of design features that recur in the long-lived cases: clear boundaries on who may use the resource; rules matched to local conditions; arrangements allowing users to take part in changing the rules; monitoring by users or those accountable to them; graduated sanctions; cheap ways of resolving disputes; and recognition by outside authorities of the community's right to organise. Where these were missing, as when a central government imposed uniform quotas on local fisheries and displaced working local arrangements, outcomes were frequently worse than before.<\/p><p>Sceptics note that these studies are mostly of small, stable communities with long histories, and doubt that they scale to problems such as the global atmosphere. Ostrom's reply was not that the lessons transfer unchanged, but that polycentric arrangements, in which many overlapping units each handle part of the problem, preserve what the small cases do well while allowing coordination across them. Whether that answer is enough for planetary problems remains the open question.<\/p>"
+  }
+ },
+ "qs": [
+  {
+   "id": 1,
+   "text": "The last three digits of 7<sup>(7<sup>7<\/sup>)<\/sup> are",
+   "opts": [
+    "343",
+    "143",
+    "807",
+    "543"
+   ],
+   "group": null
+  },
+  {
+   "id": 2,
+   "text": "Two circles of radii 9 and 4 touch each other externally, and both touch the same straight line ℓ on the same side of it. A third circle, smaller than both, lies in the gap and touches ℓ and both circles. Its radius is",
+   "opts": [
+    "36/25",
+    "2",
+    "6/5",
+    "36/13"
+   ],
+   "group": null
+  },
+  {
+   "id": 3,
+   "text": "A fair coin is tossed repeatedly until the sequence H T H first appears. The expected number of tosses is",
+   "opts": [
+    "8",
+    "10",
+    "12",
+    "9"
+   ],
+   "group": null
+  },
+  {
+   "id": 4,
+   "text": "How many five-digit palindromes are divisible by 11?",
+   "opts": [
+    "72",
+    "80",
+    "82",
+    "90"
+   ],
+   "group": null
+  },
+  {
+   "id": 5,
+   "text": "A 60-litre vessel is full of milk. 12 litres are drawn off and replaced by water. The same operation (drawing off 12 litres of the mixture and replacing it with water) is carried out twice more, three operations in all. The ratio of milk to water in the final mixture is",
+   "opts": [
+    "3 : 2",
+    "61 : 64",
+    "16 : 9",
+    "64 : 61"
+   ],
+   "group": null
+  },
+  {
+   "id": 6,
+   "text": "In triangle ABC, AB = 13, BC = 14 and CA = 15. The distance between its circumcentre and its incentre is",
+   "opts": [
+    "13 / 8",
+    "√13 / 2",
+    "√65 / 8",
+    "√65 / 4"
+   ],
+   "group": null
+  },
+  {
+   "id": 7,
+   "text": "The sum of all positive integers n below 100 for which n² − 1 is divisible by 24 is",
+   "opts": [
+    "1617",
+    "1683",
+    "1633",
+    "1649"
+   ],
+   "group": null
+  },
+  {
+   "id": 8,
+   "text": "x, y and z are positive real numbers with x + y + z = 1. The minimum value of 1/x + 4/y + 9/z is",
+   "opts": [
+    "48",
+    "36",
+    "24",
+    "30"
+   ],
+   "group": null
+  },
+  {
+   "id": 9,
+   "text": "What is the remainder when 1·1! + 2·2! + 3·3! + … + 27·27! is divided by 29?",
+   "opts": [
+    "0",
+    "28",
+    "27",
+    "1"
+   ],
+   "group": null
+  },
+  {
+   "id": 10,
+   "text": "A right circular cylinder is inscribed in a sphere of radius 13 cm. The maximum possible curved (lateral) surface area of the cylinder, in cm², is",
+   "opts": [
+    "676π",
+    "169π",
+    "338π",
+    "288π"
+   ],
+   "group": null
+  },
+  {
+   "id": 11,
+   "text": "In how many ways can 12 identical chocolates be distributed among 4 children so that every child gets at least 1 and no child gets more than 5?",
+   "opts": [
+    "85",
+    "91",
+    "80",
+    "68"
+   ],
+   "group": null
+  },
+  {
+   "id": 12,
+   "text": "A, B and C can individually finish a job in 20, 30 and 60 days. They start together, but A leaves 2 days before the work is completed and B leaves 6 days before it is completed, while C works throughout. The job is completed in",
+   "opts": [
+    "13 days",
+    "14 days",
+    "12 days",
+    "15 days"
+   ],
+   "group": null
+  },
+  {
+   "id": 13,
+   "text": "How many divisors of 10! are multiples of 15 but are NOT perfect squares?",
+   "opts": [
+    "154",
+    "144",
+    "134",
+    "124"
+   ],
+   "group": null
+  },
+  {
+   "id": 14,
+   "text": "How many points with integer coordinates lie strictly inside the triangle with vertices (0, 0), (20, 0) and (0, 15)?",
+   "opts": [
+    "136",
+    "126",
+    "131",
+    "121"
+   ],
+   "group": null
+  },
+  {
+   "id": 15,
+   "text": "The remainder when 2<sup>2026<\/sup> is divided by 1001 is",
+   "opts": [
+    "744",
+    "977",
+    "512",
+    "933"
+   ],
+   "group": null
+  },
+  {
+   "id": 16,
+   "text": "Two cyclists start at the same time from towns P and Q, 168 km apart, and ride towards each other at constant speeds. After meeting, the cyclist from P takes 16 hours to reach Q and the cyclist from Q takes 9 hours to reach P. The speed of the faster cyclist, in km/h, is",
+   "opts": [
+    "8",
+    "9",
+    "10.5",
+    "7.5"
+   ],
+   "group": null
+  },
+  {
+   "id": 17,
+   "text": "In triangle ABC, tan A + tan B + tan C = 6 and tan A · tan B = 2. Then sin²A + sin²B + sin²C equals",
+   "opts": [
+    "12/5",
+    "11/5",
+    "9/5",
+    "2"
+   ],
+   "group": null
+  },
+  {
+   "id": 18,
+   "text": "How many functions f from {1, 2, 3, 4, 5} to itself satisfy f(f(x)) = f(x) for every x?",
+   "opts": [
+    "156",
+    "196",
+    "120",
+    "225"
+   ],
+   "group": null
+  },
+  {
+   "id": 19,
+   "text": "Is the positive integer n divisible by 48?<br><b>Statement I:<\/b> n² is divisible by 384.<br><b>Statement II:<\/b> n³ is divisible by 1536.",
+   "opts": [
+    "Statement I alone is sufficient, but Statement II alone is not",
+    "Statement II alone is sufficient, but Statement I alone is not",
+    "Each statement alone is sufficient",
+    "Neither statement alone is sufficient"
+   ],
+   "group": null
+  },
+  {
+   "id": 20,
+   "text": "What score did R2 give to applicant D?",
+   "opts": [
+    "8",
+    "7",
+    "10",
+    "9"
+   ],
+   "group": "di1"
+  },
+  {
+   "id": 21,
+   "text": "The applicant whose highest and lowest scores differ the most is",
+   "opts": [
+    "C",
+    "D",
+    "A",
+    "E"
+   ],
+   "group": "di1"
+  },
+  {
+   "id": 22,
+   "text": "The committee ignores R4 and ranks applicants by the sum of the scores from R1, R2 and R3. Who ranks first now, and where did that applicant rank on the total of all four reviewers?",
+   "opts": [
+    "A, who was ranked 1st on all four",
+    "C, who was ranked 3rd on all four",
+    "D, who was ranked 3rd on all four",
+    "D, who was ranked 2nd on all four"
+   ],
+   "group": "di1"
+  },
+  {
+   "id": 23,
+   "text": "The total revenue over the eight months, in ₹ lakh, was",
+   "opts": [
+    "239",
+    "255",
+    "231",
+    "247"
+   ],
+   "group": "di2"
+  },
+  {
+   "id": 24,
+   "text": "The share of the total revenue earned in the last three months was closest to",
+   "opts": [
+    "69.2%",
+    "66.7%",
+    "72.5%",
+    "64.8%"
+   ],
+   "group": "di2"
+  },
+  {
+   "id": 25,
+   "text": "The lender is fully repaid in",
+   "opts": [
+    "Month 7, with a final payment of ₹1.0 lakh",
+    "Month 8, with a final payment of ₹8.1 lakh",
+    "Month 9, with a final payment of ₹1.0 lakh",
+    "Month 8, with a final payment of ₹1.0 lakh"
+   ],
+   "group": "di2"
+  },
+  {
+   "id": 26,
+   "text": "The fastest way from Q to R takes",
+   "opts": [
+    "2 h 17 min",
+    "2 h 8 min",
+    "2 h 27 min",
+    "2 h 34 min"
+   ],
+   "group": "di3"
+  },
+  {
+   "id": 27,
+   "text": "For the route Q → S → R to take exactly 100 minutes, the speed limit on QS would have to be closest to (km/h)",
+   "opts": [
+    "48",
+    "55",
+    "52",
+    "60"
+   ],
+   "group": "di3"
+  },
+  {
+   "id": 28,
+   "text": "A courier must go from P to Q and then from Q to R. The fastest total time is",
+   "opts": [
+    "3 h 29 min",
+    "3 h 39 min",
+    "3 h 55 min",
+    "3 h 20 min"
+   ],
+   "group": "di3"
+  },
+  {
+   "id": 29,
+   "text": "What should Priya do?",
+   "opts": [
+    "Follow the CEO and monitor quietly until all three batches are confirmed.",
+    "Inform the regulator and the media that the syrup may be ineffective, so that the company cannot be blamed later.",
+    "Recall the whole batch immediately and inform the regulator, since children are involved.",
+    "Escalate in writing to the CEO and the board now; quarantine unsold stock of the batch; expedite the other two batches' tests; agree in advance the result that triggers regulator notification and recall; and prepare the recall."
+   ],
+   "group": "c1"
+  },
+  {
+   "id": 30,
+   "text": "Which information would most change Priya's view of how urgent a recall is?",
+   "opts": [
+    "How many of the units already sold are in rural areas",
+    "Whether competitors have faced similar stability problems",
+    "How far below the limit potency would fall by month 24, and whether that shortfall could affect efficacy for the infections the syrup treats",
+    "The CEO's estimate of what the recall would cost"
+   ],
+   "group": "c1"
+  },
+  {
+   "id": 31,
+   "text": "Which of the CEO's reasons for delay is the weakest?",
+   "opts": [
+    "\"Reporting is required only when non-compliance is confirmed.\"",
+    "\"It is one batch.\"",
+    "\"The data is preliminary.\"",
+    "\"We cannot afford a recall.\""
+   ],
+   "group": "c1"
+  },
+  {
+   "id": 32,
+   "text": "A customer buys three items priced ₹2,500, ₹1,900 and ₹1,000. The maximum total discount the customer can obtain is",
+   "opts": [
+    "₹540",
+    "₹610",
+    "₹600",
+    "₹580"
+   ],
+   "group": "c2"
+  },
+  {
+   "id": 33,
+   "text": "For how many of these single bill values does Coupon A give a strictly larger discount than both B and C: ₹2,300; ₹2,700; ₹3,300; ₹3,800; ₹4,900?",
+   "opts": [
+    "Two",
+    "Three",
+    "Five",
+    "Four"
+   ],
+   "group": "c2"
+  },
+  {
+   "id": 34,
+   "text": "Which course best serves the store?",
+   "opts": [
+    "Let customers split freely, since it is allowed under the offer and nothing needs to change.",
+    "Withdraw Coupons B and C immediately and keep only A.",
+    "Work out the margin impact of the coupons under split and unsplit billing, then redesign the rules (for example one coupon per customer per day, or a discount on the total purchase) with advance notice, honouring the current rules until then.",
+    "Refuse all split-bill requests without explanation, to prevent abuse."
+   ],
+   "group": "c2"
+  },
+  {
+   "id": 35,
+   "text": "What should Rajesh do?",
+   "opts": [
+    "Assess both against the same criteria (target attainment, margin, consistency, team contribution), disclose to HR that he approved the discounts on Arjun's account, and then decide, even if it is close.",
+    "Rate Meena \"Outstanding\", since consistency matters more than one deal.",
+    "Rate Arjun \"Outstanding\", since total revenue is what matters.",
+    "Rate both \"Outstanding\" and let HR sort out the constraint."
+   ],
+   "group": "c3"
+  },
+  {
+   "id": 36,
+   "text": "Rajesh considers these statements about his own role.<br><b>I.<\/b> His approval of the discounts is relevant and should be disclosed.<br><b>II.<\/b> Since he approved the discounts, he is the best person to judge Arjun's performance.<br><b>III.<\/b> He should discuss the margin impact with Arjun before rating.<br><b>IV.<\/b> He should ask HR for a tie-break rule if the criteria give a tie.<br>Which combination is the most appropriate?",
+   "opts": [
+    "I and II",
+    "II and III",
+    "I and IV",
+    "I, III and IV"
+   ],
+   "group": "c3"
+  },
+  {
+   "id": 37,
+   "text": "Which consideration is LEAST relevant to the rating?",
+   "opts": [
+    "Which of the two has been in the company longer",
+    "Meena's mentoring of two juniors",
+    "The margin lost on Arjun's account",
+    "Consistency of performance across the four quarters"
+   ],
+   "group": "c3"
+  },
+  {
+   "id": 38,
+   "text": "What should the chain do first?",
+   "opts": [
+    "Close all 120 outlets for inspection.",
+    "Issue a statement flatly denying any link between the video and the chain.",
+    "Issue a short statement acknowledging the concern, announce an immediate independent inspection of the named outlet (closing it temporarily if the inspection needs it), commit to publishing the findings, and say the chain is verifying the video's origin.",
+    "Stay silent until the investigation is complete, to avoid making errors."
+   ],
+   "group": "c4"
+  },
+  {
+   "id": 39,
+   "text": "Which fact would most help decide whether the video is from one of the chain's outlets?",
+   "opts": [
+    "How many times the video has been shared",
+    "Which hashtags were used with the video",
+    "Whether a competitor has commented on it",
+    "Whether the kitchen layout, equipment and the video's location data match the named outlet"
+   ],
+   "group": "c4"
+  },
+  {
+   "id": 40,
+   "text": "Which pair of statements should the chain AVOID in its public message?<br><b>I.<\/b> Naming the franchisee as responsible.<br><b>II.<\/b> Promising to publish the inspection results.<br><b>III.<\/b> Claiming the video is fake before it is verified.<br><b>IV.<\/b> Describing the steps being taken.",
+   "opts": [
+    "I and III",
+    "II and IV",
+    "I and II",
+    "III and IV"
+   ],
+   "group": "c4"
+  },
+  {
+   "id": 41,
+   "text": "What is the best course of action?",
+   "opts": [
+    "Kabir refuses to move and the funding talks end.",
+    "Both put Kabir's constraint and the company's cash position openly on the table, ask the investor about alternatives (Kabir leading remotely with a senior engineer in Bengaluru, a phased move, or staged funding), and explore other funding in parallel, deciding well before the cash runs short.",
+    "Borrow from family to cover a year of costs and postpone the decision.",
+    "Zoya accepts the offer and replaces Kabir with a CTO hired in Bengaluru."
+   ],
+   "group": "c5"
+  },
+  {
+   "id": 42,
+   "text": "Which assumption underlies Zoya's argument that she must accept?",
+   "opts": [
+    "The investor will not negotiate the condition, and no other investor will be available in time.",
+    "Kabir's father is not seriously ill.",
+    "The investor's valuation is fair.",
+    "The engineers would be happier in Bengaluru."
+   ],
+   "group": "c5"
+  },
+  {
+   "id": 43,
+   "text": "Which is the best argument for Kabir to put to the investor?",
+   "opts": [
+    "The investor should fund the Indore office instead.",
+    "The equity offered should rise to 40% to compensate for the delay.",
+    "The core product risk stays covered if Kabir leads remotely with a senior engineer as deputy in Bengaluru, and he commits to relocate after a defined period.",
+    "His father's illness is a private matter and should not be discussed with the investor."
+   ],
+   "group": "c5"
+  },
+  {
+   "id": 44,
+   "text": "What is the best course of action?",
+   "opts": [
+    "Ban only delivery riders, since they are the largest group.",
+    "Phase it in: begin with the most polluted streets and peak hours, expand shuttle and electric options, allow electric delivery vehicles and resident permits, set measurable targets, and review at three and six months.",
+    "Implement the full ban next month, since the pilot has shown that it works.",
+    "Drop the proposal because of the opposition."
+   ],
+   "group": "c6"
+  },
+  {
+   "id": 45,
+   "text": "Which indicator would best show whether the phased plan is working?",
+   "opts": [
+    "The number of fines issued",
+    "PM2.5 on the restricted streets compared with comparable unrestricted streets, together with footfall and rider incomes",
+    "The number of complaints received",
+    "The number of vehicles registered in the city"
+   ],
+   "group": "c6"
+  },
+  {
+   "id": 46,
+   "text": "Which is the weakest argument for an immediate zone-wide ban?",
+   "opts": [
+    "Monument damage is cumulative and cannot be reversed.",
+    "Studies of comparable zones show public-health savings that exceed the economic cost of such bans.",
+    "Air quality is 2.4 times the national limit.",
+    "A 12% fall in PM2.5 on one lane shows that the effect across the whole zone would be about the same."
+   ],
+   "group": "c6"
+  },
+  {
+   "id": 47,
+   "text": "What should Imran do before the next shift?",
+   "opts": [
+    "Replace the valve himself overnight.",
+    "Treat the repeated malfunction as triggering the formal assessment: hold line 3 until a qualified engineer completes it or gives an interim sign-off with compensating controls, and escalate to the plant head in writing with the maintenance log and the audit finding.",
+    "Continue operating and raise the matter at the next safety meeting.",
+    "Shut all three lines immediately and inform the CEO."
+   ],
+   "group": "c7"
+  },
+  {
+   "id": 48,
+   "text": "If line 3 is allowed to run on interim sign-off, which control is the most valuable?",
+   "opts": [
+    "Asking the operators to sign a waiver",
+    "Informing the customer about a possible delay",
+    "Shortening the shift length",
+    "Continuous pressure monitoring with a defined manual-shutdown trigger set by the engineer, and a trained operator stationed at the line"
+   ],
+   "group": "c7"
+  },
+  {
+   "id": 49,
+   "text": "The plant head weighs these statements.<br><b>I.<\/b> The ₹1 crore penalty is a bounded, quantifiable cost, whereas an overpressure failure could have unbounded consequences.<br><b>II.<\/b> The valve has not failed in years, so the risk is low.<br><b>III.<\/b> Policy requires assessment, and skipping it would expose the company to regulatory and legal liability.<br><b>IV.<\/b> A 10-day shutdown cannot be afforded under any circumstances.<br>Which statements best support holding line 3 until it is assessed?",
+   "opts": [
+    "I and III",
+    "II and IV",
+    "I and IV",
+    "II and III"
+   ],
+   "group": "c7"
+  },
+  {
+   "id": 50,
+   "text": "\"Its links a little long, as links will grow / from being asked to say what ground is worth.\" The speaker suggests that",
+   "opts": [
+    "the father was dishonest about the field's size",
+    "measuring instruments absorb the distortions of the purposes for which they are used",
+    "surveying is too costly to be done well",
+    "the speaker was careless in handling the chain"
+   ],
+   "group": "poem"
+  },
+  {
+   "id": 51,
+   "text": "The last three lines suggest that the speaker",
+   "opts": [
+    "blames the father for the inaccuracy",
+    "rejects surveying as pointless",
+    "believes the ground can eventually be given an exact value",
+    "accepts measurement as an inherited, provisional human estimate that the land itself has never endorsed"
+   ],
+   "group": "poem"
+  },
+  {
+   "id": 52,
+   "text": "According to the passage, the sceptic's challenge is",
+   "opts": [
+    "a prediction problem: nothing guarantees that a speaker will go on using a word as she has so far",
+    "an epistemic problem about how others can discover what a speaker means",
+    "a constitutive problem: it asks whether any fact about a speaker's past use made it the case that she meant one rule rather than another",
+    "a psychological problem about why speakers sometimes make errors"
+   ],
+   "group": "rc1"
+  },
+  {
+   "id": 53,
+   "text": "The passage rejects the dispositional account because",
+   "opts": [
+    "dispositions are finite and fallible, so they cannot separate what a speaker should say from what she would say",
+    "dispositions are shared by communities rather than held by individuals",
+    "mental images of rules are open to interpretation",
+    "dispositions cannot be observed"
+   ],
+   "group": "rc1"
+  },
+  {
+   "id": 54,
+   "text": "The critics of Kripke's sceptical solution argue that it",
+   "opts": [
+    "grounds meaning in agreement among individuals none of whom, by hypothesis, has a determinate meaning-fact, so the explanation may be circular",
+    "reintroduces abstract meanings that no finite mind could grasp",
+    "ignores the fact that communities disagree widely",
+    "makes meaning depend on private mental images"
+   ],
+   "group": "rc1"
+  },
+  {
+   "id": 55,
+   "text": "The author suggests that heavy reliance on external targets can be counterproductive partly because it",
+   "opts": [
+    "forces services to choose between outcomes and processes",
+    "makes professionals less willing to be measured",
+    "may weaken the professional norms that otherwise restrain gaming",
+    "raises the cost of collecting data"
+   ],
+   "group": "rc2"
+  },
+  {
+   "id": 56,
+   "text": "Which indicator would the author expect to degrade most slowly under pressure?",
+   "opts": [
+    "The proportion of risk-assessment forms completed",
+    "The five-year survival rate after a given cancer operation",
+    "The number of patients seen by a specialist within two weeks of referral",
+    "The proportion of referral letters answered within ten days"
+   ],
+   "group": "rc2"
+  },
+  {
+   "id": 57,
+   "text": "The corridor-trolley example is used to illustrate that",
+   "opts": [
+    "a process measure can be met by redefining the process without improving the service",
+    "hospitals lack the capacity to treat patients quickly",
+    "waiting times cannot be measured accurately",
+    "targets should be set more tightly"
+   ],
+   "group": "rc2"
+  },
+  {
+   "id": 58,
+   "text": "The main point of the passage is that",
+   "opts": [
+    "narrators in first-person fiction are usually dishonest",
+    "Wayne Booth's notion of the implied author should be abandoned",
+    "the reliable/unreliable distinction oversimplifies novels in which a reader must hold a narrator's account and contrary evidence together",
+    "readers should always correct a narrator's mistakes"
+   ],
+   "group": "rc3"
+  },
+  {
+   "id": 59,
+   "text": "The author's view of critics who see undecidable narration as a failure of clarity is that they",
+   "opts": [
+    "have never read modern novels",
+    "overvalue the pleasure of detection",
+    "are right that Booth's theory has been abandoned",
+    "misjudge what such narration asks of the reader, treating a change in the reader's task as a failure"
+   ],
+   "group": "rc3"
+  },
+  {
+   "id": 60,
+   "text": "Which of the following best illustrates the \"moral vertigo\" the author describes?",
+   "opts": [
+    "A narrator who is mistaken about the date of an event",
+    "A narrator who lies throughout and is exposed in the final chapter",
+    "A third-person narrator who knows all of the characters' thoughts",
+    "A narrator whose account of her husband's illness is contradicted by details, but the text never settles which version is right, so that each reading is morally costly"
+   ],
+   "group": "rc3"
+  },
+  {
+   "id": 61,
+   "text": "The Uranus and Mercury cases are used to show that",
+   "opts": [
+    "astronomers prefer cheap revisions to costly ones",
+    "Newtonian theory was refuted by Mercury",
+    "adding an auxiliary hypothesis to save a theory cannot be judged sound or unsound on logical grounds alone",
+    "unseen planets are usually found"
+   ],
+   "group": "rc4"
+  },
+  {
+   "id": 62,
+   "text": "\"Modest holism\", as described in the passage, implies that",
+   "opts": [
+    "no belief can ever be revised",
+    "experiments never bear on theories",
+    "theory choice is arbitrary",
+    "logic leaves theory choice open, but judgement about the cost of revisions narrows the options"
+   ],
+   "group": "rc4"
+  },
+  {
+   "id": 63,
+   "text": "Which of the following, if true, would most weaken the critics of Quine's position described in the passage?",
+   "opts": [
+    "Auxiliary assumptions are seldom stated explicitly.",
+    "Historical studies show that scientists are as likely to accept revisions that disturb many well-supported results as to accept local, cheap ones.",
+    "Failed predictions are rare in mature sciences.",
+    "Scientists generally prefer revisions that disturb few well-supported results."
+   ],
+   "group": "rc4"
+  },
+  {
+   "id": 64,
+   "text": "According to the passage, Hardin's argument fails for many real commons because",
+   "opts": [
+    "private titles always protect resources better",
+    "central authorities have always managed them well",
+    "real users are not rational",
+    "its premise that users cannot communicate, monitor or sanction one another does not describe those commons"
+   ],
+   "group": "rc5"
+  },
+  {
+   "id": 65,
+   "text": "Which of the following would Ostrom most likely give as the reason for the worse outcomes after central quotas were imposed on local fisheries?",
+   "opts": [
+    "Monitoring was carried out by the users themselves.",
+    "The fishers lacked private titles.",
+    "The quotas were set too low.",
+    "The quotas displaced working local arrangements, removing users' part in making and adapting the rules."
+   ],
+   "group": "rc5"
+  },
+  {
+   "id": 66,
+   "text": "Taken together, the sceptics' objection and Ostrom's reply imply that Ostrom treats the small-scale cases as",
+   "opts": [
+    "evidence that global problems cannot be solved",
+    "a source of design principles that can inform a larger structure made of many overlapping units",
+    "a template to be copied unchanged at larger scales",
+    "a refutation of the sceptics"
+   ],
+   "group": "rc5"
+  },
+  {
+   "id": 67,
+   "text": "Of the thirty fastest-growing firms in the country, twenty-four are led by founders who dropped out of college. A commentator concludes that dropping out improves a founder's chance of leading a fast-growing firm. The reasoning is most vulnerable to criticism because it",
+   "opts": [
+    "mistakes an effect for its cause",
+    "relies on a sample chosen for its success, without information about how dropouts fare among firms that did not grow fast",
+    "assumes that every founder is also the leader of the firm",
+    "generalises from a sample that is too small to be meaningful"
+   ],
+   "group": null
+  },
+  {
+   "id": 68,
+   "text": "All the council's members attended the meeting. Some who attended the meeting voted against the proposal. So some council members voted against the proposal.<br>Which of the following arguments contains the most similar flaw?",
+   "opts": [
+    "All litigators passed the bar. All who passed the bar are lawyers. So all litigators are lawyers.",
+    "All of the firm's lawyers passed the bar. Some who passed the bar are litigators. So some of the firm's lawyers are litigators.",
+    "Some of the firm's lawyers passed the bar. All who passed the bar are litigators. So some of the firm's lawyers are litigators.",
+    "No lawyer is a litigator. All litigators passed the bar. So no lawyer passed the bar."
+   ],
+   "group": null
+  },
+  {
+   "id": 69,
+   "text": "A city plans to replace its diesel bus fleet with electric buses, arguing that this will lower the city's transport emissions. Which of the following would it be most important to know in order to evaluate the argument?",
+   "opts": [
+    "Whether the new buses will carry more passengers per trip",
+    "Whether electricity is cheaper per kilometre than diesel",
+    "Whether the electricity that will charge the buses is generated in ways that emit less per kilometre of bus travel than the diesel they replace",
+    "Whether other cities have made the same switch"
+   ],
+   "group": null
+  },
+  {
+   "id": 70,
+   "text": "A study found that employees who worked from home at least three days a week were promoted less often than those who worked in the office. A manager concludes that remote work harms an employee's chances of promotion. Which of the following, if true, most weakens this conclusion?",
+   "opts": [
+    "Remote employees reported higher job satisfaction.",
+    "Employees who chose remote work were disproportionately those who had told their managers that they did not want promotion.",
+    "The study covered only one company.",
+    "Office employees worked longer hours on average."
+   ],
+   "group": null
+  },
+  {
+   "id": 71,
+   "text": "Arrange the five sentences into a coherent paragraph.<br><b>A.<\/b> The consequence is that a map, once drawn, begins to lend its simplifications to the land it describes.<br><b>B.<\/b> Early cartographers knew their charts were provisional and annotated them with doubts.<br><b>C.<\/b> With the spread of printing, those annotations were dropped as costly to engrave and unsettling to buyers.<br><b>D.<\/b> What had been a record of uncertain knowledge hardened into an authority about the world.<br><b>E.<\/b> Sovereigns, seeing this, began to commission maps to settle claims instead of merely depicting them.",
+   "opts": [
+    "BCADE",
+    "BDCAE",
+    "CBDAE",
+    "BCDAE"
+   ],
+   "group": null
+  },
+  {
+   "id": 72,
+   "text": "Arrange the five sentences into a coherent paragraph.<br><b>P.<\/b> This is why a wage rise that lifts a worker above a benefits threshold can leave her poorer.<br><b>Q.<\/b> Many welfare programmes withdraw support gradually as income rises, so the effective tax rate on earnings can exceed the statutory one.<br><b>R.<\/b> At certain income bands, each extra pound earned can cost more than a pound in lost benefits.<br><b>S.<\/b> Economists call the resulting barrier a poverty trap, though \"trap\" hides how often it is simply arithmetic.<br><b>T.<\/b> The design question is therefore how to taper support without making work unprofitable.",
+   "opts": [
+    "QRPST",
+    "QRSPT",
+    "RQPST",
+    "QPRST"
+   ],
+   "group": null
+  },
+  {
+   "id": 73,
+   "text": "The negotiator's ______ refusal to concede even trivial points, long after the outcome was clear, turned a settlement into a siege.",
+   "opts": [
+    "obdurate",
+    "fastidious",
+    "magnanimous",
+    "sanguine"
+   ],
+   "group": null
+  },
+  {
+   "id": 74,
+   "text": "Which of the following sentences is grammatically correct?",
+   "opts": [
+    "If she had known the risks, she wouldn't sign the contract.",
+    "If she would have known the risks, she would not have signed the contract.",
+    "Had she known the risks, she would not have signed the contract.",
+    "Had she known the risks, she will not have signed the contract."
+   ],
+   "group": null
+  },
+  {
+   "id": 75,
+   "text": "Which of the following sentences is free of error?",
+   "opts": [
+    "The programme aims to reduce costs, to improve quality and to increase access.",
+    "The programme aims to reduce costs, improving quality and increase access.",
+    "The programme aims at reducing costs, improve quality and increasing access.",
+    "The programme aims to reduce costs, improving quality, and to increase access."
+   ],
+   "group": null
+  },
+  {
+   "id": 76,
+   "text": "The 2025 Nobel Peace Prize was awarded to",
+   "opts": [
+    "María Corina Machado",
+    "Narges Mohammadi",
+    "Alexei Navalny",
+    "Yulia Navalnaya"
+   ],
+   "group": null
+  },
+  {
+   "id": 77,
+   "text": "The 2025 Nobel Prize in Physics recognised work on",
+   "opts": [
+    "gravitational waves",
+    "macroscopic quantum tunnelling in an electric circuit",
+    "attosecond pulses of light",
+    "quantum entanglement experiments"
+   ],
+   "group": null
+  },
+  {
+   "id": 78,
+   "text": "The 2025 Nobel Memorial Prize in Economic Sciences was awarded for work on innovation-driven economic growth to",
+   "opts": [
+    "Joel Mokyr, Philippe Aghion and Peter Howitt",
+    "Daron Acemoglu, Simon Johnson and James Robinson",
+    "Claudia Goldin",
+    "Ben Bernanke, Douglas Diamond and Philip Dybvig"
+   ],
+   "group": null
+  },
+  {
+   "id": 79,
+   "text": "The 2025 Booker Prize was won by",
+   "opts": [
+    "The Seven Moons of Maali Almeida",
+    "Orbital",
+    "Prophet Song",
+    "Flesh"
+   ],
+   "group": null
+  },
+  {
+   "id": 80,
+   "text": "In November 2025, India won its first ICC Women's Cricket World Cup title by beating",
+   "opts": [
+    "England",
+    "New Zealand",
+    "Australia",
+    "South Africa"
+   ],
+   "group": null
+  },
+  {
+   "id": 81,
+   "text": "India's win over New Zealand in the final of the 2026 men's T20 World Cup, played at Ahmedabad on 8 March 2026, made it the first team to win how many T20 World Cup titles?",
+   "opts": [
+    "Four",
+    "Two",
+    "Three",
+    "Five"
+   ],
+   "group": null
+  },
+  {
+   "id": 82,
+   "text": "Who won the 2026 FIFA World Cup, beating Argentina 1–0 after extra time in the final?",
+   "opts": [
+    "Brazil",
+    "Spain",
+    "England",
+    "France"
+   ],
+   "group": null
+  },
+  {
+   "id": 83,
+   "text": "The Union Budget 2026–27, presented on 1 February 2026, was unusual because it was",
+   "opts": [
+    "the first to include a separate Railway Budget",
+    "the first presented in the evening",
+    "the first Union Budget presented on a Sunday",
+    "the first presented on a digital tablet"
+   ],
+   "group": null
+  },
+  {
+   "id": 84,
+   "text": "From 22 September 2025, India's GST was rationalised into principal slabs of",
+   "opts": [
+    "5% and 18%, with 40% for sin and luxury goods",
+    "5%, 12% and 18%",
+    "12% and 28%",
+    "3% and 28%"
+   ],
+   "group": null
+  },
+  {
+   "id": 85,
+   "text": "Who was sworn in as the 53rd Chief Justice of India on 24 November 2025?",
+   "opts": [
+    "B. R. Gavai",
+    "Surya Kant",
+    "Sanjiv Khanna",
+    "D. Y. Chandrachud"
+   ],
+   "group": null
+  },
+  {
+   "id": 86,
+   "text": "Shubhanshu Shukla, who flew on the Axiom-4 mission in June 2025, was the",
+   "opts": [
+    "first Indian to travel to the International Space Station",
+    "first Indian woman in space",
+    "commander of the mission",
+    "first Indian in space"
+   ],
+   "group": null
+  },
+  {
+   "id": 87,
+   "text": "In December 2026, the RBI's Monetary Policy Committee raised the policy repo rate by 50 basis points to",
+   "opts": [
+    "6.50%",
+    "5.75%",
+    "6.00%",
+    "6.25%"
+   ],
+   "group": null
+  },
+  {
+   "id": 88,
+   "text": "The doctrine of the \"basic structure\" of the Constitution was laid down in",
+   "opts": [
+    "A. K. Gopalan v. State of Madras",
+    "Golaknath v. State of Punjab",
+    "Minerva Mills v. Union of India",
+    "Kesavananda Bharati v. State of Kerala"
+   ],
+   "group": null
+  },
+  {
+   "id": 89,
+   "text": "Fundamental Duties were added to the Constitution by the",
+   "opts": [
+    "24th Amendment",
+    "73rd Amendment",
+    "44th Amendment",
+    "42nd Amendment"
+   ],
+   "group": null
+  },
+  {
+   "id": 90,
+   "text": "The anti-defection law is contained in which Schedule of the Constitution?",
+   "opts": [
+    "Twelfth",
+    "Seventh",
+    "Ninth",
+    "Tenth"
+   ],
+   "group": null
+  },
+  {
+   "id": 91,
+   "text": "The Bretton Woods institutions are",
+   "opts": [
+    "UNCTAD and the WTO",
+    "the World Bank and the BIS",
+    "the IMF and the World Bank",
+    "the WTO and the IMF"
+   ],
+   "group": null
+  },
+  {
+   "id": 92,
+   "text": "NITI Aayog replaced the Planning Commission in",
+   "opts": [
+    "2012",
+    "2015",
+    "2017",
+    "2014"
+   ],
+   "group": null
+  },
+  {
+   "id": 93,
+   "text": "Which of these was among the first two Ramsar sites designated in India in 1981?",
+   "opts": [
+    "Loktak Lake",
+    "Wular Lake",
+    "Chilika Lake",
+    "Sundarbans wetland"
+   ],
+   "group": null
+  },
+  {
+   "id": 94,
+   "text": "The Montreal Protocol (1987) seeks to phase out",
+   "opts": [
+    "trade in endangered species",
+    "ozone-depleting substances",
+    "persistent organic pollutants",
+    "carbon dioxide emissions"
+   ],
+   "group": null
+  },
+  {
+   "id": 95,
+   "text": "SEBI was set up in 1988 and given statutory powers through the SEBI Act of",
+   "opts": [
+    "1992",
+    "1995",
+    "1988",
+    "2000"
+   ],
+   "group": null
+  }
+ ],
+ "meta": {
+  "ls": "xat27-mock2-v1",
+  "brand": "XAT mock 2",
+  "eyebrow": "Mock 2 · Hard · built above the expected difficulty",
+  "h1": "XAT 2027 mock 2: the hard one",
+  "lede": "95 questions in the same format as Mock 1 and the real paper, but deliberately tougher: more multi-step quant, DI sets that need real reasoning, caselets where two options look right, denser abstract passages, and current affairs through December 2026. Expect lower scores than Mock 1. The answers are in the separate PDF.",
+  "mixTitle": "What makes this one harder",
+  "mix": [
+   "<b>Quant (19):<\/b> same topic mix as the 2026 paper (number theory 7, geometry 5, modern maths 3, arithmetic 3, algebra 1), but most items are two- or three-step and several have a tempting wrong answer.",
+   "<b>DI:<\/b> a logic table you must reconstruct, an AP and GP revenue caselet with a repayment rule, and a geometry-based route set with three possible routes.",
+   "<b>Decision Making:<\/b> seven caselets with options that are close together, including combination-of-statements questions and one calculation caselet.",
+   "<b>VALR:<\/b> a poem and five dense abstract passages (philosophy of language, metrics, narration, philosophy of science, commons), with inference-heavy questions, critical reasoning and two para jumbles.",
+   "<b>GK:<\/b> Nobels, sport, Budget 2026–27, GST changes, the RBI decision of December 2026 and static polity and economy."
+  ],
+  "budget": "Suggested budget: QA-DI 70 min, DM 40 min, VALR 55 min, 5 min to review. Skip the heavy quant items first and come back.",
+  "bands": [
+   [
+    34,
+    "34 or more out of 75 on this paper would be a top-band result. It is a harder test than the real one is likely to be (a design estimate, not a measured norm)."
+   ],
+   [
+    27,
+    "27 to 34 out of 75 on this paper is strong. A harder mock is expected to score lower than the real exam (a design estimate)."
+   ],
+   [
+    20,
+    "20 to 27 out of 75 on this paper is respectable. Review the errors by topic."
+   ],
+   [
+    -999,
+    "Below 20 out of 75 on this hard paper: go through every explanation, then retake the sections you missed."
+   ]
+  ]
+ }
+};</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = window.XAT_DATA, Q = DATA.qs, G = DATA.groups, SEC = DATA.sections, META = DATA.meta;
+  var P1 = 170 * 60 * 1000, P2 = 10 * 60 * 1000, LS = META.ls, L = "ABCD";
+  var app = document.getElementById("app");
+  var S, last = 0;
+  var hot = window.claude && window.claude.hot;
+
+  function fresh() { return { phase: "intro", p1End: 0, p2End: 0, ans: {}, mark: {}, seen: {}, spent: {}, cur: 1, thr: 12, key: "", drawer: false }; }
+  function load(d) {
+    var s = null;
+    if (d && d.phase) s = d;
+    else { try { s = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) {} }
+    var f = fresh(); if (s) for (var k in s) f[k] = s[k];
+    return f;
+  }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+
+  var secOf = function (id) { for (var i = 0; i < SEC.length; i++) if (id >= SEC[i].a && id <= SEC[i].b) return SEC[i]; };
+  var answered = function (id) { return S.ans[id] !== undefined; };
+  function phaseSecs() { return S.phase === "p2" ? SEC.filter(function (s) { return s.k === "GK"; }) : SEC.filter(function (s) { return s.k !== "GK"; }); }
+  function range() { return S.phase === "p2" ? [76, 95] : [1, 75]; }
+  function cnt(s) { var a = 0, m = 0; for (var i = s.a; i <= s.b; i++) { if (answered(i)) a++; if (S.mark[i]) m++; } return { a: a, m: m, n: s.b - s.a + 1 }; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function fmt(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    return (h ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0");
+  }
+  function mins(sec) { var m = Math.round((sec || 0) / 60); return m + " min"; }
+  function remaining() { return Math.max(0, (S.phase === "p1" ? S.p1End : S.p2End) - Date.now()); }
+  function charge() {
+    var now = Date.now();
+    if ((S.phase === "p1" || S.phase === "p2") && last) S.spent[S.cur] = (S.spent[S.cur] || 0) + (now - last) / 1000;
+    last = now;
+  }
+
+  /* ---------- phases ---------- */
+  function startP1() {
+    S = fresh(); S.phase = "p1"; S.p1End = Date.now() + P1; S.seen[1] = 1; last = Date.now(); save(); render();
+  }
+  function endP1() { charge(); S.phase = "gkintro"; S.drawer = false; save(); render(); }
+  function startGK() { S.phase = "p2"; S.p2End = Date.now() + P2; S.cur = 76; S.seen[76] = 1; last = Date.now(); save(); render(); }
+  function finish() { charge(); S.phase = "result"; S.drawer = false; save(); render(); }
+  function reset() { S = fresh(); save(); render(); }
+
+  function tick() {
+    if (S.phase !== "p1" && S.phase !== "p2") return;
+    var r = remaining(), c = document.getElementById("clock");
+    if (c) { c.textContent = fmt(r); c.classList.toggle("low", S.phase === "p1" ? r < 10 * 60000 : r < 2 * 60000); }
+    if (r <= 0) { closeModal(); if (S.phase === "p1") endP1(); else finish(); }
+  }
+
+  /* ---------- navigation ---------- */
+  function go(id) {
+    var r = range(); id = Math.min(r[1], Math.max(r[0], id));
+    charge(); S.cur = id; S.seen[id] = 1; S.drawer = false; save(); showQ(); updateAll(); window.scrollTo(0, 0);
+  }
+  function next() { var r = range(); if (S.cur < r[1]) go(S.cur + 1); else toast("This is the last question of this part."); }
+  function prev() { var r = range(); if (S.cur > r[0]) go(S.cur - 1); }
+
+  /* ---------- views ---------- */
+  function render() {
+    closeModal();
+    if (S.phase === "intro") return renderIntro();
+    if (S.phase === "p1" || S.phase === "p2") return renderTest();
+    if (S.phase === "gkintro") return renderGkIntro();
+    return renderResult();
+  }
+
+  function renderIntro() {
+    app.innerHTML =
+      '<div class="wrap intro">' +
+      '<div><div class="eyebrow">' + META.eyebrow + '</div><h1>' + META.h1 + '</h1>' +
+      '<p class="lede">' + META.lede + '</p></div>' +
+      '<div class="card"><h2>The paper</h2>' +
+      '<div class="tw"><table><thead><tr><th>Section</th><th>Questions</th><th>Time</th></tr></thead><tbody>' +
+      '<tr><td>QA-DI (19 QA, 9 DI)</td><td>28</td><td rowspan="3">Part 1: 170 min, any order</td></tr>' +
+      '<tr><td>Decision Making (7 caselets of 3)</td><td>21</td></tr>' +
+      '<tr><td>Verbal and Logical Ability</td><td>26</td></tr>' +
+      '<tr><td>General Knowledge</td><td>20</td><td>Part 2: 10 min</td></tr>' +
+      '</tbody></table></div>' +
+      '<ul class="tight"><li>Part 1: +1 correct, −0.25 wrong, −0.10 for each unanswered question beyond the free skips.</li>' +
+      '<li>Part 2: +1 correct, no negative marking, not part of the percentile.</li></ul>' +
+      '<p class="note">Free skips: most 2027 sources report that the first 12 unanswered questions in Part 1 carry no penalty (it was 8 earlier). A few sites still print 8, so check the official XAT brochure. You can switch between 12 and 8 when you score.</p></div>' +
+      '<div class="cols"><div class="card"><h3>' + META.mixTitle + '</h3><ul class="tight">' + META.mix.map(function (m) { return "<li>" + m + "</li>"; }).join("") + '</ul></div>' +
+      '<div class="card"><h3>How to use it</h3><ul class="tight">' +
+      '<li>Questions 1 to 75 are Part 1 and can be taken in any order. The sections run in the 2026 order: QA-DI, DM, VALR.</li>' +
+      '<li>' + META.budget + '</li>' +
+      '<li>Ending Part 1 moves you to General Knowledge and you cannot return.</li>' +
+      '<li>Your progress is saved on this device, so a refresh will not lose the clock.</li>' +
+      '<li>When you finish, paste the answer key from the PDF to see your score by section.</li></ul></div></div>' +
+      '<div class="row"><button class="btn primary" data-act="start">Start Part 1 (170 min)</button><span class="note">The clock starts when you press the button.</span></div>' +
+      '</div>';
+  }
+
+  function renderTest() {
+    var p2 = S.phase === "p2";
+    app.innerHTML =
+      '<div class="stick"><header class="top"><div class="in"><div class="brand"><b>' + META.brand + '</b><span>' + (p2 ? "Part 2 of 2 · GK" : "Part 1 of 2") + '</span></div>' +
+      '<div class="clock" id="clock" role="timer">' + fmt(remaining()) + '</div>' +
+      '<button class="btn small primary" data-act="submit">' + (p2 ? "Submit" : "End Part 1") + '</button></div></header>' +
+      '<nav class="tabs" id="tabs" aria-label="Sections"><div class="in" id="tabrow"></div></nav></div>' +
+      '<div class="body"><main id="qpane"></main><aside class="pal" id="pal" aria-label="Question palette"></aside></div>' +
+      '<footer class="bar"><div class="in"><div class="grp2"><button class="btn" data-act="prev">Previous</button><button class="btn mk" data-act="marknext">Mark &amp; next</button><button class="btn" data-act="clear">Clear</button></div>' +
+      '<div class="grp2"><button class="btn pbtn" data-act="pal">Palette</button><button class="btn primary" data-act="next">Save and next</button></div></div></footer>' +
+      '<div id="scrimHost"></div>';
+    showQ(); updateAll(); tick();
+  }
+
+  function showQ() {
+    var q = Q[S.cur - 1], g = q.group ? G[q.group] : null, sec = secOf(q.id), pane = document.getElementById("qpane");
+    if (!pane) return;
+    var opts = q.opts.map(function (o, i) {
+      var on = S.ans[q.id] === i;
+      return '<button type="button" class="opt' + (on ? " on" : "") + '" data-act="opt" data-i="' + i + '" role="radio" aria-checked="' + on + '"><b>' + L[i] + '</b><span>' + o + '</span></button>';
+    }).join("");
+    pane.innerHTML =
+      '<div class="qmeta"><span class="qn">Question ' + q.id + '</span><span class="chip">' + sec.name + '</span>' + (S.mark[q.id] ? '<span class="chip mk">Marked for review</span>' : "") + '</div>' +
+      (g ? '<details class="grp" open><summary>' + g.title + '</summary><div class="gbody">' + g.html + '</div></details>' : "") +
+      '<div class="qtext">' + q.text + '</div><div class="opts" role="radiogroup" aria-label="Options">' + opts + '</div>';
+  }
+
+  function updateAll() {
+    var cur = secOf(S.cur), row = document.getElementById("tabrow"), pal = document.getElementById("pal");
+    if (!row || !pal) return;
+    row.innerHTML = phaseSecs().map(function (s) {
+      var c = cnt(s);
+      return '<button class="tab' + (s.k === cur.k ? " on" : "") + '" data-act="sec" data-v="' + s.a + '">' + (s.k === "DM" ? "DM" : s.name) + '<i>' + c.a + "/" + c.n + '</i></button>';
+    }).join("");
+    var html = "";
+    phaseSecs().forEach(function (s) {
+      var c = cnt(s);
+      html += '<h3><span>' + s.name + '</span><span class="note">' + c.a + " answered</span></h3><div class=\"grid\">";
+      for (var i = s.a; i <= s.b; i++) {
+        var cl = "q";
+        if (answered(i)) cl += " ans"; else if (S.seen[i]) cl += " seen";
+        if (S.mark[i]) cl += " mk";
+        if (i === S.cur) cl += " cur";
+        html += '<button class="' + cl + '" data-act="go" data-v="' + i + '" aria-label="Question ' + i + '">' + i + "</button>";
+      }
+      html += "</div>";
+    });
+    html += '<div class="legend"><span class="l-ans">Answered</span><span class="l-seen">Seen, no answer</span><span class="l-mk">Marked</span><span>Not seen</span></div>';
+    pal.innerHTML = html;
+    pal.classList.toggle("open", !!S.drawer);
+    document.getElementById("scrimHost").innerHTML = S.drawer ? '<div class="scrim" data-act="pal"></div>' : "";
+  }
+
+  function p1Stats() {
+    var a = 0; for (var i = 1; i <= 75; i++) if (answered(i)) a++;
+    var un = 75 - a, pen = Math.max(0, un - S.thr) * 0.1;
+    return { a: a, un: un, pen: pen };
+  }
+
+  function askSubmit() {
+    if (S.phase === "p1") {
+      var st = p1Stats();
+      modal("End Part 1?",
+        "<p>You have answered <b>" + st.a + "</b> of 75 questions and left <b>" + st.un + "</b> unanswered.</p>" +
+        "<p class=\"note\">The first " + S.thr + " unanswered questions cost nothing; each one beyond that costs 0.10 marks" + (st.un > S.thr ? " (about " + st.pen.toFixed(1) + " marks right now)" : "") + ".</p>" +
+        "<p>Part 2 (General Knowledge, 10 minutes) starts next. You cannot come back to Part 1.</p>",
+        [["Keep working", ""], ["End Part 1", "primary", endP1]]);
+    } else {
+      var a = 0; for (var i = 76; i <= 95; i++) if (answered(i)) a++;
+      modal("Submit the test?", "<p>You have answered <b>" + a + "</b> of 20 General Knowledge questions. There is no negative marking here.</p>", [["Keep working", ""], ["Submit", "primary", finish]]);
+    }
+  }
+
+  function renderGkIntro() {
+    var st = p1Stats();
+    app.innerHTML = '<div class="wrap intro"><div><div class="eyebrow">Part 1 complete</div><h1>Part 2: General Knowledge</h1>' +
+      '<p class="lede">You answered ' + st.a + ' of 75 questions in Part 1. General Knowledge has 20 questions in 10 minutes, with no negative marking and no effect on the percentile.</p></div>' +
+      '<div class="row"><button class="btn primary" data-act="startgk">Start Part 2 (10 min)</button></div></div>';
+  }
+
+  /* ---------- results ---------- */
+  function respString() { var s = ""; for (var i = 1; i <= 95; i++) s += answered(i) ? L[S.ans[i]] : "-"; return s; }
+
+  function compute() {
+    var key = (S.key || "").toUpperCase().replace(/[^A-D]/g, "");
+    if (!key) return null;
+    if (key.length !== 95) return { err: "That key has " + key.length + " letters. It should have 95, one for each question." };
+    var per = {}, rows = [];
+    SEC.forEach(function (s) { per[s.k] = { c: 0, w: 0, u: 0, n: s.b - s.a + 1, name: s.name }; });
+    for (var i = 1; i <= 95; i++) {
+      var s = secOf(i), a = S.ans[i], st;
+      if (a === undefined) { per[s.k].u++; st = "skip"; }
+      else if (L[a] === key[i - 1]) { per[s.k].c++; st = "right"; }
+      else { per[s.k].w++; st = "wrong"; }
+      rows.push({ i: i, a: a === undefined ? "–" : L[a], k: key[i - 1], st: st });
+    }
+    var c = 0, w = 0, u = 0;
+    ["QA", "DM", "VA"].forEach(function (k) { c += per[k].c; w += per[k].w; u += per[k].u; });
+    var pen = Math.max(0, u - S.thr) * 0.1;
+    return { per: per, rows: rows, p1: c - w * 0.25 - pen, c: c, w: w, u: u, pen: pen, gk: per.GK.c };
+  }
+  function n2(x) { return (Math.round(x * 100) / 100).toFixed(2).replace(/\.?0+$/, ""); }
+
+  function scoreHTML() {
+    var r = compute();
+    if (!r) return "";
+    if (r.err) return '<p class="badc">' + r.err + "</p>";
+    var secTiles = ["QA", "DM", "VA"].map(function (k) {
+      var p = r.per[k], sc = p.c - p.w * 0.25, att = p.c + p.w;
+      return '<div class="tile"><div class="sub">' + p.name + "</div><div class=\"big\">" + n2(sc) + ' <span class="sub">/ ' + p.n + '</span></div><div class="sub">' + att + " attempted · " + p.c + " right · " + p.w + " wrong · accuracy " + (att ? Math.round(p.c / att * 100) : 0) + "%</div></div>";
+    }).join("");
+    var rows = r.rows.map(function (x) {
+      return '<div class="' + x.st + '"><b>' + x.i + "</b>" + (x.st === "skip" ? "skipped<br>key " + x.k : x.a + (x.st === "right" ? " ✓" : " → " + x.k)) + "</div>";
+    }).join("");
+    var band = (META.bands.filter(function (x) { return r.p1 >= x[0]; })[0] || META.bands[META.bands.length - 1])[1];
+    return '<div class="tiles"><div class="tile"><div class="sub">Part 1 score</div><div class="big">' + n2(r.p1) + ' <span class="sub">/ 75</span></div><div class="sub">' + r.c + " right, " + r.w + " wrong (−" + n2(r.w * 0.25) + "), " + r.u + " unanswered" + (r.pen ? ", skip penalty −" + n2(r.pen) : ", no skip penalty") + '</div></div>' +
+      '<div class="tile"><div class="sub">General Knowledge</div><div class="big">' + r.gk + ' <span class="sub">/ 20</span></div><div class="sub">Not counted in the percentile</div></div></div>' +
+      '<div class="tiles">' + secTiles + "</div>" +
+      '<p class="note">' + band + " These bands come from third-party estimates for the 2026 paper. This mock is not scaled the way XLRI scales results, so treat it as a rough guide.</p>" +
+      '<details class="grp" open><summary>Question-by-question</summary><div class="gbody" style="font-family:var(--sans)"><div class="resp">' + rows + "</div></div></details>";
+  }
+
+  function renderResult() {
+    var tiles = SEC.map(function (s) {
+      var c = cnt(s), sp = 0; for (var i = s.a; i <= s.b; i++) sp += S.spent[i] || 0;
+      return '<div class="tile"><div class="sub">' + s.name + '</div><div class="big">' + c.a + ' <span class="sub">/ ' + c.n + '</span></div><div class="sub">answered · ' + mins(sp) + " spent</div></div>";
+    }).join("");
+    var rs = respString();
+    var grid = ""; for (var i = 1; i <= 95; i++) grid += "<div class=\"" + (answered(i) ? "" : "skip") + "\"><b>" + (answered(i) ? L[S.ans[i]] : "–") + "</b>" + i + "</div>";
+    app.innerHTML =
+      '<div class="wrap res"><div><div class="eyebrow">Test submitted</div><h1>Your responses</h1><p class="lede">Open the answer-key PDF, copy its 95-letter key line and paste it below to score yourself.</p></div>' +
+      '<div class="tiles">' + tiles + "</div>" +
+      '<div class="card"><h2>Score your paper</h2><p class="note">The key is not stored in this page. Paste the line from the PDF (spaces are fine).</p>' +
+      '<label for="keyIn" class="sr">Answer key</label><textarea id="keyIn" class="keyin" rows="3" placeholder="95 letters, A to D">' + esc(S.key) + "</textarea>" +
+      '<div class="row" style="margin-top:10px"><label for="thr">Free skips in Part 1</label><select id="thr" class="btn small"><option value="12"' + (S.thr === 12 ? " selected" : "") + '>12 (reported for 2027)</option><option value="8"' + (S.thr === 8 ? " selected" : "") + '>8 (older rule)</option></select>' +
+      '<button class="btn primary small" data-act="score">Score my paper</button></div><div id="scoreOut" style="margin-top:14px">' + scoreHTML() + "</div></div>" +
+      '<div class="card"><h2>Response sheet</h2><div class="resp" style="margin:10px 0">' + grid + '</div><div class="mono" id="respStr">' + rs + '</div><div class="row" style="margin-top:10px"><button class="btn small" data-act="copy">Copy my responses</button></div></div>' +
+      '<div class="row"><button class="btn danger" data-act="again">Start a new attempt</button></div></div>';
+  }
+
+  /* ---------- helpers ---------- */
+  var modalCb = [];
+  function modal(title, body, btns) {
+    closeModal();
+    var d = document.createElement("div"); d.className = "modal"; d.id = "modal"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+    modalCb = btns.map(function (b) { return b[2]; });
+    d.innerHTML = '<div class="box"><h2>' + title + "</h2><div style=\"margin-top:10px\">" + body + '</div><div class="row">' +
+      btns.map(function (b, i) { return '<button class="btn ' + (b[1] || "") + '" data-act="mbtn" data-i="' + i + '">' + b[0] + "</button>"; }).join("") + "</div></div>";
+    document.body.appendChild(d);
+    var f = d.querySelector(".btn.primary") || d.querySelector(".btn"); if (f) f.focus();
+  }
+  function closeModal() { var m = document.getElementById("modal"); if (m) m.remove(); }
+  var toastT;
+  function toast(t) {
+    var o = document.querySelector(".toast"); if (o) o.remove();
+    var d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d);
+    clearTimeout(toastT); toastT = setTimeout(function () { d.remove(); }, 2200);
+  }
+  function copyText(t) {
+    try { navigator.clipboard.writeText(t).then(function () { toast("Copied"); }, function () { toast("Select the text and copy it by hand"); }); }
+    catch (e) { toast("Select the text and copy it by hand"); }
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-act]"); if (!t) return;
+    var a = t.getAttribute("data-act"), v = t.getAttribute("data-v"), q;
+    if (a === "start") startP1();
+    else if (a === "startgk") startGK();
+    else if (a === "opt") { q = Q[S.cur - 1]; S.ans[q.id] = +t.getAttribute("data-i"); save(); showQ(); updateAll(); }
+    else if (a === "clear") { delete S.ans[S.cur]; save(); showQ(); updateAll(); }
+    else if (a === "next") next();
+    else if (a === "prev") prev();
+    else if (a === "marknext") { S.mark[S.cur] = S.mark[S.cur] ? 0 : 1; if (S.mark[S.cur]) { save(); next(); updateAll(); } else { save(); showQ(); updateAll(); } }
+    else if (a === "go" || a === "sec") go(+v);
+    else if (a === "pal") { S.drawer = !S.drawer; updateAll(); }
+    else if (a === "submit") askSubmit();
+    else if (a === "mbtn") { var cb = modalCb[+t.getAttribute("data-i")]; closeModal(); if (cb) cb(); }
+    else if (a === "score") { var ki = document.getElementById("keyIn"); S.key = ki ? ki.value : S.key; var th = document.getElementById("thr"); if (th) S.thr = +th.value; save(); document.getElementById("scoreOut").innerHTML = scoreHTML() || '<p class="note">Paste the key first.</p>'; }
+    else if (a === "copy") copyText(respString());
+    else if (a === "again") modal("Start a new attempt?", "<p>This clears your current responses and timers.</p>", [["Cancel", ""], ["Start over", "danger", reset]]);
+  });
+  document.addEventListener("input", function (e) { if (e.target.id === "keyIn") { S.key = e.target.value; save(); } });
+
+  /* ---------- boot ---------- */
+  function start(d) {
+    S = load(d);
+    if (S.phase === "p1" && remaining() <= 0) S.phase = "gkintro";
+    if (S.phase === "p2" && remaining() <= 0) S.phase = "result";
+    last = Date.now();
+    if (hot && hot.snapshot) hot.snapshot(function () { return S; });
+    render();
+    setInterval(tick, 500);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { last = Date.now(); tick(); } });
+  }
+  if (hot && hot.ready) hot.ready(function (d) { start(d && d.phase ? d : {}); }); else start({});
+})();
+</script>
+</body>
+</html>

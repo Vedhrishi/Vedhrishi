@@ -4,7 +4,43 @@ import os
 import re
 from collections import Counter
 
-from questions import QS, GROUPS, SECTIONS
+import importlib
+import sys
+
+MOCK = sys.argv[1] if len(sys.argv) > 1 else "1"
+CFG = {
+    "1": dict(mod="questions", index="index.html", pdf="XAT_2027_Mock_1_Answer_Key.pdf", title="XAT 2027 mock test", mocklabel="Mock 1",
+              ls="xat27-mock-v1", brand="XAT 2027 mock", eyebrow="Mock 1 · Sunday 3 January 2027 pattern", h1="XAT 2027 full-length mock",
+              lede="95 questions, built to the pattern XLRI has used in recent papers. Part 1 runs 170 minutes with free movement between sections, then Part 2 (General Knowledge) runs 10 minutes. The answers are in the separate PDF, so nothing in this page gives them away.",
+              mixTitle="How the mix was chosen",
+              mix=["<b>Quant (19 questions):</b> number theory 7, geometry 5, modern maths 3, arithmetic 3, algebra 1, following a breakdown of last year's paper.",
+                   "<b>DI:</b> three sets of three: a lending caselet, a table, and a nested-share (sunburst-style) set.",
+                   "<b>Decision Making:</b> seven caselets covering people management, personal choices, ethics, business and public policy, with best-action, least-important and combination-of-statements questions.",
+                   "<b>VALR:</b> five passages and a poem (15 questions), critical reasoning, para jumbles, vocabulary and grammar."],
+              budget="Suggested budget: QA-DI 65 min, DM 45 min, VALR 55 min, 5 min to review.",
+              bands=[[40, "Above 40 out of 75 has pointed to 99+ percentile in recent coaching estimates."],
+                     [35, "Around 35 to 40 out of 75 has pointed to 95+ percentile in recent coaching estimates."],
+                     [28, "Roughly 28 to 35 is a competitive-but-not-top-band range in recent estimates."],
+                     [-999, "Below about 28 out of 75 is the range to work on."]],
+              gknote="These GK items use events up to 2025. XAT 2027 will also draw on late 2025 and 2026, so read the last 12 months of current affairs separately. Verify any fact you are unsure of."),
+    "2": dict(mod="questions2", index="index2.html", pdf="XAT_2027_Mock_2_Answer_Key_and_Audit.pdf", title="XAT 2027 mock 2 (hard)", mocklabel="Mock 2 (hard)",
+              ls="xat27-mock2-v1", brand="XAT mock 2", eyebrow="Mock 2 · Hard · built above the expected difficulty", h1="XAT 2027 mock 2: the hard one",
+              lede="95 questions in the same format as Mock 1 and the real paper, but deliberately tougher: more multi-step quant, DI sets that need real reasoning, caselets where two options look right, denser abstract passages, and current affairs through December 2026. Expect lower scores than Mock 1. The answers are in the separate PDF.",
+              mixTitle="What makes this one harder",
+              mix=["<b>Quant (19):</b> same topic mix as the 2026 paper (number theory 7, geometry 5, modern maths 3, arithmetic 3, algebra 1), but most items are two- or three-step and several have a tempting wrong answer.",
+                   "<b>DI:</b> a logic table you must reconstruct, an AP and GP revenue caselet with a repayment rule, and a geometry-based route set with three possible routes.",
+                   "<b>Decision Making:</b> seven caselets with options that are close together, including combination-of-statements questions and one calculation caselet.",
+                   "<b>VALR:</b> a poem and five dense abstract passages (philosophy of language, metrics, narration, philosophy of science, commons), with inference-heavy questions, critical reasoning and two para jumbles.",
+                   "<b>GK:</b> Nobels, sport, Budget 2026–27, GST changes, the RBI decision of December 2026 and static polity and economy."],
+              budget="Suggested budget: QA-DI 70 min, DM 40 min, VALR 55 min, 5 min to review. Skip the heavy quant items first and come back.",
+              bands=[[34, "34 or more out of 75 on this paper would be a top-band result. It is a harder test than the real one is likely to be (a design estimate, not a measured norm)."],
+                     [27, "27 to 34 out of 75 on this paper is strong. A harder mock is expected to score lower than the real exam (a design estimate)."],
+                     [20, "20 to 27 out of 75 on this paper is respectable. Review the errors by topic."],
+                     [-999, "Below 20 out of 75 on this hard paper: go through every explanation, then retake the sections you missed."]],
+              gknote="These GK items use verified events up to December 2026 (the 2025 Nobels, Women's World Cup 2025, T20 World Cup 2026, FIFA World Cup 2026, Budget 2026–27, GST changes, the December 2026 RBI decision). Facts were checked against news and official-site search results; check anything you are unsure of."),
+}[MOCK]
+_m = importlib.import_module(CFG["mod"])
+QS, GROUPS, SECTIONS = _m.QS, _m.GROUPS, _m.SECTIONS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -15,10 +51,11 @@ payload = {
     "sections": sections,
     "groups": {g: GROUPS[g] for g in used},
     "qs": [{"id": q["id"], "text": q["text"], "opts": q["opts"], "group": q["group"]} for q in QS],
+    "meta": {k: CFG[k] for k in ("ls", "brand", "eyebrow", "h1", "lede", "mixTitle", "mix", "budget", "bands")},
 }
 tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
 data_js = json.dumps(payload, ensure_ascii=False, indent=1).replace("</", "<\\/")
-open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(tpl.replace("__DATA__", data_js))
+open(os.path.join(HERE, CFG["index"]), "w", encoding="utf-8").write(tpl.replace("__TITLE__", CFG["title"]).replace("__DATA__", data_js))
 assert '"ans"' not in data_js and '"expl"' not in data_js
 
 # ---------------------------------------------------------------- stats
@@ -67,7 +104,7 @@ def on_page(canvas, doc):
     canvas.saveState()
     canvas.setFont("DV", 7.5)
     canvas.setFillColor(colors.HexColor("#6b7683"))
-    canvas.drawString(18 * mm, 10 * mm, "XAT 2027 Mock 1: answer key and explanations")
+    canvas.drawString(18 * mm, 10 * mm, f"XAT 2027 {CFG['mocklabel']}: answer key and explanations")
     canvas.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -77,7 +114,7 @@ def esc_expl(t):
 
 
 story = []
-story += [Paragraph("XAT 2027 Mock 1", H1),
+story += [Paragraph(f"XAT 2027 {CFG['mocklabel']}", H1),
           Paragraph("Answer key and explanations. Keep this away from the test page until you have finished.", base),
           Spacer(1, 8)]
 
@@ -109,7 +146,7 @@ story += [Paragraph("Answer grid", H2)]
 for k, n, a, b in SECTIONS:
     data = [["Q", "Ans", "Topic"]]
     for q in QS[a - 1:b]:
-        data.append([str(q["id"]), q["ans"], Paragraph(q["topic"], SM)])
+        data.append([str(q["id"]), q["ans"], Paragraph(q["topic"] + (f"  <font color='#0c5d73'>[{q['diff']} · {q['mins']:g} min]</font>" if MOCK == "2" else ""), SM)])
     half = (len(data) - 1 + 1) // 2
     left, right = data[1:1 + half], data[1 + half:]
     right += [["", "", ""]] * (len(left) - len(right))
@@ -132,8 +169,10 @@ for k, n, a, b in SECTIONS:
     if k == "DM":
         story += [Paragraph("Decision Making keys are judgement calls. They follow the recurring pattern in published analyses: consult or communicate before acting, take a practical step now, balance stakeholders, fix the process rather than the person, and avoid options that wait, ignore, or punish before hearing the facts.", SM)]
     if k == "GK":
-        story += [Paragraph("These GK items use events up to 2025. XAT 2027 will also draw on late 2025 and 2026, so read the last 12 months of current affairs separately. Verify any fact you are unsure of.", SM)]
+        story += [Paragraph(CFG["gknote"], SM)]
 
+if MOCK == "2":
+    exec(open(os.path.join(HERE, "audit_pdf.py"), encoding="utf-8").read())
 story += [PageBreak(), Paragraph("What this mock assumes about XAT 2027", H1), Spacer(1, 4)]
 bul = [
     "<b>Date and mode:</b> Sunday 3 January 2027, 2:00 to 5:00 pm, computer-based test.",
@@ -169,8 +208,8 @@ srcs = [
 for label, url in srcs:
     story += [Paragraph(f"•  <link href='{url}' color='#0c5d73'>{label}</link>", ParagraphStyle("s", parent=SM, leftIndent=10, firstLineIndent=-10, spaceAfter=2))]
 
-pdf_path = os.path.join(HERE, "XAT_2027_Mock_1_Answer_Key.pdf")
+pdf_path = os.path.join(HERE, CFG["pdf"])
 doc = SimpleDocTemplate(pdf_path, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=18 * mm,
-                        title="XAT 2027 Mock 1: Answer key", author="")
+                        title=f"XAT 2027 {CFG['mocklabel']}: Answer key", author="")
 doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
 print("wrote", pdf_path, "key", key)
