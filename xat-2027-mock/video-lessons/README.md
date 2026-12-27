@@ -8,3 +8,7 @@ Sources for four narrated lessons, each about two minutes. The MP4 files (about 
 4. Videos: `python3 make.py 1` to `python3 make.py 4`.
 
 All lesson text is in `lessons.py`.
+
+## Longer lessons
+
+`long/` holds four lessons of four to six minutes each on how to make a decision: understand the situation, weigh what matters, choose between the last two options, and one full practice case. The text is in `v5.py` to `v8.py`. The steps are the same, except for the narration: create empty files `v5.ready` to `v8.ready`, make a `wav/` folder, then run `python3 worker.py` and after it `python3 worker8.py`, four of each in parallel. Build the videos with `python3 make.py 5` to `8`.
