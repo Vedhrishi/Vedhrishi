@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XAT hard sets: English and Decision Making</title>
+<meta name="claude:search" content="Timed practice sets for the XAT management entrance exam: two English (verbal ability and logical reasoning) sets and two Decision Making sets, with five options per question, individual set timers and scoring against a separate answer key.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a computer-based-test shell. Sticky clock bar on top, question left, palette right, action bar pinned at the bottom. */
+:root{
+  --bg:#f3f2ed; --surface:#ffffff; --ink:#18212b; --muted:#5a6675; --line:#d9d6cc;
+  --accent:#0c5d73; --accent-ink:#ffffff; --accent-soft:#dcebf0;
+  --ok:#2c7a4b; --ok-soft:#dcefe2; --bad:#b03a2a; --bad-soft:#f6dedb; --mark:#6a4ab0; --mark-soft:#e6dff5; --warn:#a85f00; --warn-soft:#f8e8cf;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#11171d; --surface:#1a222b; --ink:#e7ebf0; --muted:#98a4b3; --line:#2f3a46;
+    --accent:#5bb8d1; --accent-ink:#06222b; --accent-soft:#183643;
+    --ok:#62c186; --ok-soft:#173627; --bad:#ef8b7c; --bad-soft:#3d2320; --mark:#b49cf0; --mark-soft:#2c2543; --warn:#e6a24c; --warn-soft:#3b2e17;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11171d; --surface:#1a222b; --ink:#e7ebf0; --muted:#98a4b3; --line:#2f3a46;
+  --accent:#5bb8d1; --accent-ink:#06222b; --accent-soft:#183643;
+  --ok:#62c186; --ok-soft:#173627; --bad:#ef8b7c; --bad-soft:#3d2320; --mark:#b49cf0; --mark-soft:#2c2543; --warn:#e6a24c; --warn-soft:#3b2e17;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:1.6rem} h2{font-size:1.15rem} h3{font-size:1rem}
+p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* buttons */
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:.6rem .95rem;font-weight:600;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.mk{border-color:var(--mark);color:var(--mark)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.small{min-height:38px;padding:.4rem .8rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* intro */
+.intro{padding-block:28px 56px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{color:var(--muted);max-width:62ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tw{overflow-x:auto;margin:.5rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.45rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+table.plain th{background:transparent}
+.cols{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+ul.tight{margin:.3rem 0 0;padding-left:1.15rem} ul.tight li{margin:.25rem 0}
+.note{color:var(--muted);font-size:.9rem}
+.pill{display:inline-block;border-radius:99px;padding:.05rem .6rem;font-size:.8rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+
+/* test shell */
+.stick{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top{padding:calc(8px + env(safe-area-inset-top)) 16px 6px}
+.top .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand b{font-size:1rem;white-space:nowrap} .brand span{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.top .btn{white-space:nowrap}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.5rem;letter-spacing:.02em;padding:.1rem .7rem;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.clock.low{background:var(--bad-soft);color:var(--bad)}
+.tabs{background:var(--surface)}
+.tabs .in{max-width:1120px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:6px 16px}
+.tab{border:1px solid var(--line);background:transparent;border-radius:99px;padding:.35rem .85rem;white-space:nowrap;font-weight:600;font-size:.9rem}
+.tab i{font-style:normal;color:var(--muted);font-weight:500;margin-left:.35rem;font-variant-numeric:tabular-nums}
+.tab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)} .tab.on i{color:inherit;opacity:.85}
+.body{max-width:1120px;margin:0 auto;padding:16px 16px 140px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:920px){.body{grid-template-columns:minmax(0,1fr) 300px;padding-bottom:110px}}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.qn{font-weight:700;font-size:1.05rem}
+.chip{font-size:.78rem;font-weight:600;border-radius:99px;padding:.1rem .6rem;background:var(--accent-soft);color:var(--accent)}
+.chip.mk{background:var(--mark-soft);color:var(--mark)}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+.grp summary{cursor:pointer;padding:.7rem 1rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.grp summary::after{content:"Hide";font-size:.8rem;color:var(--muted);font-weight:500}
+.grp:not([open]) summary::after{content:"Show"}
+.gbody{padding:0 1rem .4rem;font-family:var(--serif);font-size:1.02rem;line-height:1.65;max-width:75ch}
+.gbody .poem{font-style:italic;padding-bottom:.6rem}
+.gbody table{font-family:var(--sans);font-size:.92rem}
+.qtext{font-size:1.06rem;margin:6px 0 14px;max-width:75ch}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:.75rem .9rem;min-height:48px}
+.opt b{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.85rem}
+.opt:hover{border-color:var(--accent)}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt.on b{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* palette */
+.pal{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;align-self:start}
+@media(min-width:920px){.pal{position:sticky;top:120px;max-height:calc(100vh - 240px);overflow:auto}}
+@media(max-width:919px){
+  .pal{position:fixed;left:0;right:0;bottom:0;z-index:40;border-radius:16px 16px 0 0;max-height:72vh;overflow:auto;transform:translateY(105%);transition:transform .2s;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .pal.open{transform:none;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:39}
+}
+.pal h3{margin:12px 0 6px;font-size:.9rem;display:flex;justify-content:space-between}
+.pal h3:first-of-type{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.q{height:38px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:.85rem;font-variant-numeric:tabular-nums;padding:0}
+.q.seen{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.q.ans{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.q.mk{background:var(--mark-soft);border-color:var(--mark);color:var(--mark)}
+.q.mk.ans{box-shadow:inset 0 0 0 2px var(--ok)}
+.q.cur{outline:3px solid var(--accent);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;color:var(--muted);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px;border:1.5px solid var(--line);background:var(--bg)}
+.legend .l-ans::before{background:var(--ok-soft);border-color:var(--ok)}
+.legend .l-seen::before{background:var(--bad-soft);border-color:var(--bad)}
+.legend .l-mk::before{background:var(--mark-soft);border-color:var(--mark)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.bar .in{max-width:1120px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.bar .grp2{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:560px){.bar .in{display:grid;grid-template-columns:repeat(4,1fr);gap:6px} .bar .grp2{display:contents} .bar .btn{width:100%;min-height:40px;padding:.4rem .2rem;font-size:.86rem} .bar .btn.primary{grid-column:1/-1}}
+@media(min-width:920px){.bar .pbtn{display:none}}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}
+.modal .box{background:var(--surface);border-radius:14px;max-width:460px;width:100%;padding:20px;border:1px solid var(--line)}
+.modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.5rem .9rem;border-radius:8px;z-index:70;font-size:.9rem}
+
+/* results */
+.res{padding-block:24px 60px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile .big{font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile .sub{color:var(--muted);font-size:.85rem}
+.resp{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.resp div{border:1px solid var(--line);border-radius:8px;padding:.25rem .3rem;text-align:center;font-size:.82rem;background:var(--surface);font-variant-numeric:tabular-nums}
+.resp div b{display:block;font-size:1rem}
+.resp .skip b{color:var(--muted)}
+.resp .right{background:var(--ok-soft);border-color:var(--ok)} .resp .wrong{background:var(--bad-soft);border-color:var(--bad)}
+.keyin{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:.6rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;letter-spacing:.04em}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.6rem;font-size:.9rem;letter-spacing:.08em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.good{color:var(--ok)} .badc{color:var(--bad)}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.home{padding-block:26px 60px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.sgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.scard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start;text-align:left;width:100%}
+.scard:hover{border-color:var(--accent)}
+.scard h3{font-size:1.1rem}
+.scard .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.state{font-size:.85rem;font-weight:600;color:var(--muted)}
+.state.done{color:var(--ok)} .state.prog{color:var(--warn)}
+.sec-h{margin:8px 0 -4px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sbody{max-width:860px;margin:0 auto;padding:16px 16px 120px;display:grid;gap:18px}
+.blk h2{margin:6px 0 10px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.qcard.un{border-color:var(--line)}
+.opt .t{flex:1}
+.clock.over{background:var(--warn-soft);color:var(--warn)}
+.bar2{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.bar2 .in{max-width:860px;margin:0 auto;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.cnt{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+textarea.keyin{min-height:84px}
+.rev{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.rev div{border:1px solid var(--line);border-radius:8px;padding:.3rem;text-align:center;font-size:.82rem;background:var(--surface)}
+.rev .right{background:var(--ok-soft);border-color:var(--ok)} .rev .wrong{background:var(--bad-soft);border-color:var(--bad)}
+.rev b{display:block}
+</style>
+<div id="app"></div>
+<script>window.PACK = {
+ "meta": {
+  "ls": "xat-hard-sets-v1",
+  "eyebrow": "Hard set pack · English and Decision Making",
+  "h1": "XAT hard sets: 2 English, 2 Decision Making",
+  "lede": "Four separate sets, each with its own clock. Take them in any order, one at a time. Every question has five options, as in the real XAT, and nothing here is copied from a past paper. The answers are in the separate PDF.",
+  "how": "Each set is timed against a suggested limit but nothing stops you at zero. Answers and time are saved on this device. When you finish a set, paste its key from the PDF to score it."
+ },
+ "sets": [
+  {
+   "id": "E1",
+   "title": "English set 1",
+   "section": "English (VALR)",
+   "mins": 26,
+   "blurb": "Two reading passages (3 questions each) and four verbal items: a critical-reasoning weakener, an assumption question, a five-sentence jumble and a grammar set.",
+   "blocks": [
+    {
+     "title": "Passage 1 (Questions 1 to 3)",
+     "stim": "<p>Original works are often said to be permanent and translations ephemeral, yet the evidence from publishing points the other way. Constance Garnett's Russian novels remained, for English readers, simply \"Tolstoy\" and \"Dostoevsky\" for the better part of sixty years. The paradox dissolves once one notices that a translation does two jobs at once: it carries a text across a language, and it carries it across a time. The first job can be finished; the second cannot. A translation that is faithful to the idiom of 1910 will, by 2010, be faithful to a vanished idiom and therefore, in a precise sense, unfaithful to the experience of reading the original, which sounded contemporary to its first audience.<\/p>\n<p>This is the \"retranslation hypothesis\": first translations domesticate, smoothing strangeness so that the work can enter a literature; later ones, no longer needing to introduce the work, are free to restore its difficulty. Critics who read this as a story of progress are mistaken, however. Retranslations are not better in the sense of being nearer a fixed original; they are answers to different questions. A Garnett that reads as fluent English and a recent version that preserves Dostoevsky's stuttering syntax are not rivals on a single scale, since the fluency and the stutter are each defensible as the equivalent of an effect, and what counts as the same effect depends on what the reader already expects of prose.<\/p>\n<p>The corollary is uncomfortable for anyone who treats the original as a standard against which a translation can simply be checked: the original is itself ageing, and the reader who approaches Dante in modern Italian is, in a small way, already reading a translation.<\/p>",
+     "qs": [
+      {
+       "text": "According to the passage, why does a faithful first translation eventually become “unfaithful”?",
+       "opts": [
+        "First translations smooth over strangeness on purpose, and later readers come to prefer texts that preserve the original's difficulty and syntax.",
+        "The original itself is revised by later editors, so the translation drifts away from the text that it was first made from.",
+        "The idiom it was faithful to ages, so it stops producing for modern readers the contemporary effect the original had on its first audience.",
+        "A translation can only carry a text across a language, and it cannot carry the text across the passage of time at all.",
+        "Translators of different generations disagree about which features of the original are worth carrying across into another language."
+       ]
+      },
+      {
+       "text": "The author rejects the view that retranslations are a story of progress because they",
+       "opts": [
+        "are written for readers who already know the work and therefore no longer need strangeness to be restored to them.",
+        "answer different questions, so they cannot be ranked on a single scale of closeness to an original.",
+        "keep a fixed original in view, and all translations fall away from it by roughly the same distance in the end.",
+        "tend to be less fluent than first translations, and fluency is the only feature on which readers are able to judge.",
+        "are judged by critics who have not read both the original and the translations, and so cannot compare them reliably."
+       ]
+      },
+      {
+       "text": "The remark about reading Dante in modern Italian is meant to suggest that",
+       "opts": [
+        "an original can serve as a standard only for readers who share the period and language in which it was written.",
+        "all readers of old texts must in practice rely on translations, since nobody is able to read an original at all.",
+        "even a native reader meets an old original through changed language, so reading and translating differ in degree.",
+        "modern Italian editions of Dante are inferior to editions that keep the medieval idiom of the poem as it was first written.",
+        "translations of Dante into Italian are a model that translators into other languages ought to try to imitate."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Passage 2 (Questions 4 to 6)",
+     "stim": "<p>Markets for ordinary goods discipline sellers by letting buyers learn: a poor loaf is not bought twice. Credence goods, such as surgery, legal advice and car repair, break this mechanism, because the buyer cannot tell, even after consumption, whether the service was needed or well done. The seller is both diagnostician and supplier, and the standard prediction is overtreatment: a mechanic who finds a fault you cannot verify is paid more if there is one. Experiments confirm overtreatment, but they also show something the theory does not predict: a large share of sellers, perhaps a third, provide exactly what the buyer needs even when cheating is undetectable and profitable.<\/p>\n<p>Two explanations compete. \"Intrinsic honesty\" treats this as a preference: some sellers simply dislike deceiving. The \"reputational shadow\" account holds that honesty is a habit installed by repeated dealings in which cheating was sometimes detected, and that it carries over, imperfectly, to cases where detection is impossible. The two diverge for a seller operating in a one-off market, such as a taxi in a tourist district: intrinsic honesty predicts the same honesty rates as in a home market, the reputational shadow predicts lower rates. Field studies, in which drivers in cities with high tourist turnover take longer routes more often than drivers elsewhere, favour the second account, though not decisively, since high-turnover cities may also select for the kind of driver who works there.<\/p>\n<p>Policy follows the diagnosis. If honesty is intrinsic, selection through licensing and screening is the lever. If it is a habit of reputation, even imperfect auditing may preserve it, because a small chance of detection keeps the habit alive.<\/p>",
+     "qs": [
+      {
+       "text": "Which finding does the passage present as unexplained by the standard theory of credence goods?",
+       "opts": [
+        "Sellers who diagnose faults that only they can verify tend to find more faults than are in fact present in the goods.",
+        "Many sellers give buyers exactly what they need even when cheating would pay and could never be detected.",
+        "Taxi drivers in cities with high tourist turnover take longer routes more often than drivers do in other cities.",
+        "Buyers cannot judge whether a service was needed or well done, even after they have consumed the service.",
+        "Repeated dealings make sellers behave more honestly than they would behave in a market of one-off sales."
+       ]
+      },
+      {
+       "text": "Which of the following, if true, most weakens the claim that the taxi evidence favours the reputational-shadow account?",
+       "opts": [
+        "Tourists in high-turnover cities find it harder to judge route length than residents do in cities with few visitors.",
+        "Drivers in high-turnover cities report feeling little guilt about longer routes when the passenger is plainly a tourist.",
+        "Surveys show that tourists rate drivers in high-turnover cities as less friendly than drivers in cities with few visitors.",
+        "Drivers who choose high-turnover cities were already less honest than other drivers before any experience of detection.",
+        "Passengers in high-turnover cities rarely complain about the fare, even when they suspect that the route taken was longer."
+       ]
+      },
+      {
+       "text": "If honesty is a habit installed by reputation, the passage implies that",
+       "opts": [
+        "monitoring every single transaction would be necessary if honest behaviour is to be preserved in a market.",
+        "occasional audits with modest penalties could keep honest habits alive even where transactions cannot be checked.",
+        "separating the roles of diagnostician and supplier would be the only way to remove the incentive to overtreat.",
+        "strict licensing tests that screen out dishonest sellers at entry would be the most effective policy available.",
+        "an unregulated market would be sufficient, because reputation works on its own in markets of one-off sales."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Verbal items (Questions 7 to 10)",
+     "stim": "",
+     "qs": [
+      {
+       "text": "Since the city opened its protected bike lanes in 2022, annual cycling injuries have risen from 500 to 700. Opponents conclude that the lanes have made cycling more dangerous. Which of the following, if true, most seriously weakens that conclusion?",
+       "opts": [
+        "Surveys show that cyclists feel safer on the new lanes than they feel on roads that have no lane of their own.",
+        "Most of the opponents of the lanes belong to associations that campaign on behalf of drivers in the city.",
+        "Cycling trips have more than doubled since the lanes opened, so the injury rate per trip has fallen.",
+        "Injuries to pedestrians who walk beside the new lanes have also risen since the lanes were opened to cyclists.",
+        "Severe injuries among cyclists have risen faster than minor ones in the years after the new lanes opened."
+       ]
+      },
+      {
+       "text": "A publisher plans to raise e-book prices by 25% and predicts that revenue will rise, because earlier price rises were followed by only small falls in e-book sales. The prediction depends on assuming that",
+       "opts": [
+        "competing publishers will raise their own e-book prices by a similar percentage in the months after this publisher does.",
+        "e-book readers are more sensitive to price than readers of print books, and this will limit the effect of the increase.",
+        "readers will respond to a 25% rise as they did to earlier rises, and will not switch in large numbers to print or piracy.",
+        "the earlier price rises were all smaller than ten per cent, which made it easy for readers to accept them without complaint.",
+        "the cost of producing e-books will fall as sales volumes rise, which will leave a higher margin on each copy that is sold."
+       ]
+      },
+      {
+       "text": "Arrange the five sentences into a coherent paragraph.<br><b>A.<\/b> Before the railways, each town kept its own local noon, set by the sun.<br><b>B.<\/b> The timetable exposed the problem: a train leaving “at noon” left at different moments on different clocks.<br><b>C.<\/b> Companies first solved it internally, by running every station on the time of their headquarters.<br><b>D.<\/b> Governments later legislated a standard time, turning a corporate convenience into a civic obligation.<br><b>E.<\/b> Such local noons caused little confusion while journeys were short, since travellers rarely noticed a few minutes of difference between neighbouring towns.",
+       "opts": [
+        "AEBCD",
+        "ABECD",
+        "AEBDC",
+        "EABCD",
+        "ACBED"
+       ]
+      },
+      {
+       "text": "Which of the following options contains only grammatically CORRECT sentences?<br><b>A.<\/b> Neither the manager nor her assistants was informed of the change.<br><b>B.<\/b> The committee has submitted its report, and the findings are due to be discussed next week.<br><b>C.<\/b> Hardly had the meeting begun when the power went out.<br><b>D.<\/b> She is one of those teachers who is always willing to stay late.<br><b>E.<\/b> Had I known about the delay, I would have taken an earlier train.",
+       "opts": [
+        "A, B and C",
+        "B, D and E",
+        "A, C and E",
+        "C, D and E",
+        "B, C and E"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "title": "English set 2",
+   "section": "English (VALR)",
+   "mins": 26,
+   "blurb": "Two reading passages (3 questions each) and four verbal items: a paradox, a parallel-reasoning item, a five-sentence jumble and a three-blank fill-in.",
+   "blocks": [
+    {
+     "title": "Passage 3 (Questions 1 to 3)",
+     "stim": "<p>We trust introspection the way we trust a window: we assume that when we report why we chose, what we saw or how we feel, we are reading off an inner state. Since the work of Nisbett and Wilson, psychologists have suspected that the window is partly a mirror. In one celebrated study, shoppers shown identical stockings arranged in a row overwhelmingly chose the rightmost pair, and then denied that position had mattered, citing texture and sheen. The standard reading is that people confabulate: they produce reasons that sound plausible, not the reasons that were operative.<\/p>\n<p>That reading proves less than it appears to. That the shoppers could not report the cause of their choice does not show that they could not report their experience: the same shoppers could have said accurately how the stockings looked and how the choice felt. The error lies in an attribution, not in a perception. A more careful divide separates introspective access to contents (what is in my experience) from access to processes (why that experience led to this action). The evidence of failure concerns the second. The first remains contested, because any test of a report of experience must itself rely on a report of experience, and so cannot rule out that the reporting has shaped the experience.<\/p>\n<p>The distinction is not merely sceptical. If it holds, much of what we call self-knowledge is theory: we infer our reasons as we infer other people's, with one advantage, that we have more data about ourselves, and sometimes those data include the experience itself. Self-knowledge would then differ from knowledge of others in the quantity of evidence, not in the kind of access.<\/p>",
+     "qs": [
+      {
+       "text": "According to the author, what does the stockings study show?",
+       "opts": [
+        "Position effects are stronger than effects of texture or sheen in all of the choices that consumers make.",
+        "People choose the rightmost item because they have been taught to scan a display of goods from left to right.",
+        "Subjects invent explanations deliberately when they are asked to justify a choice in front of other people in a shop.",
+        "Introspection is unreliable for every kind of mental report, including reports of what an object looks like to us.",
+        "Subjects can be wrong about what caused their choice, without that showing they misreport the experience itself."
+       ]
+      },
+      {
+       "text": "The author says that access to the contents of experience is contested because",
+       "opts": [
+        "subjects in such tests have strong reasons to appear consistent in what they say about what they have seen.",
+        "no experiment has examined reports of experience as carefully as it has examined reports of what caused choices.",
+        "the stockings study has not been repeated outside the laboratory with ordinary shoppers in everyday settings.",
+        "reports of experience are regularly contradicted by independent measures of what the subjects were actually shown.",
+        "any test of a report of experience has to rely on a report of experience, which may have shaped the experience."
+       ]
+      },
+      {
+       "text": "Which statement would the author be most likely to accept?",
+       "opts": [
+        "A person's explanation of her own motive deserves the scrutiny given to a stranger's, though she may have more evidence.",
+        "Other people who observe us for long enough will usually know our reasons better than we do ourselves.",
+        "Reports of what an experience was like should be set aside, since they cannot be checked by any independent test.",
+        "A person can never know her own reasons, because every explanation of a choice is a confabulation that follows it.",
+        "Knowledge of one's own reasons differs in kind from knowledge of others' reasons, because we have direct access to processes."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Passage 4 (Questions 4 to 6)",
+     "stim": "<p>States prefer what they can read. A medieval town of crooked lanes and overlapping tenures is hard to tax or police; a grid of numbered blocks is easy. This is the sense of James Scott's term \"legibility\": the simplification of a society into categories that an administration can see and count. Planning for legibility is not, however, merely authoritarian whim. The legible city also delivers sewers, addresses and titles, which let ordinary people claim rights against powerful neighbours.<\/p>\n<p>The objection to legibility is therefore not that it simplifies, since all knowledge simplifies, but that it simplifies using categories that discard what residents themselves rely on: informal credit, kinship obligations, the habit of watching a street. When the simplified map is used not merely to describe the city but to rebuild it, what the map omitted is destroyed along with the arrangements that depended on it, and a planner who finds the rebuilt neighbourhood less lively concludes that the residents have changed.<\/p>\n<p>The lesson is often misstated as \"do not plan\". A better statement is that a plan should be treated as a hypothesis, whose test is what residents do next, with the cost of being wrong borne by the plan's authors and not by its subjects. Where that feedback exists, as in cities that trial a street layout in cheap temporary materials before building it, legibility becomes a tool rather than a creed.<\/p>",
+     "qs": [
+      {
+       "text": "According to the author, the main problem with legibility is that",
+       "opts": [
+        "it makes cities easier for governments to tax and police, which weakens the bargaining position of residents against the state.",
+        "it assumes that residents will not change their behaviour after the neighbourhood has been rebuilt around the new plan.",
+        "it replaces informal credit with formal credit, which tends to be more expensive for the ordinary people who use it.",
+        "its categories discard the informal arrangements residents rely on, and rebuilding from the map destroys them too.",
+        "it simplifies, while other forms of knowledge about cities do not, and simplification of any kind distorts what is known."
+       ]
+      },
+      {
+       "text": "The planner who concludes that the residents have changed is an example of someone who",
+       "opts": [
+        "has made a map that is too detailed, so that the officials who read it cannot tell the important features apart.",
+        "acts to benefit powerful neighbours at the expense of ordinary residents who hold no formal titles to land.",
+        "treats what the map omitted as a fact about the city, and blames residents for a cost the plan created.",
+        "believes that planning can never succeed, and so refuses to learn from the way the neighbourhood is used.",
+        "ignores the results of a pilot project before going ahead with the rebuilding of an entire neighbourhood."
+       ]
+      },
+      {
+       "text": "Which of the following best exemplifies the approach the author recommends?",
+       "opts": [
+        "A council consults residents once, before the plan is drawn, and then carries out the finished plan in full as approved.",
+        "A council marks a trial bus lane in temporary paint, measures what residents do, and holds planners answerable for failure.",
+        "A council maps the informal credit networks in a district and then rebuilds around them in a single large project.",
+        "A council abandons planning altogether and lets residents build and arrange their streets as they please, without any central rules.",
+        "A council redraws every land title in the district first, so that planning can then proceed with complete and uniform information."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Verbal items (Questions 7 to 10)",
+     "stim": "",
+     "qs": [
+      {
+       "text": "A coffee chain installed self-service ordering kiosks in half of its stores. In those stores order errors fell by a third, yet customer satisfaction scores fell by ten points. Which of the following, if true, best resolves the apparent paradox?",
+       "opts": [
+        "The kiosks cost the chain less per order than it costs to pay staff to take the same order at a counter.",
+        "The kiosks were installed first in stores that were already the busiest in the chain at lunchtime.",
+        "Only a small share of customers complete the satisfaction survey that the chain sends out after a visit.",
+        "Order errors in the other half of the stores also fell by a third after staff there were given extra training.",
+        "Customers now do the ordering work themselves, and scores reflect that effort more than the accuracy."
+       ]
+      },
+      {
+       "text": "“No employee who completed the safety course has been injured. Some of the temporary workers have been injured. So some temporary workers have not completed the safety course.” Which of the following arguments is most similar in its reasoning?",
+       "opts": [
+        "All plants treated with the compound survived. Some of the older plants survived. So some of the older plants were treated.",
+        "Some plants treated with the compound did not wilt. Some of the older plants wilted. So some of the older plants were not treated.",
+        "No plant treated with the compound wilted. Some of the older plants were not treated. So some of the older plants wilted.",
+        "No plant treated with the compound wilted. Some of the older plants wilted. So some of the older plants were not treated.",
+        "Some plants treated with the compound wilted. All of the older plants were treated. So some of the older plants wilted."
+       ]
+      },
+      {
+       "text": "Arrange the five sentences into a coherent paragraph.<br><b>A.<\/b> Linguists long held that a word's sound and its meaning are unrelated, a view associated with Saussure's “arbitrariness of the sign”.<br><b>B.<\/b> Experiments with invented words, however, complicate this picture.<br><b>C.<\/b> Asked which of two shapes is called “bouba” and which “kiki”, speakers of many languages assign the rounded name to the rounded shape and the sharp name to the spiky one.<br><b>D.<\/b> Such results do not overturn arbitrariness, since the effects are small and only loosely tied to the vocabulary that languages actually contain.<br><b>E.<\/b> They suggest, nonetheless, that sound and meaning are not wholly independent: the shape of the mouth may bias which meanings feel natural.",
+       "opts": [
+        "ABCED",
+        "ACBDE",
+        "ABCDE",
+        "BACDE",
+        "ABDCE"
+       ]
+      },
+      {
+       "text": "Choose the option that fills the three blanks most appropriately.<br>Because the evidence was ______, the jury, although ______ by the prosecutor's eloquence, returned a verdict ______ to the defence.",
+       "opts": [
+        "equivocal; impressed; hostile",
+        "equivocal; repelled; favourable",
+        "conclusive; impressed; favourable",
+        "equivocal; impressed; favourable",
+        "damning; unmoved; harmful"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "title": "Decision Making set 1",
+   "section": "Decision Making",
+   "mins": 17,
+   "blurb": "Three caselets of three questions: a hospital department, a procurement dilemma and a school fee dispute.",
+   "blocks": [
+    {
+     "title": "Caselet 1: Radiology (Questions 1 to 3)",
+     "stim": "<p>Dr. Mehra heads radiology at a 300-bed hospital. Fatima, a senior radiographer with 22 years of service, is loved by patients and trusted by surgeons, but her reports routinely reach clinicians 8 to 10 hours after the scan, against a new hospital rule of 6 hours. Karan, 28, joined two years ago. His reports arrive within 3 hours and contain fewer errors, but several colleagues find him abrupt and say he “does not understand the culture”.<\/p>\n<p>Last week an emergency surgery was delayed by two hours while the surgeon waited for Fatima's report, and the surgeon filed a complaint without naming her. The administrator wants a “visible fix” by the end of the month. Fatima retires in 14 months.<\/p>",
+     "qs": [
+      {
+       "text": "What should Dr. Mehra do first?",
+       "opts": [
+        "Route emergency scans to whoever on shift can meet the six-hour limit for now, and separately ask Fatima what is causing her delays.",
+        "Send a department-wide memo restating the six-hour rule, so that nobody feels singled out and the administrator sees a visible response.",
+        "Pair Fatima with Karan for a month so that he learns the culture of the department and she picks up his faster reporting methods.",
+        "Reassign all emergency reporting to Karan permanently, since patient safety outweighs seniority and the rule applies equally to everybody.",
+        "Ask the administrator to relax the rule for senior radiographers until Fatima retires, since the friction costs more than the delay does."
+       ]
+      },
+      {
+       "text": "Karan says he has another job offer and asks to be made lead reporter at once. Which response is LEAST appropriate?",
+       "opts": [
+        "Ask him what else would make him stay, such as a raise or a formal role in the new reporting process, before deciding.",
+        "Promise him the lead role informally, without telling Fatima or HR, so that he stays while the matter is settled quietly.",
+        "Tell him the role will follow a proper process that he can apply for through HR, and recognise his turnaround in writing now.",
+        "Explain that his speed and accuracy are valued, and ask him to hold the offer decision for two weeks while she consults HR.",
+        "Tell him she cannot accept an ultimatum, and begin recruiting a replacement while keeping the door open for a later conversation."
+       ]
+      },
+      {
+       "text": "Which piece of information would most help decide whether Fatima's delays are about the person or about the system?",
+       "opts": [
+        "How many reports Karan completes each day, compared with the number that Fatima completes, over the last six months.",
+        "How patients and surgeons rate her, compared with Karan, on trust and on manner at the bedside over several years.",
+        "Whether Karan's faster reports have been reviewed for errors by an independent senior radiologist in the past quarter.",
+        "Whether the delays cluster around particular scan types, shifts or machines, or are spread evenly across her reports.",
+        "What the administrator believes would count as a visible and acceptable fix before the end of the current month."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Caselet 2: Battery supplier (Questions 4 to 6)",
+     "stim": "<p>Nandini is procurement manager at a mid-sized electric-scooter maker. VoltEdge, a new battery supplier, has bid 6% below the incumbent CellPro, with a 12-month warranty against CellPro's 24 months. A VoltEdge representative mentions that its CEO would like to host Nandini's family at a Goa resort after the contract is signed. Company policy bans gifts above ₹2,000.<\/p>\n<p>The CFO, Ravi, is keen on the saving because the company's margin is 3%. In Nandini's tests VoltEdge cells show 4% higher thermal variance than CellPro cells, though still within specification. The COO notes that a field failure would cost about ₹15 crore in recalls.<\/p>",
+     "qs": [
+      {
+       "text": "How should Nandini respond to the hospitality offer?",
+       "opts": [
+        "Politely deflect the representative in conversation and say nothing further, to avoid souring a relationship that may become valuable.",
+        "Accept for herself only after the contract is signed, since the policy concerns gifts during the evaluation and not hospitality afterwards.",
+        "Accept the invitation but pay for her family's travel herself, so that the benefit she receives stays under the ₹2,000 limit.",
+        "Tell the CFO about the offer and let him decide, since he is the person most affected by the cost saving.",
+        "Decline the Goa offer in writing, report it to compliance, and tell the supplier that the evaluation rests on merit alone."
+       ]
+      },
+      {
+       "text": "Which course is best for the battery contract?",
+       "opts": [
+        "Keep CellPro as main supplier, and give VoltEdge a pilot share conditional on thermal testing and a 24-month warranty.",
+        "Switch fully to VoltEdge, because its cells are within specification and the 6% saving is large against a margin of 3%.",
+        "Ask VoltEdge to cut its price by a further 6% to make up for the shorter warranty, and then award it the full contract.",
+        "Stay entirely with CellPro, since the shorter warranty and the higher thermal variance make any VoltEdge order too risky to consider.",
+        "Give VoltEdge half the volume at once so that it can be tested in the field, since laboratory data cannot show real failure rates."
+       ]
+      },
+      {
+       "text": "Which of the following is the WEAKEST argument for switching fully to VoltEdge?",
+       "opts": [
+        "A 12-month warranty is partly a pricing choice, and many buyers in the market accept that level of cover.",
+        "Depending on one supplier is risky, and a second source would reduce the dependence of the firm on CellPro.",
+        "CellPro may become more willing to lower its prices if it sees that a credible rival has entered the contest.",
+        "The batteries meet specification, so the higher thermal variance cannot cause failures in the field.",
+        "The 6% saving is large relative to a margin of only 3%, so it changes the profitability of every scooter sold."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Caselet 3: Fee increase (Questions 7 to 9)",
+     "stim": "<p>Mrs. Iyer is principal of a trust-run school with 1,100 families. The trust wants a 12% fee increase to fund a science block. About 200 families receive partial fee waivers, and the parents' association opposes the increase. The state regulator caps annual increases at 8% unless the school shows “justified need”. The teachers' union supports the increase, since it is linked to pay revisions.<\/p>\n<p>A donor has offered ₹2 crore if the new block carries his name. His company has been publicly criticised for pollution.<\/p>",
+     "qs": [
+      {
+       "text": "How should Mrs. Iyer respond to the parents' association?",
+       "opts": [
+        "Postpone the increase to the next academic year and fund the block through donations alone, to avoid any conflict with parents.",
+        "Exempt the 200 waiver families and raise fees by 15% for everybody else, so that the trust's total target is still met.",
+        "Open the budget and waiver numbers to parents, and propose an increase within the 8% cap with the rest funded in phases.",
+        "Ask the teachers' union leaders to address the parents, since their support ties the increase directly to the pay of teachers.",
+        "Proceed with the full 12% and cite the regulator's “justified need” clause, since the trust has already approved the increase."
+       ]
+      },
+      {
+       "text": "What should Mrs. Iyer do about the donor's offer?",
+       "opts": [
+        "Refer the offer to the trust's governing body, disclose the pollution criticism, and hold naming rights until a gift policy is applied.",
+        "Accept the offer now and decide on the naming question later, since the donor may withdraw if the school takes too long.",
+        "Reject the offer outright, because a link with a company criticised for pollution would damage the school's reputation with parents.",
+        "Accept the money but ask the donor to give it anonymously, so that the school's reputation is not tied to the donor's name.",
+        "Accept the ₹2 crore and the naming rights, since the money funds a facility that benefits children and the donor's record is not the school's concern."
+       ]
+      },
+      {
+       "text": "Which of the following, if true, would most strengthen the case for a 12% increase?",
+       "opts": [
+        "The 8% cap would leave a shortfall in the science block that donations or phased spending cannot cover.",
+        "The donor has promised to give further sums to the school in the following years if the block is built.",
+        "Other schools in the district charge more than this school does, even after the current round of increases.",
+        "The teachers' union has said that it will support the increase if the school agrees to link it to pay revisions.",
+        "A survey shows that most families who pay full fees could afford the increase without any change to their spending."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "title": "Decision Making set 2",
+   "section": "Decision Making",
+   "mins": 17,
+   "blurb": "Three caselets of three questions: a rule-based team selection (answers are computed from the rules), a newsroom dilemma and a monitoring dispute.",
+   "blocks": [
+    {
+     "title": "Caselet 4: Team selection (Questions 1 to 3)",
+     "stim": "<p>Ms. Kapoor must choose a team of 4 from 7 consultants (Anita, Bhaskar, Charu, Dev, Esha, Farid and Gita) for a client pitch. The following rules apply.<\/p>\n<ol>\n<li>Anita and Bhaskar have clashed in the past and cannot both be chosen.<\/li>\n<li>Charu can be chosen only if Dev is also chosen.<\/li>\n<li>Esha can be chosen only if Gita is also chosen.<\/li>\n<li>Dev and Farid cannot both be chosen.<\/li>\n<li>At least one of Anita and Gita must be chosen.<\/li>\n<\/ol>",
+     "qs": [
+      {
+       "text": "How many different teams are possible under the five rules?",
+       "opts": [
+        "9",
+        "7",
+        "5",
+        "6",
+        "8"
+       ]
+      },
+      {
+       "text": "If Farid is chosen, which of the following must also be chosen?",
+       "opts": [
+        "Esha and Gita",
+        "Charu and Esha",
+        "Bhaskar and Esha",
+        "Anita and Gita",
+        "Dev and Gita"
+       ]
+      },
+      {
+       "text": "Anita is on leave and Dev is unavailable. The team is then",
+       "opts": [
+        "Charu, Esha, Farid and Gita",
+        "Bhaskar, Charu, Esha and Gita",
+        "Bhaskar, Esha, Farid and Gita",
+        "Bhaskar, Charu, Farid and Gita",
+        "Bhaskar, Esha, Farid and Charu"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Caselet 5: The leaked contract (Questions 4 to 6)",
+     "stim": "<p>Meera edits a regional daily. A single source has given her a document suggesting that a firm owned by a minister's brother won a road contract after its bid was accepted two days after the deadline. The firm accounts for 18% of the paper's advertising revenue. The owner has phoned to say that she should “be careful”. A competitor's reporter has also been seen asking about the tender, so the story may appear elsewhere tomorrow.<\/p>",
+     "qs": [
+      {
+       "text": "What should Meera do?",
+       "opts": [
+        "Seek a second independent source, put written questions to the firm, and publish once the late-bid date is corroborated.",
+        "Pass the document to the competitor and to the anti-corruption agency, so scrutiny happens without commercial risk to the paper.",
+        "Publish tomorrow with the document and a note that the firm has been asked to respond, so that the paper is not scooped.",
+        "Show the document to the owner first, since an advertiser providing 18% of revenue means the business consequences must be weighed.",
+        "Drop the story, since a single source and a major advertiser make the legal risk greater than the public benefit."
+       ]
+      },
+      {
+       "text": "Which of the following would be the MOST useful piece of information for Meera right now?",
+       "opts": [
+        "Whether the competitor's reporter has more than one source for the story and where that source works.",
+        "Whether the owner has personally met the minister or the minister's brother during the last financial year.",
+        "How much of the paper's advertising revenue would be lost if the firm withdrew all of its advertising.",
+        "What the minister's office has said about the firm in earlier statements to the press about road contracts.",
+        "Whether the bid-opening records on the public tender portal match the dates in the leaked document's account."
+       ]
+      },
+      {
+       "text": "Which action is LEAST appropriate for Meera?",
+       "opts": [
+        "Recording the owner's call and the steps taken in a note for the file, in case the decision is questioned later.",
+        "Giving the firm a fixed time to respond to specific written questions before the story goes to press that evening.",
+        "Informing the owner that a story may be coming and that the decision to publish will rest with the editor on journalistic grounds.",
+        "Asking the paper's lawyer to read the draft and to assess the defamation risk before the final decision is taken.",
+        "Telling the firm that the paper will hold the story if the firm agrees to renew its advertising contract for the next year."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Caselet 6: Screen monitoring (Questions 7 to 9)",
+     "stim": "<p>Arjun manages a 40-member customer-support team whose annual attrition is 28%. Senior leadership has asked him to install software that records agents' screens throughout their shifts, after a past incident in which an agent leaked customer details. Two of his best performers have said that they will leave if the software is installed. The company has no clear data on how common such leaks are. Leadership expects a decision within a week.<\/p>",
+     "qs": [
+      {
+       "text": "What should Arjun do?",
+       "opts": [
+        "Install it only for new joiners, who have not yet built trust with customers or with the rest of the team.",
+        "Ask for the evidence, propose a narrower control such as access logging, and consult the team before deciding.",
+        "Let the two best performers opt out of monitoring, and monitor everybody else, to keep the people who matter most.",
+        "Install the software as asked, since leadership has the final say and an earlier leak shows that the company is exposed.",
+        "Refuse to install it and tell leadership that the monitoring would breach his team's trust and increase attrition even further."
+       ]
+      },
+      {
+       "text": "Which of the following is the WEAKEST argument against full screen recording?",
+       "opts": [
+        "Recordings are rarely watched in full, so they are of limited use in finding problems before damage is done.",
+        "Narrower controls, such as access logs and masking of sensitive fields, address the leak risk with less intrusion.",
+        "Agents may stop discussing problems openly if they feel watched, which could weaken the quality of support.",
+        "Two of the best performers have said that they would leave, and the team's attrition is already high this year.",
+        "Recording screens captures customer data that is not needed for monitoring, and this creates a new risk of exposure."
+       ]
+      },
+      {
+       "text": "The data on how often leaks occur is missing. What is the best way for Arjun to use this gap?",
+       "opts": [
+        "Wait until a second leak happens so that the evidence for monitoring is clear and nobody can accuse him of acting too soon.",
+        "Propose a four-week trial of access logging and audit, track leaks and attrition, and report the numbers back.",
+        "Ask leadership to decide without data, since a decision on security cannot wait for the collection of better evidence.",
+        "Run the software for a week without telling the team, to measure behaviour that is not affected by being observed.",
+        "Estimate the leak rate from the one past incident and present it to leadership as the likely annual frequency of such events."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};</script>
+<script>
+(function () {
+  "use strict";
+  var SETS = window.PACK.sets, META = window.PACK.meta, LS = META.ls, L = "ABCDE";
+  var app = document.getElementById("app");
+  var S = load(), view = null, timer = null;
+  SETS.forEach(function (s) { s.n = 0; s.blocks.forEach(function (b) { s.n += b.qs.length; }); if (!S.st[s.id]) S.st[s.id] = { acc: 0, since: 0, ans: {}, fin: false, res: null }; S.st[s.id].since = 0; });
+
+  function load() { try { var r = JSON.parse(localStorage.getItem(LS)); if (r && r.st) return r; } catch (e) {} return { st: {} }; }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+  function el(h) { return h; }
+  function fmt(sec) { sec = Math.max(0, Math.floor(sec)); var m = Math.floor(sec / 60), s = sec % 60; return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }
+  function elapsed(st) { return st.acc + (st.since ? (Date.now() - st.since) / 1000 : 0); }
+  function n2(x) { return (Math.round(x * 100) / 100).toString(); }
+  function setById(id) { for (var i = 0; i < SETS.length; i++) if (SETS[i].id === id) return SETS[i]; }
+  function answered(s) { var c = 0; for (var k in S.st[s.id].ans) c++; return c; }
+
+  function modal(html, buttons) {
+    var d = document.createElement("div"); d.className = "modal";
+    d.innerHTML = '<div class="box" role="dialog" aria-modal="true">' + html + '<div class="row">' + buttons.map(function (b, i) { return '<button class="btn ' + (b.cls || "") + '" data-i="' + i + '">' + b.t + "</button>"; }).join("") + "</div></div>";
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) { var b = e.target.closest("button[data-i]"); if (!b) return; document.body.removeChild(d); var f = buttons[+b.getAttribute("data-i")].f; if (f) f(); });
+  }
+
+  function pause(id) { var st = S.st[id]; if (st.since) { st.acc = elapsed(st); st.since = 0; save(); } }
+  function resume(id) { var st = S.st[id]; if (!st.fin && !st.since) { st.since = Date.now(); save(); } }
+
+  function home() {
+    if (timer) { clearInterval(timer); timer = null; }
+    view = null;
+    var total = 0, done = 0;
+    var groups = {};
+    SETS.forEach(function (s) { (groups[s.section] = groups[s.section] || []).push(s); });
+    var html = '<div class="wrap home"><div><div class="eyebrow">' + META.eyebrow + '</div><h1>' + META.h1 + '</h1><p class="lede">' + META.lede + '</p></div>';
+    Object.keys(groups).forEach(function (sec) {
+      html += '<div class="sec-h">' + sec + '</div><div class="sgrid">';
+      groups[sec].forEach(function (s) {
+        var st = S.st[s.id], label, cls = "";
+        if (st.res) { label = "Scored: " + n2(st.res.score) + " / " + s.n + " · " + fmt(st.acc) + " used"; cls = "done"; total += st.res.score; done++; }
+        else if (st.fin) { label = "Finished · enter the key to score"; cls = "prog"; }
+        else if (st.acc > 0 || answered(s) > 0) { label = "In progress · " + fmt(elapsed(st)) + " used"; cls = "prog"; }
+        else label = "Not started";
+        html += '<button class="scard" data-set="' + s.id + '"><div class="meta"><span class="pill">' + s.n + ' questions</span><span class="pill">' + s.mins + ' min</span></div><h3>' + s.title + '</h3><div class="note">' + s.blurb + '</div><div class="state ' + cls + '">' + label + "</div></button>";
+      });
+      html += "</div>";
+    });
+    html += '<div class="card"><h3>Your running total</h3><p class="note">' + (done ? done + " of " + SETS.length + " sets scored, " + n2(total) + " marks so far (+1 right, −0.25 wrong, unanswered 0)." : "No set has been scored yet.") + '</p><p class="note">' + META.how + "</p></div></div>";
+    app.innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
+  function qno(s, bi, qi) { var n = 0; for (var i = 0; i < bi; i++) n += s.blocks[i].qs.length; return n + qi; }
+
+  function openSet(id) {
+    var s = setById(id), st = S.st[id];
+    view = id;
+    if (st.res) return result(s);
+    if (st.fin) return keyScreen(s);
+    resume(id);
+    var h = '<div class="stick"><header class="top"><div class="in"><button class="btn small" data-act="back">← Sets</button><div class="brand" style="flex:1;margin-left:8px"><b>' + s.title + '</b><span>' + s.mins + ' min suggested</span></div><div class="clock" id="clk">00:00</div></div></header></div><div class="sbody">';
+    s.blocks.forEach(function (b, bi) {
+      h += '<section class="blk"><h2>' + b.title + "</h2>";
+      if (b.stim) h += '<details class="grp" open><summary>Passage or caselet</summary><div class="gbody">' + b.stim + "</div></details>";
+      b.qs.forEach(function (q, qi) {
+        var k = qno(s, bi, qi);
+        h += '<div class="qcard" data-q="' + k + '"><div class="qmeta"><span class="qn">Question ' + (k + 1) + '</span></div><div class="qtext">' + q.text + '</div><div class="opts">';
+        q.opts.forEach(function (o, oi) { h += '<button class="opt' + (st.ans[k] === oi ? " on" : "") + '" data-q="' + k + '" data-o="' + oi + '"><b>' + L[oi] + '</b><span class="t">' + o + "</span></button>"; });
+        h += "</div></div>";
+      });
+      h += "</section>";
+    });
+    h += '</div><div class="bar2"><div class="in"><span class="cnt" id="cnt"></span><button class="btn primary" data-act="finish">Finish set</button></div></div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+    tick(); if (timer) clearInterval(timer); timer = setInterval(tick, 1000); count(s);
+  }
+  function count(s) { var c = document.getElementById("cnt"); if (c) c.textContent = answered(s) + " of " + s.n + " answered"; }
+  function tick() {
+    if (!view) return; var s = setById(view), st = S.st[view], c = document.getElementById("clk"); if (!c) return;
+    var e = elapsed(st); c.textContent = fmt(e); c.className = "clock" + (e > s.mins * 60 ? " over" : "");
+  }
+
+  function keyScreen(s) {
+    pause(s.id);
+    var st = S.st[s.id];
+    app.innerHTML = '<div class="wrap res"><div><div class="eyebrow">' + s.title + '</div><h1>Score this set</h1><p class="lede">Open the answer-key PDF, find the ' + s.n + '-letter key for this set and paste it below. You used ' + fmt(st.acc) + ' of the suggested ' + s.mins + ' minutes.</p></div>' +
+      '<div class="card"><textarea class="keyin" id="keyIn" placeholder="' + s.n + ' letters, for example ' + "ABCDE".repeat(2).slice(0, s.n) + '" spellcheck="false"></textarea><p class="note" id="keyMsg">The key is not stored in this page. Spaces are fine.</p><div class="row"><button class="btn primary" data-act="score">Score my set</button><button class="btn" data-act="back">Back to sets</button></div></div></div>';
+    window.scrollTo(0, 0);
+  }
+
+  function result(s) {
+    pause(s.id);
+    var st = S.st[s.id], r = st.res, h = "";
+    var rows = r.key.split("").map(function (k, i) {
+      var a = st.ans[i], cls = a === undefined ? "" : (L[a] === k ? "right" : "wrong");
+      return '<div class="' + cls + '"><b>Q' + (i + 1) + "</b>" + (a === undefined ? "skipped<br>key " + k : (L[a] === k ? L[a] + " ✓" : L[a] + " → " + k)) + "</div>";
+    }).join("");
+    app.innerHTML = '<div class="wrap res"><div><div class="eyebrow">' + s.title + '</div><h1>Set result</h1></div>' +
+      '<div class="tiles"><div class="tile"><div class="sub">Score</div><div class="big">' + n2(r.score) + ' <span class="sub">/ ' + s.n + '</span></div><div class="sub">' + r.c + " right, " + r.w + " wrong (−" + n2(r.w * 0.25) + "), " + r.u + ' unanswered</div></div>' +
+      '<div class="tile"><div class="sub">Time</div><div class="big">' + fmt(st.acc) + '</div><div class="sub">suggested ' + s.mins + ' min' + (st.acc > s.mins * 60 ? " (over by " + fmt(st.acc - s.mins * 60) + ")" : "") + '</div></div>' +
+      '<div class="tile"><div class="sub">Accuracy</div><div class="big">' + (r.c + r.w ? Math.round(100 * r.c / (r.c + r.w)) : 0) + '%</div><div class="sub">of the ' + (r.c + r.w) + ' you attempted</div></div></div>' +
+      '<div class="card"><h3>Your answers against the key</h3><div class="rev">' + rows + '</div></div>' +
+      '<div class="row"><button class="btn primary" data-act="back">Back to sets</button><button class="btn danger" data-act="retake">Retake this set</button></div></div>';
+    window.scrollTo(0, 0);
+  }
+
+  app.addEventListener("click", function (e) {
+    var t = e.target;
+    var card = t.closest("[data-set]"); if (card) return openSet(card.getAttribute("data-set"));
+    var opt = t.closest(".opt");
+    if (opt && view) {
+      var st = S.st[view], q = +opt.getAttribute("data-q"), o = +opt.getAttribute("data-o");
+      if (st.ans[q] === o) delete st.ans[q]; else st.ans[q] = o;
+      save();
+      var box = opt.parentNode; Array.prototype.forEach.call(box.children, function (b) { b.className = "opt" + (st.ans[q] === +b.getAttribute("data-o") ? " on" : ""); });
+      count(setById(view)); return;
+    }
+    var act = t.closest("[data-act]"); if (!act) return; act = act.getAttribute("data-act");
+    if (act === "back") { if (view) pause(view); home(); }
+    else if (act === "finish") {
+      var s = setById(view), un = s.n - answered(s);
+      modal("<h2>Finish this set?</h2><p>" + (un ? un + " question" + (un > 1 ? "s are" : " is") + " unanswered. " : "All questions are answered. ") + "You will not be able to change your answers after this.</p>", [
+        { t: "Keep working", cls: "" },
+        { t: "Finish set", cls: "primary", f: function () { var st = S.st[s.id]; pause(s.id); st.fin = true; save(); keyScreen(s); } }]);
+    } else if (act === "score") {
+      var s2 = setById(view), key = (document.getElementById("keyIn").value || "").toUpperCase().replace(/[^A-E]/g, "");
+      if (key.length !== s2.n) { document.getElementById("keyMsg").textContent = "Expected " + s2.n + " letters (A to E) but found " + key.length + ". Check you copied this set's key."; return; }
+      var st2 = S.st[s2.id], c = 0, w = 0, u = 0;
+      for (var i = 0; i < s2.n; i++) { var a = st2.ans[i]; if (a === undefined) u++; else if (L[a] === key[i]) c++; else w++; }
+      st2.res = { c: c, w: w, u: u, score: c - 0.25 * w, key: key }; save(); result(s2);
+    } else if (act === "retake") {
+      var s3 = setById(view);
+      modal("<h2>Retake this set?</h2><p>This clears your answers, time and score for this set.</p>", [{ t: "Cancel" }, { t: "Retake", cls: "danger", f: function () { S.st[s3.id] = { acc: 0, since: 0, ans: {}, fin: false, res: null }; save(); home(); } }]);
+    }
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!view) return; var st = S.st[view]; if (!st || st.fin || st.res) return;
+    if (document.hidden) pause(view); else resume(view);
+  });
+  home();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<style>
+.home{padding-block:26px 60px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.sgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.scard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start;text-align:left;width:100%}
+.scard:hover{border-color:var(--accent)}
+.scard h3{font-size:1.1rem}
+.scard .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.state{font-size:.85rem;font-weight:600;color:var(--muted)}
+.state.done{color:var(--ok)} .state.prog{color:var(--warn)}
+.sec-h{margin:8px 0 -4px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sbody{max-width:860px;margin:0 auto;padding:16px 16px 120px;display:grid;gap:18px}
+.blk h2{margin:6px 0 10px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.qcard.un{border-color:var(--line)}
+.opt .t{flex:1}
+.clock.over{background:var(--warn-soft);color:var(--warn)}
+.bar2{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.bar2 .in{max-width:860px;margin:0 auto;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.cnt{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+textarea.keyin{min-height:84px}
+.rev{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.rev div{border:1px solid var(--line);border-radius:8px;padding:.3rem;text-align:center;font-size:.82rem;background:var(--surface)}
+.rev .right{background:var(--ok-soft);border-color:var(--ok)} .rev .wrong{background:var(--bad-soft);border-color:var(--bad)}
+.rev b{display:block}
+</style>
+<div id="app"></div>
+<script>window.PACK = __DATA__;</script>
+<script>
+(function () {
+  "use strict";
+  var SETS = window.PACK.sets, META = window.PACK.meta, LS = META.ls, L = "ABCDE";
+  var app = document.getElementById("app");
+  var S = load(), view = null, timer = null;
+  SETS.forEach(function (s) { s.n = 0; s.blocks.forEach(function (b) { s.n += b.qs.length; }); if (!S.st[s.id]) S.st[s.id] = { acc: 0, since: 0, ans: {}, fin: false, res: null }; S.st[s.id].since = 0; });
+
+  function load() { try { var r = JSON.parse(localStorage.getItem(LS)); if (r && r.st) return r; } catch (e) {} return { st: {} }; }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+  function el(h) { return h; }
+  function fmt(sec) { sec = Math.max(0, Math.floor(sec)); var m = Math.floor(sec / 60), s = sec % 60; return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }
+  function elapsed(st) { return st.acc + (st.since ? (Date.now() - st.since) / 1000 : 0); }
+  function n2(x) { return (Math.round(x * 100) / 100).toString(); }
+  function setById(id) { for (var i = 0; i < SETS.length; i++) if (SETS[i].id === id) return SETS[i]; }
+  function answered(s) { var c = 0; for (var k in S.st[s.id].ans) c++; return c; }
+
+  function modal(html, buttons) {
+    var d = document.createElement("div"); d.className = "modal";
+    d.innerHTML = '<div class="box" role="dialog" aria-modal="true">' + html + '<div class="row">' + buttons.map(function (b, i) { return '<button class="btn ' + (b.cls || "") + '" data-i="' + i + '">' + b.t + "</button>"; }).join("") + "</div></div>";
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) { var b = e.target.closest("button[data-i]"); if (!b) return; document.body.removeChild(d); var f = buttons[+b.getAttribute("data-i")].f; if (f) f(); });
+  }
+
+  function pause(id) { var st = S.st[id]; if (st.since) { st.acc = elapsed(st); st.since = 0; save(); } }
+  function resume(id) { var st = S.st[id]; if (!st.fin && !st.since) { st.since = Date.now(); save(); } }
+
+  function home() {
+    if (timer) { clearInterval(timer); timer = null; }
+    view = null;
+    var total = 0, done = 0;
+    var groups = {};
+    SETS.forEach(function (s) { (groups[s.section] = groups[s.section] || []).push(s); });
+    var html = '<div class="wrap home"><div><div class="eyebrow">' + META.eyebrow + '</div><h1>' + META.h1 + '</h1><p class="lede">' + META.lede + '</p></div>';
+    Object.keys(groups).forEach(function (sec) {
+      html += '<div class="sec-h">' + sec + '</div><div class="sgrid">';
+      groups[sec].forEach(function (s) {
+        var st = S.st[s.id], label, cls = "";
+        if (st.res) { label = "Scored: " + n2(st.res.score) + " / " + s.n + " · " + fmt(st.acc) + " used"; cls = "done"; total += st.res.score; done++; }
+        else if (st.fin) { label = "Finished · enter the key to score"; cls = "prog"; }
+        else if (st.acc > 0 || answered(s) > 0) { label = "In progress · " + fmt(elapsed(st)) + " used"; cls = "prog"; }
+        else label = "Not started";
+        html += '<button class="scard" data-set="' + s.id + '"><div class="meta"><span class="pill">' + s.n + ' questions</span><span class="pill">' + s.mins + ' min</span></div><h3>' + s.title + '</h3><div class="note">' + s.blurb + '</div><div class="state ' + cls + '">' + label + "</div></button>";
+      });
+      html += "</div>";
+    });
+    html += '<div class="card"><h3>Your running total</h3><p class="note">' + (done ? done + " of " + SETS.length + " sets scored, " + n2(total) + " marks so far (+1 right, −0.25 wrong, unanswered 0)." : "No set has been scored yet.") + '</p><p class="note">' + META.how + "</p></div></div>";
+    app.innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
+  function qno(s, bi, qi) { var n = 0; for (var i = 0; i < bi; i++) n += s.blocks[i].qs.length; return n + qi; }
+
+  function openSet(id) {
+    var s = setById(id), st = S.st[id];
+    view = id;
+    if (st.res) return result(s);
+    if (st.fin) return keyScreen(s);
+    resume(id);
+    var h = '<div class="stick"><header class="top"><div class="in"><button class="btn small" data-act="back">← Sets</button><div class="brand" style="flex:1;margin-left:8px"><b>' + s.title + '</b><span>' + s.mins + ' min suggested</span></div><div class="clock" id="clk">00:00</div></div></header></div><div class="sbody">';
+    s.blocks.forEach(function (b, bi) {
+      h += '<section class="blk"><h2>' + b.title + "</h2>";
+      if (b.stim) h += '<details class="grp" open><summary>Passage or caselet</summary><div class="gbody">' + b.stim + "</div></details>";
+      b.qs.forEach(function (q, qi) {
+        var k = qno(s, bi, qi);
+        h += '<div class="qcard" data-q="' + k + '"><div class="qmeta"><span class="qn">Question ' + (k + 1) + '</span></div><div class="qtext">' + q.text + '</div><div class="opts">';
+        q.opts.forEach(function (o, oi) { h += '<button class="opt' + (st.ans[k] === oi ? " on" : "") + '" data-q="' + k + '" data-o="' + oi + '"><b>' + L[oi] + '</b><span class="t">' + o + "</span></button>"; });
+        h += "</div></div>";
+      });
+      h += "</section>";
+    });
+    h += '</div><div class="bar2"><div class="in"><span class="cnt" id="cnt"></span><button class="btn primary" data-act="finish">Finish set</button></div></div>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+    tick(); if (timer) clearInterval(timer); timer = setInterval(tick, 1000); count(s);
+  }
+  function count(s) { var c = document.getElementById("cnt"); if (c) c.textContent = answered(s) + " of " + s.n + " answered"; }
+  function tick() {
+    if (!view) return; var s = setById(view), st = S.st[view], c = document.getElementById("clk"); if (!c) return;
+    var e = elapsed(st); c.textContent = fmt(e); c.className = "clock" + (e > s.mins * 60 ? " over" : "");
+  }
+
+  function keyScreen(s) {
+    pause(s.id);
+    var st = S.st[s.id];
+    app.innerHTML = '<div class="wrap res"><div><div class="eyebrow">' + s.title + '</div><h1>Score this set</h1><p class="lede">Open the answer-key PDF, find the ' + s.n + '-letter key for this set and paste it below. You used ' + fmt(st.acc) + ' of the suggested ' + s.mins + ' minutes.</p></div>' +
+      '<div class="card"><textarea class="keyin" id="keyIn" placeholder="' + s.n + ' letters, for example ' + "ABCDE".repeat(2).slice(0, s.n) + '" spellcheck="false"></textarea><p class="note" id="keyMsg">The key is not stored in this page. Spaces are fine.</p><div class="row"><button class="btn primary" data-act="score">Score my set</button><button class="btn" data-act="back">Back to sets</button></div></div></div>';
+    window.scrollTo(0, 0);
+  }
+
+  function result(s) {
+    pause(s.id);
+    var st = S.st[s.id], r = st.res, h = "";
+    var rows = r.key.split("").map(function (k, i) {
+      var a = st.ans[i], cls = a === undefined ? "" : (L[a] === k ? "right" : "wrong");
+      return '<div class="' + cls + '"><b>Q' + (i + 1) + "</b>" + (a === undefined ? "skipped<br>key " + k : (L[a] === k ? L[a] + " ✓" : L[a] + " → " + k)) + "</div>";
+    }).join("");
+    app.innerHTML = '<div class="wrap res"><div><div class="eyebrow">' + s.title + '</div><h1>Set result</h1></div>' +
+      '<div class="tiles"><div class="tile"><div class="sub">Score</div><div class="big">' + n2(r.score) + ' <span class="sub">/ ' + s.n + '</span></div><div class="sub">' + r.c + " right, " + r.w + " wrong (−" + n2(r.w * 0.25) + "), " + r.u + ' unanswered</div></div>' +
+      '<div class="tile"><div class="sub">Time</div><div class="big">' + fmt(st.acc) + '</div><div class="sub">suggested ' + s.mins + ' min' + (st.acc > s.mins * 60 ? " (over by " + fmt(st.acc - s.mins * 60) + ")" : "") + '</div></div>' +
+      '<div class="tile"><div class="sub">Accuracy</div><div class="big">' + (r.c + r.w ? Math.round(100 * r.c / (r.c + r.w)) : 0) + '%</div><div class="sub">of the ' + (r.c + r.w) + ' you attempted</div></div></div>' +
+      '<div class="card"><h3>Your answers against the key</h3><div class="rev">' + rows + '</div></div>' +
+      '<div class="row"><button class="btn primary" data-act="back">Back to sets</button><button class="btn danger" data-act="retake">Retake this set</button></div></div>';
+    window.scrollTo(0, 0);
+  }
+
+  app.addEventListener("click", function (e) {
+    var t = e.target;
+    var card = t.closest("[data-set]"); if (card) return openSet(card.getAttribute("data-set"));
+    var opt = t.closest(".opt");
+    if (opt && view) {
+      var st = S.st[view], q = +opt.getAttribute("data-q"), o = +opt.getAttribute("data-o");
+      if (st.ans[q] === o) delete st.ans[q]; else st.ans[q] = o;
+      save();
+      var box = opt.parentNode; Array.prototype.forEach.call(box.children, function (b) { b.className = "opt" + (st.ans[q] === +b.getAttribute("data-o") ? " on" : ""); });
+      count(setById(view)); return;
+    }
+    var act = t.closest("[data-act]"); if (!act) return; act = act.getAttribute("data-act");
+    if (act === "back") { if (view) pause(view); home(); }
+    else if (act === "finish") {
+      var s = setById(view), un = s.n - answered(s);
+      modal("<h2>Finish this set?</h2><p>" + (un ? un + " question" + (un > 1 ? "s are" : " is") + " unanswered. " : "All questions are answered. ") + "You will not be able to change your answers after this.</p>", [
+        { t: "Keep working", cls: "" },
+        { t: "Finish set", cls: "primary", f: function () { var st = S.st[s.id]; pause(s.id); st.fin = true; save(); keyScreen(s); } }]);
+    } else if (act === "score") {
+      var s2 = setById(view), key = (document.getElementById("keyIn").value || "").toUpperCase().replace(/[^A-E]/g, "");
+      if (key.length !== s2.n) { document.getElementById("keyMsg").textContent = "Expected " + s2.n + " letters (A to E) but found " + key.length + ". Check you copied this set's key."; return; }
+      var st2 = S.st[s2.id], c = 0, w = 0, u = 0;
+      for (var i = 0; i < s2.n; i++) { var a = st2.ans[i]; if (a === undefined) u++; else if (L[a] === key[i]) c++; else w++; }
+      st2.res = { c: c, w: w, u: u, score: c - 0.25 * w, key: key }; save(); result(s2);
+    } else if (act === "retake") {
+      var s3 = setById(view);
+      modal("<h2>Retake this set?</h2><p>This clears your answers, time and score for this set.</p>", [{ t: "Cancel" }, { t: "Retake", cls: "danger", f: function () { S.st[s3.id] = { acc: 0, since: 0, ans: {}, fin: false, res: null }; save(); home(); } }]);
+    }
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!view) return; var st = S.st[view]; if (!st || st.fin || st.res) return;
+    if (document.hidden) pause(view); else resume(view);
+  });
+  home();
+})();
+</script>
+</body>
+</html>
