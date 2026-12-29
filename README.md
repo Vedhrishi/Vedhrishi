@@ -20,7 +20,6 @@ I build by directing AI coding tools, mainly Claude: I find the problem, scope i
 | **Meta Maps** | One photo reports a road hazard; an AI model checks it and nearby drivers see it in seconds. Built solo for the Meta Global AI Developer Hackathon. | [Live](https://vedhrishi-meta-maps.vercel.app/meta-maps/) · [Code](https://github.com/Vedhrishi/meta-maps) |
 | **B-School Atlas** | MBA payback model: NPV, IRR, loan schedule and sensitivity table across 51 Indian business schools. | [Live](https://vedhrishi-bschool-atlas.vercel.app/) · [Code](https://github.com/Vedhrishi/bschool-atlas) |
 | **Plastic Decoder** | Identifies PET, HDPE, PP and PS from a photo, entirely in the browser. | [Live](https://plastic-decoder-project.vercel.app) · [Code](https://github.com/Vedhrishi/AI-PLASTIC-SORTING-WEBSITE) |
-| **RISHI: Indian Stocks Explained** | 100-episode animated financial-literacy series. Education only, no stock tips. | [Live](https://rishi-indian-stocks-explained.vercel.app) · [Code](https://github.com/Vedhrishi/RISHI-INDIAN-STOCKS-EXPLAINED) |
 
 ## Other work
 
