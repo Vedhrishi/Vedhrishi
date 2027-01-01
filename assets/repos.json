@@ -1,8 +1,26 @@
 [
  {
+  "repo": "CMRTC-CODEOHOLICS-PROJECT",
+  "title": "People of CMRTC",
+  "blurb": "Multiplayer 3D campus you can walk, play and meet in. Built with the CodeOHolics Community.",
+  "live": "https://people-of-cmrtc.vercel.app/play",
+  "langs": {
+   "HTML": 1770782,
+   "TypeScript": 221507,
+   "JavaScript": 20300,
+   "CSS": 16747,
+   "PLpgSQL": 14791,
+   "Shell": 355
+  },
+  "commits": 81,
+  "pushed": "2027-01-01",
+  "size": 21268,
+  "topics": []
+ },
+ {
   "repo": "meta-maps",
   "title": "Meta Maps",
-  "blurb": "Crowdsourced road-hazard navigation with a Guardian rerouting agent, live traffic and hands-free voice control.",
+  "blurb": "Road-hazard reports from a photo, checked by AI and shared with nearby drivers.",
   "live": "https://vedhrishi-meta-maps.vercel.app/meta-maps/",
   "langs": {
    "TypeScript": 451027,
@@ -26,65 +44,33 @@
   ]
  },
  {
-  "repo": "RISHI-INDIAN-STOCKS-EXPLAINED",
-  "title": "RISHI | Indian Stocks Explained",
-  "blurb": "Financial-literacy video series for first-time Indian investors, with a live website that gathers every episode.",
-  "live": "https://rishi-indian-stocks-explained.vercel.app",
+  "repo": "bschool-atlas",
+  "title": "B-School Atlas",
+  "blurb": "MBA payback model across Indian business schools.",
+  "live": "https://vedhrishi-bschool-atlas.vercel.app/",
   "langs": {
-   "Python": 82139,
-   "JavaScript": 47438,
-   "HTML": 44833,
-   "CSS": 35578,
-   "PLpgSQL": 1713,
-   "PowerShell": 947,
-   "Batchfile": 558
+   "JavaScript": 131101,
+   "CSS": 36966,
+   "HTML": 20225,
+   "Shell": 364
   },
-  "commits": 114,
+  "commits": 10,
   "pushed": "2026-12-25",
-  "size": 77870,
+  "size": 5992,
   "topics": [
-   "animation",
-   "claude-code",
+   "calculator",
+   "cat-exam",
    "education",
-   "elevenlabs",
-   "ffmpeg",
-   "financial-literacy",
-   "indian-stock-market",
-   "instagram-reels",
+   "gmat",
+   "india",
    "javascript",
-   "moviepy",
-   "python",
-   "supabase",
-   "vercel",
-   "youtube-automation"
-  ]
- },
- {
-  "repo": "INTELLITRAP",
-  "title": "IntelliTrap",
-  "blurb": "Secure cloud storage with a RandomForest risk-scoring layer that flags suspicious sessions for an admin.",
-  "live": "https://intellitrap-batch-3.vercel.app",
-  "langs": {
-   "TypeScript": 790083,
-   "PLpgSQL": 85053,
-   "Python": 59188,
-   "JavaScript": 15451,
-   "CSS": 12159
-  },
-  "commits": 358,
-  "pushed": "2026-12-25",
-  "size": 4693,
-  "topics": [
-   "machine-learning",
-   "supabase",
-   "typescript",
-   "vite"
+   "mba"
   ]
  },
  {
   "repo": "AI-PLASTIC-SORTING-WEBSITE",
   "title": "Plastic Decoder",
-  "blurb": "In-browser plastic resin identification with YOLOv8 and ResNet-18. Photos never leave the device.",
+  "blurb": "Identifies plastic types from a photo, entirely in the browser.",
   "live": "https://plastic-decoder-project.vercel.app",
   "langs": {
    "JavaScript": 190024,
@@ -106,9 +92,31 @@
   ]
  },
  {
+  "repo": "INTELLITRAP",
+  "title": "IntelliTrap",
+  "blurb": "Cloud storage that scores session risk and diverts suspicious users to decoy files.",
+  "live": "https://intellitrap-batch-3.vercel.app",
+  "langs": {
+   "TypeScript": 790083,
+   "PLpgSQL": 85053,
+   "Python": 59188,
+   "JavaScript": 15451,
+   "CSS": 12159
+  },
+  "commits": 358,
+  "pushed": "2026-12-25",
+  "size": 4693,
+  "topics": [
+   "machine-learning",
+   "supabase",
+   "typescript",
+   "vite"
+  ]
+ },
+ {
   "repo": "BIO-LOCK",
   "title": "BioLock SSD",
-  "blurb": "Face-recognition lock for external drives with multi-step liveness checks, built with OpenCV and Python.",
+  "blurb": "Face and liveness checks to open an encrypted USB vault. Team project.",
   "live": null,
   "langs": {
    "Python": 667114
@@ -124,30 +132,6 @@
    "opencv",
    "python",
    "usb-security"
-  ]
- },
- {
-  "repo": "bschool-atlas",
-  "title": "B-School Atlas",
-  "blurb": "Compare MBA destinations, Indian B-school cut-offs by exam and payback, with sidebar navigation and site-wide search.",
-  "live": "https://vedhrishi-bschool-atlas.vercel.app/",
-  "langs": {
-   "JavaScript": 131101,
-   "CSS": 36966,
-   "HTML": 20225,
-   "Shell": 364
-  },
-  "commits": 10,
-  "pushed": "2026-12-25",
-  "size": 5992,
-  "topics": [
-   "calculator",
-   "cat-exam",
-   "education",
-   "gmat",
-   "india",
-   "javascript",
-   "mba"
   ]
  }
 ]
