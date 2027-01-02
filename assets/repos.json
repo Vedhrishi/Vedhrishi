@@ -5,16 +5,16 @@
   "blurb": "Multiplayer 3D campus you can walk, play and meet in. Built with the CodeOHolics Community.",
   "live": "https://people-of-cmrtc.vercel.app/play",
   "langs": {
-   "HTML": 1770782,
-   "TypeScript": 221507,
-   "JavaScript": 20300,
-   "CSS": 16747,
-   "PLpgSQL": 14791,
+   "TypeScript": 1066102,
+   "PLpgSQL": 259394,
+   "JavaScript": 105086,
+   "CSS": 62040,
+   "Python": 1196,
    "Shell": 355
   },
   "commits": 81,
   "pushed": "2027-01-01",
-  "size": 21268,
+  "size": 21382,
   "topics": []
  },
  {
